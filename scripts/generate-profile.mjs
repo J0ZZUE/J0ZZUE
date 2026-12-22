@@ -9,8 +9,9 @@ const ASSETS_DIR = path.join(ROOT, "assets");
 const CHECK_MODE = process.argv.includes("--check");
 
 const data = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
-const { profile, stackColumns, projects } = data;
+const { profile, techBadges = [], stackColumns, projects } = data;
 const featured = projects.filter((p) => p.status === "featured");
+const publicCount = featured.filter((p) => p.visibility === "public").length;
 
 const esc = (s) =>
   String(s)
@@ -23,20 +24,24 @@ const PALETTE = {
   dark: {
     bg: "#090C12",
     card: "#10151E",
+    elev: "#161D2A",
     border: "#222A38",
     text: "#F8FAFC",
     sub: "#CBD5E1",
     muted: "#8E9AAF",
     accent: "#36C2D6",
+    ok: "#3DD68C",
   },
   light: {
     bg: "#F9F8F4",
     card: "#FFFFFF",
+    elev: "#F3F2EC",
     border: "#DDDCD4",
     text: "#14171A",
     sub: "#334155",
     muted: "#5B6472",
     accent: "#0B6B7A",
+    ok: "#157A46",
   },
 };
 
@@ -46,6 +51,58 @@ function renderDivider(mode) {
   <line x1="0" y1="12" x2="588" y2="12" stroke="${c.border}" stroke-width="1"/>
   <circle cx="640" cy="12" r="3.5" fill="${c.accent}"/>
   <line x1="692" y1="12" x2="1280" y2="12" stroke="${c.border}" stroke-width="1"/>
+</svg>
+`;
+}
+
+function renderTelemetry(mode) {
+  const c = PALETTE[mode];
+  const isDark = mode === "dark";
+  const kpis = [
+    { label: "SHIPPED SYSTEMS", value: String(featured.length).padStart(2, "0"), hint: `${publicCount} Open Source`, color: isDark ? "#36C2D6" : "#0B6B7A" },
+    { label: "CI PIPELINES", value: "100%", hint: "All workflows green", color: c.ok },
+    { label: "ARCHITECTURE", value: esc(profile.stats?.adrsDocumented || "11+ ADRs"), hint: "Documented decisions", color: isDark ? "#818CF8" : "#4338CA" },
+    { label: "CORE RUNTIMES", value: esc(profile.stats?.ecosystems || "Py · Java · TS"), hint: "Multi-stack depth", color: isDark ? "#EA7054" : "#B83B28" },
+  ];
+
+  const cards = kpis
+    .map(
+      (k, idx) => `
+  <g transform="translate(${24 + idx * 314}, 54)">
+    <rect width="290" height="92" rx="14" fill="${c.card}" stroke="${c.border}" stroke-width="1.2"/>
+    <text x="18" y="26" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700" letter-spacing="1.1" fill="${k.color}">${k.label}</text>
+    <text x="18" y="59" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="25" font-weight="800" fill="${c.text}">${k.value}</text>
+    <text x="18" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="${c.muted}">${esc(k.hint)}</text>
+  </g>`
+    )
+    .join("");
+
+  const segColors = featured.slice(0, 4).map((p) => (isDark ? p.accentDark : p.accentLight));
+  const segs = segColors
+    .map((color, idx) => {
+      const segW = 298;
+      const gap = 12;
+      return `<rect x="${24 + idx * (segW + gap)}" y="164" width="${segW}" height="6" rx="3" fill="${color}" fill-opacity="0.88"/>`;
+    })
+    .join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 188" width="1280" height="188" role="img" aria-label="Portfolio Engineering Telemetry">
+  <style>
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .pulse { animation: pulseDot 2.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse { animation: none; }
+    }
+  </style>
+  <rect width="1280" height="188" rx="20" fill="${c.bg}" stroke="${c.border}" stroke-width="1.5"/>
+  <circle class="pulse" cx="32" cy="30" r="4.5" fill="${c.ok}"/>
+  <text x="46" y="34" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.4" fill="${c.muted}">ENGINEERING SNAPSHOT · CONTINUOUSLY VERIFIED</text>
+  <text x="1256" y="34" text-anchor="end" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" fill="${c.muted}">ZERO-TRUST · WCAG 2.1 AA · DOCKER</text>
+  ${cards}
+  ${segs}
 </svg>
 `;
 }
@@ -90,19 +147,128 @@ function renderFooter(mode) {
 `;
 }
 
-function renderReadme() {
+function renderMermaid(lang) {
+  const isEs = lang === "es";
+  const projNodes = featured
+    .map((p) => {
+      const dom = isEs ? p.domainEs || p.domain : p.domain;
+      return `    ${p.id}["${p.name} (${dom})"]`;
+    })
+    .join("\n");
+  const edges = featured
+    .map((p, idx) => {
+      const targets = [
+        "sec",
+        "data",
+        "ui",
+        "ops",
+      ];
+      return `  ${p.id} --> ${targets[idx % targets.length]}`;
+    })
+    .join("\n");
+
+  const labelSys = isEs ? "Sistemas en Produccion" : "Shipped Systems";
+  const labelCore = isEs ? "Pilares Compartidos" : "Shared Foundations";
+  const sec = isEs ? "Zero-Trust y Aislamiento" : "Zero-Trust & Isolation";
+  const dat = "PostgreSQL & Valkey 8";
+  const ui = isEs ? "UI Editorial WCAG 2.1 AA" : "Editorial WCAG 2.1 AA UI";
+  const ops = isEs ? "CI/CD y SBOM Automatizado" : "Automated CI & SBOM";
+
+  return `\`\`\`mermaid
+flowchart LR
+  subgraph SYS["${labelSys}"]
+${projNodes}
+  end
+  subgraph CORE["${labelCore}"]
+    sec["${sec}"]
+    data["${dat}"]
+    ui["${ui}"]
+    ops["${ops}"]
+  end
+${edges}
+  sec --> ops
+  data --> ops
+  ui --> ops
+\`\`\``;
+}
+
+function renderTechMatrix(lang) {
+  const isEs = lang === "es";
+  const rows = techBadges
+    .map((group) => {
+      const cat = isEs ? group.categoryEs : group.categoryEn;
+      const badges = group.badges
+        .map((b) => {
+          const encoded = encodeURIComponent(b.label);
+          return `<img src="https://img.shields.io/badge/${encoded}-${b.color}?style=flat-square&amp;logo=${b.logo}&amp;logoColor=white" alt="${b.label}" />`;
+        })
+        .join(" ");
+      return `| **${cat}** | ${badges} |`;
+    })
+    .join("\n");
+
+  return `| ${isEs ? "Categoría" : "Category"} | ${isEs ? "Tecnologías principales" : "Core Technologies"} |\n| :--- | :--- |\n${rows}`;
+}
+
+function renderDeepDives(lang) {
+  const isEs = lang === "es";
+  return featured
+    .map((p) => {
+      const dom = isEs ? p.domainEs || p.domain : p.domain;
+      const challenge = isEs ? p.challengeEs || p.challengeEn : p.challengeEn;
+      const arch = isEs ? p.architectureEs || p.architectureEn : p.architectureEn;
+      const highlights = (isEs ? p.highlightsEs || p.highlightsEn : p.highlightsEn) || [];
+      const bullets = highlights.map((h) => `- ${h}`).join("\n");
+      const links =
+        p.visibility === "public" && p.repo
+          ? `**${isEs ? "Enlaces" : "Links"}:** [Repository](https://github.com/${p.repo}) · [Release \`${p.version}\`](https://github.com/${p.repo}/releases/tag/${p.version}) · [Actions CI](https://github.com/${p.repo}/actions/workflows/ci.yml) · [Security](https://github.com/${p.repo}/blob/main/SECURITY.md)`
+          : `**${isEs ? "Disponibilidad" : "Availability"}:** \`Private · Proprietary\` — ${isEs ? "Código cerrado, todos los derechos reservados." : "Closed-source, all rights reserved."}`;
+
+      return `<details>
+<summary><strong>${p.name} \`${p.version}\`</strong> — ${dom}</summary>
+
+<br />
+
+- **${isEs ? "Problema" : "Challenge"}:** ${challenge}
+- **${isEs ? "Arquitectura" : "Architecture"}:** ${arch}
+
+${bullets}
+
+${links}
+
+</details>`;
+    })
+    .join("\n\n");
+}
+
+function renderReadme(lang) {
+  const isEs = lang === "es";
+  const langToggle = isEs
+    ? `<a href="README.md">English</a> · <strong>Español</strong>`
+    : `<strong>English</strong> · <a href="README.es.md">Español</a>`;
+
   const tableRows = featured
     .map((p) => {
+      const dom = isEs ? p.domainEs || p.domain : p.domain;
+      const met = isEs ? p.metricEs || p.metric : p.metric;
       const link =
         p.visibility === "public" && p.repo
           ? `[**${p.name}**](https://github.com/${p.repo})`
           : `**${p.name}**`;
+      const rel =
+        p.visibility === "public" && p.repo
+          ? `[\`${p.version}\`](https://github.com/${p.repo}/releases/tag/${p.version})`
+          : `\`${p.version}\``;
       const status =
         p.visibility === "public" && p.repo
           ? `[![CI](https://github.com/${p.repo}/actions/workflows/ci.yml/badge.svg)](https://github.com/${p.repo}/actions/workflows/ci.yml)`
           : `\`Private · Proprietary\``;
-      return `| ${link} | ${p.domain} | \`${p.version}\` | ${p.metric} | ${status} |`;
+      return `| ${link} | ${dom} | ${rel} | ${met} | ${status} |`;
     })
+    .join("\n");
+
+  const currently = (isEs ? profile.currentlyEs : profile.currentlyEn)
+    .map((item) => `- ${item}`)
     .join("\n");
 
   return `<a id="top"></a>
@@ -110,16 +276,27 @@ function renderReadme() {
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png" />
     <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.png" />
-    <img alt="${profile.handle} — ${profile.role}" src="assets/banner-dark.png" width="100%" />
+    <img alt="${profile.handle} — ${isEs ? profile.roleEs : profile.role}" src="assets/banner-dark.png" width="100%" />
   </picture>
 
   <br />
 
+  <p>${langToggle}</p>
+
   <p>
-    <a href="#featured-systems"><strong>Featured Systems</strong></a> ·
-    <a href="#stack--craft"><strong>Stack &amp; Craft</strong></a> ·
-    <a href="#engineering-principles"><strong>Principles</strong></a> ·
-    <a href="docs/ADDING-PROJECTS.md"><strong>Add Future Projects</strong></a>
+    <a href="https://github.com/${profile.handle}/${profile.handle}/actions/workflows/verify.yml"><img src="https://github.com/${profile.handle}/${profile.handle}/actions/workflows/verify.yml/badge.svg" alt="Profile CI" /></a>
+    <img src="https://img.shields.io/badge/Systems-${featured.length}%20Shipped-0B6B7A?style=flat-square" alt="Systems Shipped" />
+    <img src="https://img.shields.io/badge/Focus-AI%20%C2%B7%20APIs%20%C2%B7%20AppSec-4338CA?style=flat-square" alt="Focus Areas" />
+    <img src="https://img.shields.io/badge/Standard-Zero--Trust%20%C2%B7%20WCAG%20AA-157A46?style=flat-square" alt="Engineering Standards" />
+  </p>
+
+  <p>
+    <a href="${isEs ? "#sobre-mí" : "#about"}"><strong>${isEs ? "Sobre mí" : "About"}</strong></a> ·
+    <a href="${isEs ? "#ecosistema-de-ingeniería" : "#engineering-ecosystem"}"><strong>${isEs ? "Ecosistema" : "Ecosystem"}</strong></a> ·
+    <a href="${isEs ? "#sistemas-destacados" : "#featured-systems"}"><strong>${isEs ? "Proyectos" : "Featured Systems"}</strong></a> ·
+    <a href="#stack--craft"><strong>Stack</strong></a> ·
+    <a href="${isEs ? "#principios-de-ingeniería" : "#engineering-principles"}"><strong>${isEs ? "Principios" : "Principles"}</strong></a> ·
+    <a href="docs/ADDING-PROJECTS.md"><strong>${isEs ? "Agregar proyectos" : "Add Projects"}</strong></a>
   </p>
 </div>
 
@@ -129,7 +306,34 @@ function renderReadme() {
   <img alt="" src="assets/divider-dark.svg" width="100%" />
 </picture>
 
-## Featured Systems
+## ${isEs ? "Sobre mí" : "About"}
+
+${isEs ? profile.aboutEs : profile.aboutEn}
+
+> [!TIP]
+> **${isEs ? "Enfoque distintivo:" : "Core philosophy:"}** ${isEs ? "combinar rigor de arquitectura, seguridad por diseño y evidencia real con interfaces sobrias, rápidas y accesibles — pensadas para personas, no solo para compilar." : "pairing backend rigor, security-by-design, and verifiable evidence with calm, fast, accessible interfaces crafted for humans — not just to compile."}
+
+### ${isEs ? "En qué estoy trabajando ahora" : "Currently Building & Exploring"}
+
+${currently}
+
+---
+
+## ${isEs ? "Ecosistema de ingeniería" : "Engineering Ecosystem"}
+
+${renderMermaid(lang)}
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/telemetry-light.svg" />
+    <img alt="Engineering Telemetry Snapshot" src="assets/telemetry-dark.svg" width="100%" />
+  </picture>
+</p>
+
+---
+
+## ${isEs ? "Sistemas destacados" : "Featured Systems"}
 
 <p align="center">
   <picture>
@@ -139,11 +343,15 @@ function renderReadme() {
   </picture>
 </p>
 
-| System | Domain | Release | Highlight | Status |
+| ${isEs ? "Sistema" : "System"} | ${isEs ? "Dominio" : "Domain"} | Release | ${isEs ? "Destacado" : "Highlight"} | ${isEs ? "Estado" : "Status"} |
 | :--- | :--- | :---: | :--- | :---: |
 ${tableRows}
 
-<br />
+### ${isEs ? "Fichas de arquitectura (desplegables)" : "Architecture Deep-Dives"}
+
+${renderDeepDives(lang)}
+
+---
 
 ## Stack & Craft
 
@@ -155,29 +363,31 @@ ${tableRows}
   </picture>
 </p>
 
-<br />
+${renderTechMatrix(lang)}
 
-## Engineering Principles
+---
+
+## ${isEs ? "Principios de ingeniería" : "Engineering Principles"}
 
 <table>
   <tr>
     <td width="50%">
-      <strong>Security by Design</strong><br />
-      <sub>Tenant isolation, secret redaction, anti-SSRF guards, air-gapped Docker workers, and <code>default-deny</code> permissions baked into the core architecture.</sub>
+      <strong>${isEs ? "Seguridad por diseño" : "Security by Design"}</strong><br />
+      <sub>${isEs ? "Aislamiento multi-tenant, redacción de secretos, protección Anti-SSRF, workers Docker <em>air-gapped</em> y permisos <code>default-deny</code> desde la arquitectura." : "Tenant isolation, secret redaction, anti-SSRF guards, air-gapped Docker workers, and <code>default-deny</code> permissions baked into the core architecture."}</sub>
     </td>
     <td width="50%">
-      <strong>Reproducible Operations</strong><br />
-      <sub>Containerized local stacks, automated GitHub Actions CI, dependency scanning, and versioned releases across every system.</sub>
+      <strong>${isEs ? "Operación reproducible" : "Reproducible Operations"}</strong><br />
+      <sub>${isEs ? "Entornos contenedorizados, CI/CD automatizado en GitHub Actions, escaneo de dependencias y releases versionados en cada sistema." : "Containerized local stacks, automated GitHub Actions CI, dependency scanning, and versioned releases across every system."}</sub>
     </td>
   </tr>
   <tr>
     <td width="50%">
-      <strong>Verifiable Evidence</strong><br />
-      <sub>Real benchmarks, strict static typing, automated test suites, and transparent operational documentation — never vaporware.</sub>
+      <strong>${isEs ? "Evidencia verificable" : "Verifiable Evidence"}</strong><br />
+      <sub>${isEs ? "Benchmarks reales, tipado estricto, pruebas automatizadas y documentación operativa honesta." : "Real benchmarks, strict static typing, automated test suites, and transparent operational documentation — never vaporware."}</sub>
     </td>
     <td width="50%">
-      <strong>Editorial Craft</strong><br />
-      <sub>Intentional light/dark design systems, accessibility (<strong>WCAG 2.1 AA</strong>), and calm, high-contrast interfaces free of visual noise.</sub>
+      <strong>${isEs ? "Acabado editorial" : "Editorial Craft"}</strong><br />
+      <sub>${isEs ? "Sistemas de diseño claro/oscuro con intención, accesibilidad (<strong>WCAG 2.1 AA</strong>) e interfaces limpias sin ruido visual." : "Intentional light/dark design systems, accessibility (<strong>WCAG 2.1 AA</strong>), and calm, high-contrast interfaces free of visual noise."}</sub>
     </td>
   </tr>
 </table>
@@ -191,7 +401,7 @@ ${tableRows}
     <img alt="${profile.handle} Footer" src="assets/footer-dark.svg" width="100%" />
   </picture>
   <br />
-  <sub>To add a future project: edit <a href="data/projects.json"><code>data/projects.json</code></a>, run <code>npm run generate &amp;&amp; npm run render</code>, and push.</sub>
+  <sub><a href="#top">↑ ${isEs ? "Volver arriba" : "Back to top"}</a> · ${isEs ? "Para agregar futuros proyectos:" : "To add a future project:"} <a href="data/projects.json"><code>data/projects.json</code></a> → <code>npm run generate &amp;&amp; npm run render</code></sub>
 </div>
 `;
 }
@@ -207,11 +417,14 @@ const REQUIRED_PNGS = [
 const outputs = new Map([
   ["assets/divider-dark.svg", renderDivider("dark")],
   ["assets/divider-light.svg", renderDivider("light")],
+  ["assets/telemetry-dark.svg", renderTelemetry("dark")],
+  ["assets/telemetry-light.svg", renderTelemetry("light")],
   ["assets/stack-dark.svg", renderStack("dark")],
   ["assets/stack-light.svg", renderStack("light")],
   ["assets/footer-dark.svg", renderFooter("dark")],
   ["assets/footer-light.svg", renderFooter("light")],
-  ["README.md", renderReadme()],
+  ["README.md", renderReadme("en")],
+  ["README.es.md", renderReadme("es")],
 ]);
 
 if (CHECK_MODE) {

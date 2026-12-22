@@ -3,7 +3,24 @@
     "handle": "J0ZZUE",
     "name": "Jossue",
     "role": "Full-Stack & Systems Engineer",
+    "roleEs": "Ingeniero Full-Stack y de Sistemas",
     "tagline": "Crafting secure, observable systems & editorial interfaces — from AI orchestration and reactive gateways to AppSec tooling and local-first apps.",
+    "aboutEn": "I design and ship end-to-end software where backend rigor and interface craft carry equal weight. My work centers on multi-tenant architectures, verifiable AI pipelines, air-gapped security tooling, and calm, high-contrast web experiences built to last.",
+    "aboutEs": "Diseño y construyo software de extremo a extremo donde el rigor de backend y el cuidado visual tienen el mismo peso. Mi trabajo se enfoca en arquitecturas multi-tenant, pipelines de IA verificables, herramientas AppSec aisladas e interfaces web limpias y duraderas.",
+    "currentlyEn": [
+      "Building **domain-focused enterprise architectures** with strict multi-tenant isolation and full auditability.",
+      "Deepening **automated RAG evaluation**, Prometheus observability, and cooperative streaming cancellation.",
+      "Documenting reproducible **cloud IaC reference topologies** and hardened container workflows."
+    ],
+    "currentlyEs": [
+      "Diseñando **arquitecturas empresariales por dominio** con aislamiento multi-tenant estricto y auditoría completa.",
+      "Profundizando en **evaluación automatizada de RAG**, observabilidad con Prometheus y cancelación cooperativa en streaming.",
+      "Documentando **topologías de referencia IaC** reproducibles y flujos de contenedores endurecidos."
+    ],
+    "stats": {
+      "adrsDocumented": "11+ ADRs",
+      "ecosystems": "Py · Java · TS"
+    },
     "focusAreas": [
       "AI & Hybrid RAG",
       "Distributed Backends",
@@ -11,6 +28,52 @@
       "Design Systems"
     ]
   },
+  "techBadges": [
+    {
+      "categoryEn": "Languages",
+      "categoryEs": "Lenguajes",
+      "badges": [
+        { "label": "TypeScript", "color": "3178C6", "logo": "typescript" },
+        { "label": "Python", "color": "3776AB", "logo": "python" },
+        { "label": "Java 25", "color": "007396", "logo": "openjdk" },
+        { "label": "SQL", "color": "336791", "logo": "postgresql" }
+      ]
+    },
+    {
+      "categoryEn": "Backend & Data",
+      "categoryEs": "Backend y Datos",
+      "badges": [
+        { "label": "FastAPI", "color": "009688", "logo": "fastapi" },
+        { "label": "Spring Boot", "color": "6DB33F", "logo": "springboot" },
+        { "label": "NestJS", "color": "E0234E", "logo": "nestjs" },
+        { "label": "PostgreSQL", "color": "336791", "logo": "postgresql" },
+        { "label": "Valkey 8", "color": "38BDF8", "logo": "redis" },
+        { "label": "Prisma", "color": "2D3748", "logo": "prisma" }
+      ]
+    },
+    {
+      "categoryEn": "Frontend & Design",
+      "categoryEs": "Frontend y Diseño",
+      "badges": [
+        { "label": "React 19", "color": "2563EB", "logo": "react" },
+        { "label": "Vite 8", "color": "646CFF", "logo": "vite" },
+        { "label": "Tailwind CSS", "color": "0EA5E9", "logo": "tailwindcss" },
+        { "label": "Vitest", "color": "15803D", "logo": "vitest" },
+        { "label": "PWA / OPFS", "color": "6D28D9", "logo": "pwa" }
+      ]
+    },
+    {
+      "categoryEn": "Security & DevOps",
+      "categoryEs": "Seguridad y DevOps",
+      "badges": [
+        { "label": "Docker", "color": "2496ED", "logo": "docker" },
+        { "label": "GitHub Actions", "color": "2088FF", "logo": "githubactions" },
+        { "label": "Trivy SBOM", "color": "1904DA", "logo": "aqua" },
+        { "label": "Prometheus", "color": "E6522C", "logo": "prometheus" },
+        { "label": "Grafana", "color": "F46800", "logo": "grafana" }
+      ]
+    }
+  ],
   "stackColumns": [
     {
       "eyebrow": "01 · BACKEND & SYSTEMS",
@@ -74,11 +137,28 @@
       "version": "v0.2.0",
       "repo": "J0ZZUE/aether",
       "domain": "AI Platform & Hybrid RAG",
+      "domainEs": "Plataforma de IA y RAG Híbrido",
       "accentDark": "#36C2D6",
       "accentLight": "#0B6B7A",
       "metric": "15.4 ms SSE cancel · p95 5.6 ms",
+      "metricEs": "Cancelación SSE 15.4 ms · p95 5.6 ms",
       "stack": ["Python 3.12", "FastAPI", "pgvector", "Valkey 8", "React 19"],
       "summary": "Multi-provider AI platform (local Ollama + cloud), pgvector HNSW + RRF citations, and OWASP LLM default-deny agents.",
+      "summaryEs": "Plataforma de IA multi-proveedor (Ollama local + cloud), RAG híbrido con pgvector HNSW + RRF y agentes default-deny.",
+      "challengeEn": "Running production AI often splits across disconnected UIs, leaked API keys, unsourced answers, and over-privileged agents.",
+      "challengeEs": "Operar IA en producción suele fragmentarse entre interfaces aisladas, claves expuestas, respuestas sin fuentes y agentes con permisos excesivos.",
+      "architectureEn": "Modular FastAPI monolith + ARQ worker, PostgreSQL 16 with pgvector HNSW + RRF (k=60), Valkey 8 Pub/Sub cancellation, and React 19 UI with Run Trace Inspector.",
+      "architectureEs": "Monolito modular FastAPI + worker ARQ, PostgreSQL 16 con pgvector HNSW + RRF (k=60), cancelación Pub/Sub en Valkey 8 e interfaz React 19 con Run Trace Inspector.",
+      "highlightsEn": [
+        "15.4 ms cooperative stream cancellation (SLO < 500 ms)",
+        "AES-256-GCM KeyVault, post-DNS SSRF blocking & anti-zip-bomb ingestion",
+        "22/22 backend tests, mypy --strict & Prometheus /metrics"
+      ],
+      "highlightsEs": [
+        "Cancelación cooperativa de streaming en 15.4 ms (SLO < 500 ms)",
+        "Bóveda AES-256-GCM, bloqueo SSRF post-DNS e ingesta anti-zip-bomb",
+        "22/22 tests backend, mypy --strict y métricas Prometheus"
+      ],
       "screenshotDark": "c:/Users/Jossue/Documents/GitHub/aether/docs/screenshots/03-chat-rag-dark.png",
       "screenshotLight": "c:/Users/Jossue/Documents/GitHub/aether/docs/screenshots/04-chat-rag-light.png"
     },
@@ -90,11 +170,28 @@
       "version": "v1.0.0",
       "repo": "J0ZZUE/apiforge",
       "domain": "API Gateway & Governance",
+      "domainEs": "API Gateway y Gobernanza",
       "accentDark": "#38BDF8",
       "accentLight": "#0369A1",
       "metric": "8.4 ms p95 · PG18 FORCE RLS",
+      "metricEs": "8.4 ms p95 · PG18 FORCE RLS",
       "stack": ["Java 25 LTS", "Spring Boot 4.2", "PostgreSQL 18", "Valkey 8 Lua", "React 19"],
       "summary": "Multi-tenant API control plane and reactive Netty gateway with atomic Lua rate limits, secret redaction, and Developer Portal.",
+      "summaryEs": "Plano de control multi-tenant y gateway reactivo sobre Netty con rate limit atómico en Lua, redacción de secretos y Developer Portal.",
+      "challengeEn": "Managing multi-tenant APIs reliably requires separating high-throughput data traffic from governance without risking cross-tenant leaks or exposed secrets.",
+      "challengeEs": "Gestionar APIs multi-tenant exige separar el tráfico de datos de la gobernanza sin fugas entre organizaciones ni secretos en logs.",
+      "architectureEn": "Reactive Netty gateway + Spring Boot 4.2 control-api + Valkey Streams telemetry-worker, backed by PostgreSQL 18 FORCE RLS and NOBYPASSRLS runtime roles.",
+      "architectureEs": "Gateway reactivo sobre Netty + control-api en Spring Boot 4.2 + telemetry-worker sobre Valkey Streams, respaldados por PostgreSQL 18 FORCE RLS.",
+      "highlightsEn": [
+        "Atomic Sliding Window Lua rate limits & < 2 s Pub/Sub key revocation",
+        "Mandatory SecretRedactor, Anti-SSRF upstream guard & RFC 9457 errors",
+        "5/5 Maven modules green + 7/7 Vitest UI tests + k6/K8s/Terraform IaC"
+      ],
+      "highlightsEs": [
+        "Rate limits atómicos en Lua y revocación de claves vía Pub/Sub (< 2 s)",
+        "SecretRedactor obligatorio, protección Anti-SSRF y errores RFC 9457",
+        "5/5 módulos Maven en verde + 7/7 tests Vitest + IaC k6/K8s/Terraform"
+      ],
       "screenshotDark": "c:/Users/Jossue/Documents/GitHub/apiforge/docs/screenshots/overview-dark.png",
       "screenshotLight": "c:/Users/Jossue/Documents/GitHub/apiforge/docs/screenshots/overview-light.png"
     },
@@ -106,11 +203,28 @@
       "version": "v1.0.0",
       "repo": "J0ZZUE/devvault",
       "domain": "AppSec & Repository Intelligence",
+      "domainEs": "AppSec e Inteligencia de Repositorios",
       "accentDark": "#818CF8",
       "accentLight": "#4338CA",
       "metric": "4 SHA-256 air-gapped analyzers",
+      "metricEs": "4 analizadores air-gapped SHA-256",
       "stack": ["NestJS 12", "TypeScript", "Prisma 7", "PostgreSQL 18", "Docker"],
       "summary": "Air-gapped repository intelligence platform generating SPDX SBOMs, SAST, redacted secrets, and editorial PDF 1.4 audit reports.",
+      "summaryEs": "Plataforma aislada de inteligencia de repositorios con SBOM SPDX, SAST, secretos redactados y reportes PDF 1.4.",
+      "challengeEn": "Auditing untrusted source code safely requires strict network/filesystem isolation, reproducible scanner versions, and zero raw secret exposure.",
+      "challengeEs": "Auditar código fuente sin riesgo requiere aislamiento estricto de red y archivos, versiones fijadas y cero exposición de secretos.",
+      "architectureEn": "NestJS 12 + Prisma 7 + BullMQ orchestrating 4 digest-pinned Docker containers (Syft, Semgrep CE, Betterleaks, OSV-Scanner) with --network=none and --read-only.",
+      "architectureEs": "NestJS 12 + Prisma 7 + BullMQ orquestando 4 contenedores Docker fijados por SHA-256 (Syft, Semgrep CE, Betterleaks, OSV-Scanner) con --network=none y --read-only.",
+      "highlightsEn": [
+        "Benchmarked against real GitHub repos (express, flask, gin & symlink block on zod)",
+        "Zero-dependency editorial PDF 1.4 generator & formula-safe CSV exports",
+        "31/31 pilot + unit tests & 5/5 live E2E suites verified"
+      ],
+      "highlightsEs": [
+        "Probado en repos públicos reales (express, flask, gin y bloqueo symlink en zod)",
+        "Generador PDF 1.4 editorial sin dependencias y CSV protegido contra fórmulas",
+        "31/31 pruebas piloto/unitarias y 5/5 suites E2E verificadas"
+      ],
       "screenshotDark": "c:/Users/Jossue/Documents/GitHub/devvault/docs/screenshots/overview-dark.png",
       "screenshotLight": "c:/Users/Jossue/Documents/GitHub/devvault/docs/screenshots/overview-light.png"
     },
@@ -122,11 +236,28 @@
       "version": "v1.0.0",
       "repo": null,
       "domain": "Local-First Document Studio",
+      "domainEs": "Estudio Documental Local-First",
       "accentDark": "#EA7054",
       "accentLight": "#B83B28",
       "metric": "20+ formats · 100% client-side PWA",
+      "metricEs": "20+ formatos · PWA 100% cliente",
       "stack": ["React 19", "TypeScript 7", "Vite 8", "OPFS / WASM", "Tailwind v4"],
       "summary": "Proprietary local-first editorial PDF studio & multi-format converter with searchable OCR, AES-256 encryption, and 12 semantic themes.",
+      "summaryEs": "Estudio editorial propietario de PDF y conversión multi-formato con OCR buscable, cifrado AES-256 y 12 temas semánticos.",
+      "challengeEn": "Most online PDF utilities impose artificial size caps, watermarks, ads, and require uploading private documents to third-party clouds.",
+      "challengeEs": "La mayoría de herramientas PDF online imponen límites de peso, marcas de agua, anuncios y suben documentos privados a servidores externos.",
+      "architectureEn": "100% browser-native engine combining OPFS storage, Web Workers, pdf-lib, pdfjs-dist, Tesseract OCR, and Vite 8 automatic code splitting as an offline PWA.",
+      "architectureEs": "Motor 100% en navegador con OPFS, Web Workers, pdf-lib, pdfjs-dist, OCR Tesseract y code splitting en Vite 8 como PWA offline.",
+      "highlightsEn": [
+        "Bidirectional Office/Web/Data conversion with real editable tables",
+        "12 adaptive semantic light/dark themes & keyboard-driven light table",
+        "Oxlint 0 warnings, TypeScript 7 clean & 53/53 Vitest unit tests"
+      ],
+      "highlightsEs": [
+        "Conversión bidireccional Office/Web/Datos preservando tablas editables",
+        "12 temas semánticos claro/oscuro y mesa de luz controlada por teclado",
+        "Oxlint 0 warnings, TypeScript 7 limpio y 53/53 tests Vitest"
+      ],
       "screenshotDark": "c:/Users/Jossue/Documents/Apps/folio/docs/screenshots/home-dark.png",
       "screenshotLight": "c:/Users/Jossue/Documents/Apps/folio/docs/screenshots/home-light.png"
     }

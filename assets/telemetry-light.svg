@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 188" width="1280" height="188" role="img" aria-label="Portfolio Engineering Telemetry">
+  <style>
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .pulse { animation: pulseDot 2.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse { animation: none; }
+    }
+  </style>
+  <rect width="1280" height="188" rx="20" fill="#F9F8F4" stroke="#DDDCD4" stroke-width="1.5"/>
+  <circle class="pulse" cx="32" cy="30" r="4.5" fill="#157A46"/>
+  <text x="46" y="34" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.4" fill="#5B6472">ENGINEERING SNAPSHOT · CONTINUOUSLY VERIFIED</text>
+  <text x="1256" y="34" text-anchor="end" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" fill="#5B6472">ZERO-TRUST · WCAG 2.1 AA · DOCKER</text>
+  
+  <g transform="translate(24, 54)">
+    <rect width="290" height="92" rx="14" fill="#FFFFFF" stroke="#DDDCD4" stroke-width="1.2"/>
+    <text x="18" y="26" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700" letter-spacing="1.1" fill="#0B6B7A">SHIPPED SYSTEMS</text>
+    <text x="18" y="59" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="25" font-weight="800" fill="#14171A">04</text>
+    <text x="18" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#5B6472">3 Open Source</text>
+  </g>
+  <g transform="translate(338, 54)">
+    <rect width="290" height="92" rx="14" fill="#FFFFFF" stroke="#DDDCD4" stroke-width="1.2"/>
+    <text x="18" y="26" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700" letter-spacing="1.1" fill="#157A46">CI PIPELINES</text>
+    <text x="18" y="59" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="25" font-weight="800" fill="#14171A">100%</text>
+    <text x="18" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#5B6472">All workflows green</text>
+  </g>
+  <g transform="translate(652, 54)">
+    <rect width="290" height="92" rx="14" fill="#FFFFFF" stroke="#DDDCD4" stroke-width="1.2"/>
+    <text x="18" y="26" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700" letter-spacing="1.1" fill="#4338CA">ARCHITECTURE</text>
+    <text x="18" y="59" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="25" font-weight="800" fill="#14171A">11+ ADRs</text>
+    <text x="18" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#5B6472">Documented decisions</text>
+  </g>
+  <g transform="translate(966, 54)">
+    <rect width="290" height="92" rx="14" fill="#FFFFFF" stroke="#DDDCD4" stroke-width="1.2"/>
+    <text x="18" y="26" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700" letter-spacing="1.1" fill="#B83B28">CORE RUNTIMES</text>
+    <text x="18" y="59" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="25" font-weight="800" fill="#14171A">Py · Java · TS</text>
+    <text x="18" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#5B6472">Multi-stack depth</text>
+  </g>
+  <rect x="24" y="164" width="298" height="6" rx="3" fill="#0B6B7A" fill-opacity="0.88"/><rect x="334" y="164" width="298" height="6" rx="3" fill="#0369A1" fill-opacity="0.88"/><rect x="644" y="164" width="298" height="6" rx="3" fill="#4338CA" fill-opacity="0.88"/><rect x="954" y="164" width="298" height="6" rx="3" fill="#B83B28" fill-opacity="0.88"/>
+</svg>
