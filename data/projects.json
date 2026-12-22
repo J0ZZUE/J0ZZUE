@@ -1,0 +1,126 @@
+{
+  "profile": {
+    "handle": "J0ZZUE",
+    "name": "Jossue",
+    "role": "Full-Stack & Systems Engineer",
+    "tagline": "Designing secure, observable, production-grade platforms — from AI orchestration and reactive gateways to AppSec tooling and local-first apps.",
+    "focusAreas": [
+      "AI Systems & RAG",
+      "Distributed Backends",
+      "AppSec & Isolation",
+      "Editorial UI / UX"
+    ]
+  },
+  "stackColumns": [
+    {
+      "eyebrow": "01 · BACKEND & SYSTEMS",
+      "title": "Services & Data Engines",
+      "accentDark": "#36C2D6",
+      "accentLight": "#0B6B7A",
+      "items": [
+        "Python 3.12 · FastAPI",
+        "Java 25 · Spring Boot 4",
+        "NestJS 12 · Node.js 22",
+        "PostgreSQL (RLS / pgvector)",
+        "Valkey 8 (BSD-3 · Lua)"
+      ]
+    },
+    {
+      "eyebrow": "02 · AI & DATA",
+      "title": "Applied AI Pipelines",
+      "accentDark": "#3DD68C",
+      "accentLight": "#157A46",
+      "items": [
+        "Hybrid RAG (HNSW + RRF)",
+        "Ollama Local Models",
+        "OpenAI · Anthropic · Gemini",
+        "SSE Streaming & Cancel",
+        "FinOps Token Quotas"
+      ]
+    },
+    {
+      "eyebrow": "03 · FRONTEND & UX",
+      "title": "Editorial Interfaces",
+      "accentDark": "#818CF8",
+      "accentLight": "#4338CA",
+      "items": [
+        "React 19 · TypeScript",
+        "Vite 8 · Tailwind CSS v4",
+        "Design Tokens · Dark/Light",
+        "WCAG 2.1 AA Accessibility",
+        "PWA · OPFS · Web Workers"
+      ]
+    },
+    {
+      "eyebrow": "04 · SECURITY & DEVOPS",
+      "title": "Zero-Trust Operations",
+      "accentDark": "#EA7054",
+      "accentLight": "#B83B28",
+      "items": [
+        "Docker Air-Gapped Workers",
+        "OWASP LLM · Anti-SSRF",
+        "Trivy · SBOM SPDX",
+        "GitHub Actions CI/CD",
+        "Prometheus · Grafana"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "aether",
+      "name": "Aether",
+      "visibility": "public",
+      "status": "featured",
+      "version": "v0.2.0",
+      "repo": "J0ZZUE/aether",
+      "domain": "AI Platform & Hybrid RAG",
+      "accentDark": "#36C2D6",
+      "accentLight": "#0B6B7A",
+      "metric": "15.4 ms SSE cancel · p95 5.6 ms",
+      "stack": ["Python 3.12", "FastAPI", "pgvector", "Valkey 8", "React 19"],
+      "summary": "Multi-provider AI platform (local Ollama + cloud), pgvector HNSW + RRF citations, and OWASP LLM default-deny agents."
+    },
+    {
+      "id": "apiforge",
+      "name": "APIForge",
+      "visibility": "public",
+      "status": "featured",
+      "version": "v1.0.0",
+      "repo": "J0ZZUE/apiforge",
+      "domain": "API Gateway & Governance",
+      "accentDark": "#38BDF8",
+      "accentLight": "#0369A1",
+      "metric": "8.4 ms p95 · PG18 FORCE RLS",
+      "stack": ["Java 25 LTS", "Spring Boot 4.2", "PostgreSQL 18", "Valkey 8 Lua", "React 19"],
+      "summary": "Multi-tenant API control plane and reactive Netty gateway with atomic Lua rate limits, secret redaction, and Developer Portal."
+    },
+    {
+      "id": "devvault",
+      "name": "DevVault",
+      "visibility": "public",
+      "status": "featured",
+      "version": "v1.0.0",
+      "repo": "J0ZZUE/devvault",
+      "domain": "AppSec & Repository Intelligence",
+      "accentDark": "#818CF8",
+      "accentLight": "#4338CA",
+      "metric": "4 SHA-256 air-gapped analyzers",
+      "stack": ["NestJS 12", "TypeScript", "Prisma 7", "PostgreSQL 18", "Docker"],
+      "summary": "Air-gapped repository intelligence platform generating SPDX SBOMs, SAST, redacted secrets, and editorial PDF 1.4 audit reports."
+    },
+    {
+      "id": "folio",
+      "name": "Folio",
+      "visibility": "private",
+      "status": "featured",
+      "version": "v1.0.0",
+      "repo": null,
+      "domain": "Local-First Document Studio",
+      "accentDark": "#EA7054",
+      "accentLight": "#B83B28",
+      "metric": "20+ formats · 100% client-side PWA",
+      "stack": ["React 19", "TypeScript 7", "Vite 8", "OPFS / WASM", "Tailwind v4"],
+      "summary": "Proprietary local-first editorial PDF studio & multi-format converter with searchable OCR, AES-256 encryption, and 12 semantic themes."
+    }
+  ]
+}

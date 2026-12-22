@@ -1,0 +1,9 @@
+{
+  "name": "j0zzue-profile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node scripts/generate-profile.mjs",
+    "check": "node scripts/generate-profile.mjs --check"
+  }
+}

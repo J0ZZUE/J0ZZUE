@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 300" width="1280" height="300" role="img" aria-label="J0ZZUE — Full-Stack &amp; Systems Engineer">
+  <defs>
+    <linearGradient id="bg-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7F7F4" />
+      <stop offset="100%" stop-color="#EFEFE9" />
+    </linearGradient>
+    <radialGradient id="g1-light" cx="82%" cy="18%" r="52%">
+      <stop offset="0%" stop-color="#0B6B7A" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#F7F7F4" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="g2-light" cx="14%" cy="88%" r="46%">
+      <stop offset="0%" stop-color="#4338CA" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#F7F7F4" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="dots-light" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#14171A" fill-opacity="0.06" />
+    </pattern>
+  </defs>
+  <rect width="1280" height="300" rx="22" fill="url(#bg-light)" />
+  <rect width="1280" height="300" rx="22" fill="url(#dots-light)" />
+  <rect width="1280" height="300" rx="22" fill="url(#g1-light)" />
+  <rect width="1280" height="300" rx="22" fill="url(#g2-light)" />
+  <rect x="0.75" y="0.75" width="1278.5" height="298.5" rx="21.25" fill="none" stroke="#DDDCD4" stroke-width="1.5" />
+
+  <g transform="translate(64, 54)">
+    <rect width="48" height="48" rx="13" fill="#0B6B7A" />
+    <text x="24" y="34" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="26" font-weight="800" fill="#FFFFFF">J</text>
+    <text x="64" y="21" font-family="'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="700" letter-spacing="2" fill="#0B6B7A">J0ZZUE · ENGINEERING PORTFOLIO</text>
+    <text x="64" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#5B6472">Full-Stack &amp; Systems Engineer</text>
+
+    <text x="0" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="60" font-weight="800" letter-spacing="-1.8" fill="#14171A">Jossue</text>
+    <text x="0" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" fill="#334155">Building secure, observable, production-grade platforms —</text>
+    <text x="0" y="174" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" fill="#5B6472">from AI orchestration &amp; reactive gateways to AppSec &amp; local-first apps.</text>
+  </g>
+
+  <g transform="translate(820, 42)">
+    <rect width="396" height="216" rx="18" fill="#FFFFFF" stroke="#DDDCD4" stroke-width="1.2" />
+    <circle cx="28" cy="30" r="4.5" fill="#157A46" />
+    <text x="42" y="34" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#5B6472">PORTFOLIO SNAPSHOT</text>
+    <line x1="24" y1="50" x2="372" y2="50" stroke="#DDDCD4" />
+    <text x="24" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="800" fill="#14171A">4 Shipped Systems</text>
+    <text x="24" y="102" font-family="'SFMono-Regular', Consolas, monospace" font-size="11.5" fill="#5B6472">3 Open Source · 1 Proprietary</text>
+    
+      <rect x="24" y="120" width="168" height="32" rx="10" fill="#F5F5F0" stroke="#DDDCD4" />
+      <circle cx="40" cy="136" r="4" fill="#0B6B7A" />
+      <text x="52" y="140" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#334155">AI Systems &amp; RAG</text>
+      <rect x="204" y="120" width="168" height="32" rx="10" fill="#F5F5F0" stroke="#DDDCD4" />
+      <circle cx="220" cy="136" r="4" fill="#157A46" />
+      <text x="232" y="140" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#334155">Distributed Backends</text>
+      <rect x="24" y="162" width="168" height="32" rx="10" fill="#F5F5F0" stroke="#DDDCD4" />
+      <circle cx="40" cy="178" r="4" fill="#4338CA" />
+      <text x="52" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#334155">AppSec &amp; Isolation</text>
+      <rect x="204" y="162" width="168" height="32" rx="10" fill="#F5F5F0" stroke="#DDDCD4" />
+      <circle cx="220" cy="178" r="4" fill="#B83B28" />
+      <text x="232" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#334155">Editorial UI / UX</text>
+  </g>
+</svg>
