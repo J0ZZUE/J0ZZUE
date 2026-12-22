@@ -70,6 +70,7 @@ const SECTIONS = [
   { num: "04", en: "CAPABILITIES & STACK", es: "CAPACIDADES Y STACK", metaEn: "MULTI-RUNTIME", metaEs: "MULTI-RUNTIME" },
   { num: "05", en: "LIVE TELEMETRY & 3D CONTRIBUTIONS", es: "TELEMETRÍA EN VIVO Y CONTRIBUCIONES 3D", metaEn: "AUTO-SYNC · 6H", metaEs: "SYNC AUTO · 6H" },
   { num: "06", en: "ENGINEERING PRINCIPLES", es: "PRINCIPIOS DE INGENIERÍA", metaEn: "STANDARDS", metaEs: "ESTÁNDARES" },
+  { num: "07", en: "PLAYGROUND & DEV LOUNGE", es: "PLAYGROUND Y DEV LOUNGE", metaEn: "JUST FOR FUN", metaEs: "POR PURO GUSTO" },
 ];
 
 function renderSectionHeader(section, mode, lang) {
@@ -362,6 +363,108 @@ function renderPrinciples(mode, lang) {
 `;
 }
 
+function renderRepoOrbit(mode, lang) {
+  const c = PALETTE[mode];
+  const isDark = mode === "dark";
+  const isEs = lang === "es";
+
+  const radii = [54, 86, 118, 146];
+  const durations = [14, 20, 28, 36];
+  const startAngles = [-35, 70, 190, 300];
+  const planets = featured.slice(0, 4).map((p, idx) => ({
+    r: radii[idx],
+    dur: durations[idx],
+    angle: startAngles[idx],
+    name: p.name,
+    domain: (isEs ? p.domainEs || p.domain : p.domain).split("&")[0].trim(),
+    ver: p.version,
+    vis: p.visibility === "public" ? "PUBLIC" : "PRIVATE",
+    col: isDark ? p.accentDark : p.accentLight,
+    ring: idx === 1,
+  }));
+
+  const cx = 290;
+  const cy = 170;
+
+  const orbitRings = planets
+    .map(
+      (pl) =>
+        `<circle cx="${cx}" cy="${cy}" r="${pl.r}" fill="none" stroke="${c.border}" stroke-width="1.2" stroke-dasharray="4 6"/>`
+    )
+    .join("");
+
+  const orbitBodies = planets
+    .map(
+      (pl, i) => `
+    <g class="orb o${i + 1}" style="transform-origin:${cx}px ${cy}px; animation-duration:${pl.dur}s;">
+      <g transform="rotate(${pl.angle}, ${cx}, ${cy})">
+        ${pl.ring ? `<ellipse cx="${cx + pl.r}" cy="${cy}" rx="14" ry="5" fill="none" stroke="${pl.col}" stroke-opacity="0.65" stroke-width="1.4" transform="rotate(-18, ${cx + pl.r}, ${cy})"/>` : ""}
+        <circle cx="${cx + pl.r}" cy="${cy}" r="11" fill="${pl.col}" fill-opacity="0.22"/>
+        <circle cx="${cx + pl.r}" cy="${cy}" r="6.5" fill="${pl.col}"/>
+      </g>
+    </g>`
+    )
+    .join("");
+
+  const listRows = planets
+    .map(
+      (pl, i) => `
+    <g transform="translate(24, ${64 + i * 56})">
+      <rect width="584" height="44" rx="11" fill="${c.elev}" stroke="${c.border}" stroke-width="1"/>
+      <circle cx="20" cy="22" r="5" fill="${pl.col}"/>
+      <text x="36" y="19" font-family="${FONT_MONO}" font-size="9" font-weight="700" letter-spacing="1" fill="${c.muted}">ORBIT 0${i + 1} · ${pl.dur}s</text>
+      <text x="36" y="34" font-family="${FONT_SANS}" font-size="13.5" font-weight="700" fill="${c.text}">${esc(pl.name)}</text>
+      <text x="160" y="34" font-family="${FONT_SANS}" font-size="11.5" fill="${c.muted}">${esc(pl.domain)}</text>
+      <rect x="444" y="11" width="54" height="22" rx="6" fill="${c.card}" stroke="${c.border}" stroke-width="1"/>
+      <text x="471" y="25.5" text-anchor="middle" font-family="${FONT_MONO}" font-size="9.5" font-weight="700" fill="${c.sub}">${esc(pl.ver)}</text>
+      <text x="564" y="26" text-anchor="end" font-family="${FONT_MONO}" font-size="9.5" font-weight="700" fill="${pl.vis === "PUBLIC" ? c.ok : c.amber}">${pl.vis}</text>
+    </g>`
+    )
+    .join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-label="${isEs ? "Sistema solar de repositorios" : "Repository solar system orbit"}">
+  <defs>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="${c.accent}" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="${c.accent}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sunCore" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${c.accent}"/>
+      <stop offset="100%" stop-color="${c.violet}"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .orb { animation: orbitSpin 20s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .orb { animation: none; }
+    }
+  </style>
+
+  <rect width="1280" height="340" rx="22" fill="${c.bg}" stroke="${c.border}" stroke-width="1.5"/>
+
+  <!-- Left: Solar System -->
+  <circle cx="${cx}" cy="${cy}" r="154" fill="url(#sunGlow)" fill-opacity="0.24"/>
+  ${orbitRings}
+  ${orbitBodies}
+  <circle cx="${cx}" cy="${cy}" r="28" fill="url(#sunCore)"/>
+  <text x="${cx}" y="${cy + 7}" text-anchor="middle" font-family="${FONT_SANS}" font-size="22" font-weight="800" fill="#FFFFFF">J</text>
+  <text x="34" y="34" font-family="${FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="${c.accent}">${isEs ? "ÓRBITA DE REPOSITORIOS" : "REPOSITORY SOLAR SYSTEM"}</text>
+
+  <!-- Right: Active Orbits Telemetry -->
+  <g transform="translate(612, 22)">
+    <rect width="632" height="296" rx="16" fill="${c.card}" stroke="${c.border}" stroke-width="1.2"/>
+    <text x="24" y="34" font-family="${FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="${c.accent}">${isEs ? "ÓRBITAS ACTIVAS DEL ECOSISTEMA" : "ACTIVE ECOSYSTEM ORBITS"}</text>
+    <text x="608" y="34" text-anchor="end" font-family="${FONT_MONO}" font-size="10" fill="${c.muted}">${featured.length} SYSTEMS</text>
+    ${listRows}
+  </g>
+</svg>
+`;
+}
+
 function renderFooter(mode) {
   const c = PALETTE[mode];
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 84" width="1280" height="84" role="img" aria-label="${esc(profile.handle)} Footer">
@@ -516,6 +619,7 @@ function renderReadme(lang) {
   <p>
     <a href="https://github.com/${user}/${user}/actions/workflows/verify.yml"><img src="https://github.com/${user}/${user}/actions/workflows/verify.yml/badge.svg" alt="Verify Profile CI" /></a>
     <a href="https://github.com/${user}/${user}/actions/workflows/dynamic-assets.yml"><img src="https://github.com/${user}/${user}/actions/workflows/dynamic-assets.yml/badge.svg" alt="Dynamic Assets" /></a>
+    <img src="https://komarev.com/ghpvc/?username=${user}&amp;label=Visitors&amp;color=0B6B7A&amp;style=flat-square" alt="Profile Visitors" />
     <img src="https://img.shields.io/badge/Systems-${featured.length}%20Shipped-0B6B7A?style=flat-square" alt="Systems Shipped" />
     <img src="https://img.shields.io/badge/Standard-Zero--Trust%20%C2%B7%20WCAG%20AA-157A46?style=flat-square" alt="Engineering Standards" />
   </p>
@@ -527,6 +631,7 @@ function renderReadme(lang) {
     <a href="#stack"><strong>04 Stack</strong></a> ·
     <a href="#telemetry"><strong>${isEs ? "05 Telemetría" : "05 Telemetry"}</strong></a> ·
     <a href="#principles"><strong>${isEs ? "06 Principios" : "06 Principles"}</strong></a> ·
+    <a href="#fun"><strong>07 Lounge</strong></a> ·
     <a href="docs/ADDING-PROJECTS.md"><strong>${isEs ? "+ Agregar" : "+ Add Project"}</strong></a>
   </p>
 </div>
@@ -578,6 +683,36 @@ ${renderProjectBentoGrid(lang)}
 ${renderDeepDives(lang)}
 
 </details>
+
+<br />
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/repo-orbit${suffix}-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/repo-orbit${suffix}-light.svg" />
+    <img alt="Repository Solar System Orbit" src="assets/repo-orbit${suffix}-dark.svg" width="100%" />
+  </picture>
+</p>
+
+<table width="100%">
+  <tr>
+    ${featured
+      .filter((p) => p.visibility === "public" && p.repo)
+      .slice(0, 3)
+      .map(
+        (p) => `<td width="33%" align="center">
+      <a href="https://github.com/${p.repo}">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=${user}&amp;repo=${p.id}&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" />
+          <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=${user}&amp;repo=${p.id}&amp;bg_color=F9F8F4&amp;border_color=DDDCD4&amp;title_color=0B6B7A&amp;icon_color=157A46&amp;text_color=334155&amp;border_radius=12" />
+          <img alt="${p.name} Live Pin" src="https://github-readme-stats.vercel.app/api/pin/?username=${user}&amp;repo=${p.id}&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" width="100%" />
+        </picture>
+      </a>
+    </td>`
+      )
+      .join("\n    ")}
+  </tr>
+</table>
 
 <br />
 
@@ -647,6 +782,27 @@ ${sectionPic("06", lang, isEs ? "Principios de Ingeniería" : "Engineering Princ
 
 <br />
 
+<a id="fun"></a>
+${sectionPic("07", lang, isEs ? "Playground y Dev Lounge" : "Playground & Dev Lounge")}
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="${liveBase}/dev-lounge${suffix}-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="${liveBase}/dev-lounge${suffix}-light.svg" />
+    <img alt="Dev Lounge &amp; Companion Bot" src="${liveBase}/dev-lounge${suffix}-dark.svg" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://readme-jokes.vercel.app/api?bgColor=%23090C12&amp;borderColor=%23222A38&amp;qColor=%2336C2D6&amp;aColor=%23CBD5E1&amp;textColor=%23CBD5E1" />
+    <source media="(prefers-color-scheme: light)" srcset="https://readme-jokes.vercel.app/api?bgColor=%23F9F8F4&amp;borderColor=%23DDDCD4&amp;qColor=%230B6B7A&amp;aColor=%23334155&amp;textColor=%23334155" />
+    <img alt="Daily Developer Joke" src="https://readme-jokes.vercel.app/api?bgColor=%23090C12&amp;borderColor=%23222A38&amp;qColor=%2336C2D6&amp;aColor=%23CBD5E1&amp;textColor=%23CBD5E1" />
+  </picture>
+</p>
+
+<br />
+
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg" />
@@ -655,6 +811,12 @@ ${sectionPic("06", lang, isEs ? "Principios de Ingeniería" : "Engineering Princ
   </picture>
   <br />
   <sub><a href="#top">↑ ${isEs ? "Volver arriba" : "Back to top"}</a> · ${isEs ? "Para agregar futuros proyectos:" : "To add a future project:"} <a href="data/projects.json"><code>data/projects.json</code></a> → <code>npm run render &amp;&amp; npm run generate</code></sub>
+  <br /><br />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=waving&amp;section=footer&amp;height=86&amp;color=0:090C12,55:0B6B7A,100:36C2D6" />
+    <source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=waving&amp;section=footer&amp;height=86&amp;color=0:F9F8F4,55:5BBAD0,100:0B6B7A" />
+    <img alt="" src="https://capsule-render.vercel.app/api?type=waving&amp;section=footer&amp;height=86&amp;color=0:090C12,55:0B6B7A,100:36C2D6" width="100%" />
+  </picture>
 </div>
 `;
 }
@@ -673,6 +835,10 @@ const outputs = new Map([
   ["assets/ecosystem-light.svg", renderEcosystem("light", "en")],
   ["assets/ecosystem-es-dark.svg", renderEcosystem("dark", "es")],
   ["assets/ecosystem-es-light.svg", renderEcosystem("light", "es")],
+  ["assets/repo-orbit-dark.svg", renderRepoOrbit("dark", "en")],
+  ["assets/repo-orbit-light.svg", renderRepoOrbit("light", "en")],
+  ["assets/repo-orbit-es-dark.svg", renderRepoOrbit("dark", "es")],
+  ["assets/repo-orbit-es-light.svg", renderRepoOrbit("light", "es")],
   ["assets/stack-dark.svg", renderStack("dark")],
   ["assets/stack-light.svg", renderStack("light")],
   ["assets/principles-dark.svg", renderPrinciples("dark", "en")],

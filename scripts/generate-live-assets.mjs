@@ -588,6 +588,166 @@ function renderDashboardSvg(mode, lang, metrics) {
 `;
 }
 
+function renderDevLoungeSvg(mode, lang, metrics) {
+  const c = PALETTE[mode];
+  const isEs = lang === "es";
+  const cups = Math.max(metrics.totalCommits * 2, 12);
+  const fuelLine = isEs
+    ? `~${cups} tazas  →  ${metrics.totalCommits} commits enviados`
+    : `~${cups} cups  →  ${metrics.totalCommits} commits shipped`;
+  const moodLine = isEs
+    ? `EN ZONA · racha de ${metrics.activeStreak}d · ${metrics.releasesCount} releases`
+    : `IN THE ZONE · ${metrics.activeStreak}d active streak · ${metrics.releasesCount} releases`;
+  const factsLine = isEs
+    ? `0 builds rotos · oscuro/claro nativo · 100% reproducible`
+    : `0 broken builds · dark/light native · 100% reproducible`;
+
+  const aria = isEs ? "Dev Lounge animado y medidores divertidos" : "Animated Dev Lounge and fun live meters";
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 270" width="1280" height="270" role="img" aria-label="${esc(aria)}">
+  <defs>
+    <linearGradient id="fuelGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="${c.accent}"/>
+      <stop offset="100%" stop-color="${c.ok}"/>
+    </linearGradient>
+    <linearGradient id="botGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${c.accent}"/>
+      <stop offset="100%" stop-color="${c.violet}"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes steamRise {
+      0% { opacity: 0; transform: translateY(6px); }
+      35% { opacity: 0.72; }
+      100% { opacity: 0; transform: translateY(-18px); }
+    }
+    @keyframes blinkEyes {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.12); }
+    }
+    @keyframes codePulse {
+      0%, 100% { opacity: 0.92; }
+      50% { opacity: 0.42; }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .steam1 { animation: steamRise 2.8s ease-in-out infinite; }
+    .steam2 { animation: steamRise 2.8s ease-in-out 0.9s infinite; }
+    .steam3 { animation: steamRise 2.8s ease-in-out 1.8s infinite; }
+    .eye { transform-box: fill-box; transform-origin: center; animation: blinkEyes 4.2s infinite; }
+    .c1 { animation: codePulse 2.4s ease-in-out infinite; }
+    .c2 { animation: codePulse 2.4s ease-in-out 0.6s infinite; }
+    .c3 { animation: codePulse 2.4s ease-in-out 1.2s infinite; }
+    .pulse { animation: pulseDot 2.2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .steam1, .steam2, .steam3, .eye, .c1, .c2, .c3, .pulse { animation: none; opacity: 1; transform: none; }
+    }
+  </style>
+
+  <rect width="1280" height="270" rx="22" fill="${c.bg}" stroke="${c.border}" stroke-width="1.5"/>
+
+  <!-- Left Pane: Minimalist Coding Desk & Companion Bot -->
+  <g transform="translate(24, 22)">
+    <rect width="564" height="226" rx="16" fill="${c.card}" stroke="${c.border}" stroke-width="1.2"/>
+    <text x="22" y="28" font-family="${FONT_MONO}" font-size="10" font-weight="700" letter-spacing="1.2" fill="${c.muted}">${isEs ? "ESCRITORIO NOCTURNO · ONLINE" : "LATE-NIGHT DESK · ONLINE"}</text>
+
+    <!-- Desk surface line -->
+    <line x1="28" y1="196" x2="536" y2="196" stroke="${c.border}" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Ultrawide Monitor -->
+    <g transform="translate(56, 60)">
+      <rect width="268" height="118" rx="12" fill="${c.bg}" stroke="${c.border}" stroke-width="1.6"/>
+      <rect x="10" y="10" width="248" height="98" rx="8" fill="${c.elev}"/>
+      <!-- Window dots -->
+      <circle cx="24" cy="23" r="3" fill="#FF5F56"/>
+      <circle cx="35" cy="23" r="3" fill="#FFBD2E"/>
+      <circle cx="46" cy="23" r="3" fill="#27C93F"/>
+      <!-- Code lines -->
+      <rect class="c1" x="24" y="40" width="118" height="5" rx="2.5" fill="${c.accent}"/>
+      <rect class="c2" x="148" y="40" width="66" height="5" rx="2.5" fill="${c.violet}"/>
+      <rect class="c2" x="34" y="54" width="154" height="5" rx="2.5" fill="${c.sub}" fill-opacity="0.72"/>
+      <rect class="c3" x="34" y="68" width="94" height="5" rx="2.5" fill="${c.ok}"/>
+      <rect class="c1" x="134" y="68" width="84" height="5" rx="2.5" fill="${c.amber}"/>
+      <!-- CI passing pill inside monitor -->
+      <rect x="24" y="84" width="112" height="16" rx="8" fill="${c.bg}" stroke="${c.ok}" stroke-opacity="0.5" stroke-width="1"/>
+      <circle class="pulse" cx="35" cy="92" r="2.8" fill="${c.ok}"/>
+      <text x="44" y="95.5" font-family="${FONT_MONO}" font-size="8.5" font-weight="700" fill="${c.ok}">CI: 100% PASSING</text>
+      <!-- Stand -->
+      <rect x="122" y="118" width="24" height="14" fill="${c.border}"/>
+      <rect x="98" y="131" width="72" height="5" rx="2.5" fill="${c.border}"/>
+    </g>
+
+    <!-- Companion Bot -->
+    <g transform="translate(362, 86)">
+      <!-- Antenna -->
+      <line x1="38" y1="0" x2="38" y2="20" stroke="${c.border}" stroke-width="2.5" stroke-linecap="round"/>
+      <circle class="pulse" cx="38" cy="0" r="4.5" fill="${c.accent}"/>
+      <!-- Body -->
+      <rect x="6" y="20" width="64" height="58" rx="18" fill="${c.elev}" stroke="url(#botGrad)" stroke-width="2"/>
+      <!-- Face visor -->
+      <rect x="15" y="34" width="46" height="24" rx="9" fill="${c.bg}"/>
+      <!-- Blinking Eyes -->
+      <rect class="eye" x="25" y="42" width="7" height="9" rx="3.5" fill="${c.accent}"/>
+      <rect class="eye" x="44" y="42" width="7" height="9" rx="3.5" fill="${c.accent}"/>
+      <!-- Smile -->
+      <path d="M 33 65 Q 38 69 43 65" fill="none" stroke="${c.ok}" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- Base / Feet -->
+      <rect x="20" y="78" width="12" height="10" rx="4" fill="${c.border}"/>
+      <rect x="44" y="78" width="12" height="10" rx="4" fill="${c.border}"/>
+    </g>
+
+    <!-- Coffee Mug with Rising Steam -->
+    <g transform="translate(466, 138)">
+      <path class="steam1" d="M 14 -6 Q 10 -14 14 -22" fill="none" stroke="${c.muted}" stroke-width="2" stroke-linecap="round"/>
+      <path class="steam2" d="M 24 -4 Q 28 -13 24 -22" fill="none" stroke="${c.muted}" stroke-width="2" stroke-linecap="round"/>
+      <path class="steam3" d="M 34 -6 Q 30 -14 34 -22" fill="none" stroke="${c.muted}" stroke-width="2" stroke-linecap="round"/>
+      <!-- Mug Handle -->
+      <path d="M 44 12 C 58 12, 58 38, 44 38" fill="none" stroke="${c.accent}" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Mug Body -->
+      <rect x="6" y="4" width="38" height="46" rx="8" fill="${c.elev}" stroke="${c.accent}" stroke-width="2"/>
+      <rect x="12" y="16" width="26" height="4" rx="2" fill="${c.amber}" fill-opacity="0.7"/>
+      <text x="25" y="36" text-anchor="middle" font-family="${FONT_MONO}" font-size="9" font-weight="700" fill="${c.text}">{}</text>
+      <!-- Saucer -->
+      <rect x="0" y="51" width="50" height="5" rx="2.5" fill="${c.border}"/>
+    </g>
+  </g>
+
+  <!-- Right Pane: Fun Live Telemetry Meters -->
+  <g transform="translate(610, 22)">
+    <rect width="646" height="226" rx="16" fill="${c.card}" stroke="${c.border}" stroke-width="1.2"/>
+    <rect x="24" y="0" width="58" height="3" rx="1.5" fill="${c.accent}"/>
+    <circle class="pulse" cx="29" cy="26" r="4" fill="${c.ok}"/>
+    <text x="42" y="30" font-family="${FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="${c.accent}">${isEs ? "DEV LOUNGE · MEDIDORES DIVERTIDOS" : "DEV LOUNGE · FUEL &amp; SHIP METERS"}</text>
+
+    <!-- Meter 1: Coffee -> Code -->
+    <g transform="translate(24, 56)">
+      <text x="0" y="0" font-family="${FONT_MONO}" font-size="10" font-weight="700" letter-spacing="0.9" fill="${c.muted}">${isEs ? "CONVERSIÓN CAFÉ → CÓDIGO" : "COFFEE → CODE"}</text>
+      <text x="598" y="0" text-anchor="end" font-family="${FONT_MONO}" font-size="11.5" font-weight="700" fill="${c.text}">${esc(fuelLine)}</text>
+      <rect x="0" y="12" width="598" height="10" rx="5" fill="${c.elev}"/>
+      <rect x="0" y="12" width="496" height="10" rx="5" fill="url(#fuelGrad)"/>
+    </g>
+
+    <!-- Meter 2: System Mood -->
+    <g transform="translate(24, 114)">
+      <text x="0" y="0" font-family="${FONT_MONO}" font-size="10" font-weight="700" letter-spacing="0.9" fill="${c.muted}">${isEs ? "ESTADO DEL SISTEMA" : "SYSTEM MOOD"}</text>
+      <text x="598" y="0" text-anchor="end" font-family="${FONT_MONO}" font-size="11.5" font-weight="700" fill="${c.violet}">${esc(moodLine)}</text>
+      <rect x="0" y="12" width="598" height="10" rx="5" fill="${c.elev}"/>
+      <rect x="0" y="12" width="430" height="10" rx="5" fill="${c.violet}"/>
+    </g>
+
+    <!-- Footer Fun Fact Strip -->
+    <g transform="translate(24, 168)">
+      <rect width="598" height="36" rx="10" fill="${c.elev}" stroke="${c.border}" stroke-width="1"/>
+      <circle cx="16" cy="18" r="3.5" fill="${c.amber}"/>
+      <text x="29" y="22" font-family="${FONT_MONO}" font-size="11" font-weight="600" fill="${c.sub}">${esc(factsLine)}</text>
+    </g>
+  </g>
+</svg>
+`;
+}
+
 const metrics = await fetchLiveMetrics();
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
@@ -600,6 +760,10 @@ const files = [
   ["live-dashboard-light.svg", renderDashboardSvg("light", "en", metrics)],
   ["live-dashboard-es-dark.svg", renderDashboardSvg("dark", "es", metrics)],
   ["live-dashboard-es-light.svg", renderDashboardSvg("light", "es", metrics)],
+  ["dev-lounge-dark.svg", renderDevLoungeSvg("dark", "en", metrics)],
+  ["dev-lounge-light.svg", renderDevLoungeSvg("light", "en", metrics)],
+  ["dev-lounge-es-dark.svg", renderDevLoungeSvg("dark", "es", metrics)],
+  ["dev-lounge-es-light.svg", renderDevLoungeSvg("light", "es", metrics)],
 ];
 
 for (const [name, content] of files) {

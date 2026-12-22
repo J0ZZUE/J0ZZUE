@@ -19,6 +19,7 @@
   <p>
     <a href="https://github.com/J0ZZUE/J0ZZUE/actions/workflows/verify.yml"><img src="https://github.com/J0ZZUE/J0ZZUE/actions/workflows/verify.yml/badge.svg" alt="Verify Profile CI" /></a>
     <a href="https://github.com/J0ZZUE/J0ZZUE/actions/workflows/dynamic-assets.yml"><img src="https://github.com/J0ZZUE/J0ZZUE/actions/workflows/dynamic-assets.yml/badge.svg" alt="Dynamic Assets" /></a>
+    <img src="https://komarev.com/ghpvc/?username=J0ZZUE&amp;label=Visitors&amp;color=0B6B7A&amp;style=flat-square" alt="Profile Visitors" />
     <img src="https://img.shields.io/badge/Systems-4%20Shipped-0B6B7A?style=flat-square" alt="Systems Shipped" />
     <img src="https://img.shields.io/badge/Standard-Zero--Trust%20%C2%B7%20WCAG%20AA-157A46?style=flat-square" alt="Engineering Standards" />
   </p>
@@ -30,6 +31,7 @@
     <a href="#stack"><strong>04 Stack</strong></a> ·
     <a href="#telemetry"><strong>05 Telemetría</strong></a> ·
     <a href="#principles"><strong>06 Principios</strong></a> ·
+    <a href="#fun"><strong>07 Lounge</strong></a> ·
     <a href="docs/ADDING-PROJECTS.md"><strong>+ Agregar</strong></a>
   </p>
 </div>
@@ -199,6 +201,48 @@
 
 <br />
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/repo-orbit-es-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/repo-orbit-es-light.svg" />
+    <img alt="Repository Solar System Orbit" src="assets/repo-orbit-es-dark.svg" width="100%" />
+  </picture>
+</p>
+
+<table width="100%">
+  <tr>
+    <td width="33%" align="center">
+      <a href="https://github.com/J0ZZUE/aether">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=aether&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" />
+          <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=aether&amp;bg_color=F9F8F4&amp;border_color=DDDCD4&amp;title_color=0B6B7A&amp;icon_color=157A46&amp;text_color=334155&amp;border_radius=12" />
+          <img alt="Aether Live Pin" src="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=aether&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" width="100%" />
+        </picture>
+      </a>
+    </td>
+    <td width="33%" align="center">
+      <a href="https://github.com/J0ZZUE/apiforge">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=apiforge&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" />
+          <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=apiforge&amp;bg_color=F9F8F4&amp;border_color=DDDCD4&amp;title_color=0B6B7A&amp;icon_color=157A46&amp;text_color=334155&amp;border_radius=12" />
+          <img alt="APIForge Live Pin" src="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=apiforge&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" width="100%" />
+        </picture>
+      </a>
+    </td>
+    <td width="33%" align="center">
+      <a href="https://github.com/J0ZZUE/devvault">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=devvault&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" />
+          <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=devvault&amp;bg_color=F9F8F4&amp;border_color=DDDCD4&amp;title_color=0B6B7A&amp;icon_color=157A46&amp;text_color=334155&amp;border_radius=12" />
+          <img alt="DevVault Live Pin" src="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=devvault&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" width="100%" />
+        </picture>
+      </a>
+    </td>
+  </tr>
+</table>
+
+<br />
+
 <a id="stack"></a>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/section-04-es-dark.svg" />
@@ -294,6 +338,31 @@
 
 <br />
 
+<a id="fun"></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-07-es-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-07-es-light.svg" />
+  <img alt="Playground y Dev Lounge" src="assets/section-07-es-dark.svg" width="100%" />
+</picture>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/dev-lounge-es-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/dev-lounge-es-light.svg" />
+    <img alt="Dev Lounge &amp; Companion Bot" src="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/dev-lounge-es-dark.svg" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://readme-jokes.vercel.app/api?bgColor=%23090C12&amp;borderColor=%23222A38&amp;qColor=%2336C2D6&amp;aColor=%23CBD5E1&amp;textColor=%23CBD5E1" />
+    <source media="(prefers-color-scheme: light)" srcset="https://readme-jokes.vercel.app/api?bgColor=%23F9F8F4&amp;borderColor=%23DDDCD4&amp;qColor=%230B6B7A&amp;aColor=%23334155&amp;textColor=%23334155" />
+    <img alt="Daily Developer Joke" src="https://readme-jokes.vercel.app/api?bgColor=%23090C12&amp;borderColor=%23222A38&amp;qColor=%2336C2D6&amp;aColor=%23CBD5E1&amp;textColor=%23CBD5E1" />
+  </picture>
+</p>
+
+<br />
+
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg" />
@@ -302,4 +371,10 @@
   </picture>
   <br />
   <sub><a href="#top">↑ Volver arriba</a> · Para agregar futuros proyectos: <a href="data/projects.json"><code>data/projects.json</code></a> → <code>npm run render &amp;&amp; npm run generate</code></sub>
+  <br /><br />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=waving&amp;section=footer&amp;height=86&amp;color=0:090C12,55:0B6B7A,100:36C2D6" />
+    <source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=waving&amp;section=footer&amp;height=86&amp;color=0:F9F8F4,55:5BBAD0,100:0B6B7A" />
+    <img alt="" src="https://capsule-render.vercel.app/api?type=waving&amp;section=footer&amp;height=86&amp;color=0:090C12,55:0B6B7A,100:36C2D6" width="100%" />
+  </picture>
 </div>
