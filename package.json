@@ -5,6 +5,7 @@
   "scripts": {
     "generate": "node scripts/generate-profile.mjs",
     "render": "node scripts/render-visuals.mjs",
-    "check": "node scripts/generate-profile.mjs --check"
+    "check": "node scripts/generate-profile.mjs --check",
+    "live": "node scripts/generate-live-assets.mjs --out-dir dist"
   }
 }

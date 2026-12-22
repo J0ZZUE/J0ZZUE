@@ -1,0 +1,4 @@
+node_modules/
+dist/
+profile-3d-contrib/
+.DS_Store

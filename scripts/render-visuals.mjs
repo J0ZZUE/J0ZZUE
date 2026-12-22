@@ -236,6 +236,98 @@ function buildProjectsHtml(mode) {
   };
 }
 
+function buildCardHtml(p, mode) {
+  const isDark = mode === "dark";
+  const bg = isDark ? "#090C12" : "#F9F8F4";
+  const card = isDark ? "#10151E" : "#FFFFFF";
+  const elev = isDark ? "#161D2A" : "#F4F3EE";
+  const border = isDark ? "rgba(255,255,255,0.11)" : "rgba(20,23,26,0.10)";
+  const text = isDark ? "#F8FAFC" : "#14171A";
+  const sub = isDark ? "#CBD5E1" : "#334155";
+  const muted = isDark ? "#8E9AAF" : "#5B6472";
+  const ok = isDark ? "#3DD68C" : "#157A46";
+  const warn = isDark ? "#F0B354" : "#B4690E";
+  const accent = isDark ? p.accentDark : p.accentLight;
+  const visColor = p.visibility === "public" ? ok : warn;
+  const visLabel = p.visibility === "public" ? "PUBLIC" : "PRIVATE";
+  const actionLabel = p.visibility === "public" ? "↗ OPEN REPO" : "PROPRIETARY";
+  const shotUrl = isDark
+    ? (p.screenshotDark ? `/shot/${p.id}-dark.png` : null)
+    : (p.screenshotLight ? `/shot/${p.id}-light.png` : null);
+  const preview = shotUrl
+    ? `<img class="shot" src="${shotUrl}" />`
+    : `<div class="shot-fallback" style="background:radial-gradient(circle at 20% 20%, ${accent}40, transparent 70%), ${elev};"></div>`;
+
+  return `<!doctype html><html><head><meta charset="utf-8"/><style>
+    ${FONT_CSS}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 640px; height: 400px; overflow: hidden; background: ${bg}; }
+    .wrap {
+      width: 640px; height: 400px; padding: 6px;
+      background: ${bg}; font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .card {
+      position: relative; width: 100%; height: 100%; border-radius: 20px; overflow: hidden;
+      background: ${card}; border: 1px solid ${border};
+      box-shadow: ${isDark ? "0 16px 40px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.08)" : "0 12px 30px rgba(20,23,26,0.07), inset 0 1px 0 rgba(255,255,255,0.9)"};
+      display: flex; flex-direction: column;
+    }
+    .accent-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, ${accent}, transparent 75%); z-index: 3; }
+    .media { position: relative; height: 192px; overflow: hidden; background: ${elev}; border-bottom: 1px solid ${border}; }
+    .shot { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; }
+    .shot-fallback { width: 100%; height: 100%; }
+    .media-fade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 54%, ${card} 100%); pointer-events: none; }
+    .top-badges { position: absolute; top: 14px; right: 14px; display: flex; gap: 7px; z-index: 2; }
+    .action-pill {
+      position: absolute; top: 14px; left: 14px; z-index: 2;
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em;
+      padding: 4px 10px; border-radius: 999px;
+      background: ${isDark ? "rgba(9,12,18,0.84)" : "rgba(255,255,255,0.92)"};
+      border: 1px solid ${border}; color: ${p.visibility === "public" ? accent : muted};
+    }
+    .badge-ver, .badge-vis {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid ${border};
+      background: ${isDark ? "rgba(9,12,18,0.84)" : "rgba(255,255,255,0.92)"};
+      color: ${sub};
+    }
+    .body { flex: 1; padding: 14px 24px 18px; display: flex; flex-direction: column; gap: 6px; }
+    .domain { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: ${accent}; }
+    .title { font-size: 26px; font-weight: 800; letter-spacing: -0.025em; color: ${text}; line-height: 1.08; }
+    .summary { font-size: 13px; line-height: 1.44; color: ${muted}; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .metric { margin-top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: ${accent}; }
+    .tags { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px; }
+    .tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+      color: ${sub}; background: ${elev}; border: 1px solid ${border};
+      padding: 3px 9px; border-radius: 6px;
+    }
+  </style></head><body>
+    <div class="wrap">
+      <div class="card">
+        <div class="accent-bar"></div>
+        <div class="media">
+          ${preview}
+          <div class="media-fade"></div>
+          <span class="action-pill">${actionLabel}</span>
+          <div class="top-badges">
+            <span class="badge-ver">${esc(p.version)}</span>
+            <span class="badge-vis" style="color:${visColor};border-color:${visColor}77;">${visLabel}</span>
+          </div>
+        </div>
+        <div class="body">
+          <div class="domain">${esc(p.domain.toUpperCase())}</div>
+          <div class="title">${esc(p.name)}</div>
+          <div class="summary">${esc(p.summary)}</div>
+          <div class="metric">◆ ${esc(p.metric)}</div>
+          <div class="tags">${(p.stack || []).slice(0, 5).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+        </div>
+      </div>
+    </div>
+  </body></html>`;
+}
+
 function buildSocialHtml() {
   const tiles = featured.slice(0, 4).map((p) => {
     const src = p.screenshotDark ? `/shot/${p.id}-dark.png` : null;
@@ -362,8 +454,14 @@ const server = http.createServer((req, res) => {
   }
   if (p === "/banner/dark") { res.setHeader("Content-Type", "text/html; charset=utf-8"); return res.end(buildBannerHtml("dark")); }
   if (p === "/banner/light") { res.setHeader("Content-Type", "text/html; charset=utf-8"); return res.end(buildBannerHtml("light")); }
-  if (p === "/projects/dark") { res.setHeader("Content-Type", "text/html; charset=utf-8"); return res.end(buildProjectsHtml("dark").html); }
-  if (p === "/projects/light") { res.setHeader("Content-Type", "text/html; charset=utf-8"); return res.end(buildProjectsHtml("light").html); }
+  const cardMatch = p.match(/^\/card\/([a-z0-9-]+)\/(dark|light)$/);
+  if (cardMatch) {
+    const proj = featured.find((x) => x.id === cardMatch[1]);
+    if (proj) {
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      return res.end(buildCardHtml(proj, cardMatch[2]));
+    }
+  }
   if (p === "/social") { res.setHeader("Content-Type", "text/html; charset=utf-8"); return res.end(buildSocialHtml()); }
   res.statusCode = 404; res.end();
 });
@@ -421,11 +519,12 @@ try {
   fs.mkdirSync(ASSETS, { recursive: true });
   await send("Page.enable");
   await send("Runtime.enable");
-  const projH = buildProjectsHtml("dark").totalH;
   await renderPage("/banner/dark", "banner-dark.png", 1280, 360);
   await renderPage("/banner/light", "banner-light.png", 1280, 360);
-  await renderPage("/projects/dark", "projects-dark.png", 1280, projH);
-  await renderPage("/projects/light", "projects-light.png", 1280, projH);
+  for (const proj of featured) {
+    await renderPage(`/card/${proj.id}/dark`, `card-${proj.id}-dark.png`, 640, 400);
+    await renderPage(`/card/${proj.id}/light`, `card-${proj.id}-light.png`, 640, 400);
+  }
   await renderPage("/social", "social-preview.png", 1280, 640, 980_000);
 } finally {
   ws.close();

@@ -11,7 +11,6 @@ const CHECK_MODE = process.argv.includes("--check");
 const data = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
 const { profile, techBadges = [], skillIcons = {}, stackColumns, projects } = data;
 const featured = projects.filter((p) => p.status === "featured");
-const publicCount = featured.filter((p) => p.visibility === "public").length;
 
 const esc = (s) =>
   String(s)
@@ -19,6 +18,9 @@ const esc = (s) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
+
+const FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
+const FONT_MONO = "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace";
 
 const PALETTE = {
   dark: {
@@ -31,6 +33,9 @@ const PALETTE = {
     muted: "#8E9AAF",
     accent: "#36C2D6",
     ok: "#3DD68C",
+    violet: "#818CF8",
+    coral: "#EA7054",
+    amber: "#F0B354",
   },
   light: {
     bg: "#F9F8F4",
@@ -42,6 +47,9 @@ const PALETTE = {
     muted: "#5B6472",
     accent: "#0B6B7A",
     ok: "#157A46",
+    violet: "#4338CA",
+    coral: "#B83B28",
+    amber: "#B4690E",
   },
 };
 
@@ -55,60 +63,172 @@ function renderDivider(mode) {
 `;
 }
 
-function renderTelemetry(mode) {
+const SECTIONS = [
+  { num: "01", en: "IDENTITY & LIVE TERMINAL", es: "IDENTIDAD Y TERMINAL EN VIVO", metaEn: "INTERACTIVE BENTO", metaEs: "BENTO INTERACTIVO" },
+  { num: "02", en: "SYSTEMS ARCHITECTURE BLUEPRINT", es: "BLUEPRINT DE ARQUITECTURA", metaEn: "SIGNAL FLOW", metaEs: "FLUJO DE SEÑALES" },
+  { num: "03", en: "FEATURED SYSTEMS", es: "SISTEMAS DESTACADOS", metaEn: "CLICKABLE BENTO 2×2", metaEs: "BENTO 2×2 CLICABLE" },
+  { num: "04", en: "CAPABILITIES & STACK", es: "CAPACIDADES Y STACK", metaEn: "MULTI-RUNTIME", metaEs: "MULTI-RUNTIME" },
+  { num: "05", en: "LIVE TELEMETRY & 3D CONTRIBUTIONS", es: "TELEMETRÍA EN VIVO Y CONTRIBUCIONES 3D", metaEn: "AUTO-SYNC · 6H", metaEs: "SYNC AUTO · 6H" },
+  { num: "06", en: "ENGINEERING PRINCIPLES", es: "PRINCIPIOS DE INGENIERÍA", metaEn: "STANDARDS", metaEs: "ESTÁNDARES" },
+];
+
+function renderSectionHeader(section, mode, lang) {
   const c = PALETTE[mode];
-  const isDark = mode === "dark";
-  const kpis = [
-    { label: "SHIPPED SYSTEMS", value: String(featured.length).padStart(2, "0"), hint: `${publicCount} Open Source`, color: isDark ? "#36C2D6" : "#0B6B7A" },
-    { label: "CI PIPELINES", value: "100%", hint: "All workflows green", color: c.ok },
-    { label: "ARCHITECTURE", value: esc(profile.stats?.adrsDocumented || "11+ ADRs"), hint: "Documented decisions", color: isDark ? "#818CF8" : "#4338CA" },
-    { label: "CORE RUNTIMES", value: esc(profile.stats?.ecosystems || "Py · Java · TS"), hint: "Multi-stack depth", color: isDark ? "#EA7054" : "#B83B28" },
-  ];
-
-  const cards = kpis
-    .map(
-      (k, idx) => `
-  <g transform="translate(${24 + idx * 314}, 54)">
-    <rect width="290" height="92" rx="14" fill="${c.card}" stroke="${c.border}" stroke-width="1.2"/>
-    <text x="18" y="26" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700" letter-spacing="1.1" fill="${k.color}">${k.label}</text>
-    <text x="18" y="59" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="25" font-weight="800" fill="${c.text}">${k.value}</text>
-    <text x="18" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="${c.muted}">${esc(k.hint)}</text>
-  </g>`
-    )
-    .join("");
-
-  const segColors = featured.slice(0, 4).map((p) => (isDark ? p.accentDark : p.accentLight));
-  const segs = segColors
-    .map((color, idx) => {
-      const segW = 298;
-      const gap = 12;
-      return `<rect x="${24 + idx * (segW + gap)}" y="164" width="${segW}" height="6" rx="3" fill="${color}" fill-opacity="0.88"/>`;
-    })
-    .join("");
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 188" width="1280" height="188" role="img" aria-label="Portfolio Engineering Telemetry">
-  <style>
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
-    }
-    .pulse { animation: pulseDot 2.4s ease-in-out infinite; }
-    @media (prefers-reduced-motion: reduce) {
-      .pulse { animation: none; }
-    }
-  </style>
-  <rect width="1280" height="188" rx="20" fill="${c.bg}" stroke="${c.border}" stroke-width="1.5"/>
-  <circle class="pulse" cx="32" cy="30" r="4.5" fill="${c.ok}"/>
-  <text x="46" y="34" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.4" fill="${c.muted}">ENGINEERING SNAPSHOT · CONTINUOUSLY VERIFIED</text>
-  <text x="1256" y="34" text-anchor="end" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" fill="${c.muted}">ZERO-TRUST · WCAG 2.1 AA · DOCKER</text>
-  ${cards}
-  ${segs}
+  const isEs = lang === "es";
+  const title = isEs ? section.es : section.en;
+  const meta = isEs ? section.metaEs : section.metaEn;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 54" width="1280" height="54" role="img" aria-label="${esc(`${section.num} ${title}`)}">
+  <rect x="0" y="14" width="38" height="24" rx="7" fill="${c.elev}" stroke="${c.border}" stroke-width="1"/>
+  <text x="19" y="30" text-anchor="middle" font-family="${FONT_MONO}" font-size="11" font-weight="700" fill="${c.accent}">${section.num}</text>
+  <text x="52" y="31" font-family="${FONT_SANS}" font-size="14" font-weight="800" letter-spacing="1.4" fill="${c.text}">${esc(title)}</text>
+  <line x1="0" y1="49" x2="1280" y2="49" stroke="${c.border}" stroke-width="1"/>
+  <rect x="0" y="48" width="96" height="2" rx="1" fill="${c.accent}"/>
+  <text x="1280" y="30" text-anchor="end" font-family="${FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="1.1" fill="${c.muted}">${esc(meta)}</text>
 </svg>
 `;
 }
 
+function renderEcosystem(mode, lang) {
+  const c = PALETTE[mode];
+  const isDark = mode === "dark";
+  const isEs = lang === "es";
+
+  const sysNodes = featured.slice(0, 4).map((p, i) => ({
+    y: 72 + i * 74,
+    name: p.name,
+    sub: (isEs ? p.domainEs || p.domain : p.domain).split("&")[0].trim(),
+    ver: p.version,
+    col: isDark ? p.accentDark : p.accentLight,
+  }));
+
+  const foundations = [
+    { y: 72, t: isEs ? "Zero-Trust y Aislamiento" : "Zero-Trust & Isolation", s: "FORCE RLS · Air-Gap · Anti-SSRF", col: c.accent },
+    { y: 146, t: isEs ? "Motores de Datos" : "Data & Streaming Engines", s: "PG 18 · pgvector · Valkey 8 Lua", col: c.violet },
+    { y: 220, t: isEs ? "Sistema Editorial UI" : "Editorial Design System", s: "Dark/Light · WCAG 2.1 AA · PWA", col: c.coral },
+    { y: 294, t: isEs ? "CI/CD y Supply Chain" : "Automated CI & Supply Chain", s: "GitHub Actions · Trivy · SPDX", col: c.ok },
+  ];
+
+  const slos = [
+    { y: 72, t: "15.4 ms SSE Cancel", s: isEs ? "Aether · Cancelación cooperativa" : "Aether · Cooperative abort", col: c.accent },
+    { y: 146, t: "8.4 ms Gateway p95", s: "APIForge · Netty + Lua", col: isDark ? "#38BDF8" : "#0369A1" },
+    { y: 220, t: "4 SHA-256 Scanners", s: isEs ? "DevVault · Workers air-gapped" : "DevVault · Air-gapped workers", col: c.violet },
+    { y: 294, t: "100% Client-Side PWA", s: isEs ? "Folio · 20+ formatos offline" : "Folio · 20+ formats offline", col: c.coral },
+  ];
+
+  const curves = [
+    { x1: 318, y1: sysNodes[0].y + 29, x2: 472, y2: foundations[0].y + 29, col: sysNodes[0].col },
+    { x1: 318, y1: sysNodes[0].y + 29, x2: 472, y2: foundations[1].y + 29, col: sysNodes[0].col },
+    { x1: 318, y1: sysNodes[1].y + 29, x2: 472, y2: foundations[0].y + 29, col: sysNodes[1].col },
+    { x1: 318, y1: sysNodes[1].y + 29, x2: 472, y2: foundations[1].y + 29, col: sysNodes[1].col },
+    { x1: 318, y1: sysNodes[2].y + 29, x2: 472, y2: foundations[0].y + 29, col: sysNodes[2].col },
+    { x1: 318, y1: sysNodes[2].y + 29, x2: 472, y2: foundations[3].y + 29, col: sysNodes[2].col },
+    { x1: 318, y1: sysNodes[3].y + 29, x2: 472, y2: foundations[2].y + 29, col: sysNodes[3].col },
+    { x1: 318, y1: sysNodes[3].y + 29, x2: 472, y2: foundations[3].y + 29, col: sysNodes[3].col },
+    { x1: 792, y1: foundations[0].y + 29, x2: 948, y2: slos[0].y + 29, col: c.accent },
+    { x1: 792, y1: foundations[1].y + 29, x2: 948, y2: slos[1].y + 29, col: c.violet },
+    { x1: 792, y1: foundations[2].y + 29, x2: 948, y2: slos[3].y + 29, col: c.coral },
+    { x1: 792, y1: foundations[3].y + 29, x2: 948, y2: slos[2].y + 29, col: c.ok },
+  ];
+
+  const pathsBase = curves
+    .map((p) => {
+      const mx = (p.x1 + p.x2) / 2;
+      return `<path d="M ${p.x1} ${p.y1} C ${mx} ${p.y1}, ${mx} ${p.y2}, ${p.x2} ${p.y2}" fill="none" stroke="${c.border}" stroke-width="1.4"/>`;
+    })
+    .join("");
+
+  const pathsFlow = curves
+    .map((p, i) => {
+      const mx = (p.x1 + p.x2) / 2;
+      const delay = (i * 0.2).toFixed(1);
+      return `<path class="flow" style="animation-delay:${delay}s" d="M ${p.x1} ${p.y1} C ${mx} ${p.y1}, ${mx} ${p.y2}, ${p.x2} ${p.y2}" fill="none" stroke="${p.col}" stroke-width="1.8" stroke-opacity="0.78" stroke-dasharray="6 14"/>`;
+    })
+    .join("");
+
+  const sysCards = sysNodes
+    .map(
+      (n) => `
+    <g transform="translate(36, ${n.y})">
+      <rect width="282" height="58" rx="12" fill="${c.card}" stroke="${c.border}" stroke-width="1.2"/>
+      <rect x="0" y="14" width="3" height="30" rx="1.5" fill="${n.col}"/>
+      <text x="18" y="26" font-family="${FONT_SANS}" font-size="14" font-weight="700" fill="${c.text}">${esc(n.name)}</text>
+      <text x="18" y="44" font-family="${FONT_SANS}" font-size="11" fill="${c.muted}">${esc(n.sub)}</text>
+      <rect x="218" y="18" width="48" height="22" rx="6" fill="${c.elev}" stroke="${c.border}" stroke-width="1"/>
+      <text x="242" y="33" text-anchor="middle" font-family="${FONT_MONO}" font-size="10" font-weight="700" fill="${c.sub}">${esc(n.ver)}</text>
+    </g>`
+    )
+    .join("");
+
+  const fndCards = foundations
+    .map(
+      (f) => `
+    <g transform="translate(472, ${f.y})">
+      <rect width="320" height="58" rx="12" fill="${c.card}" stroke="${c.border}" stroke-width="1.2"/>
+      <circle cx="20" cy="29" r="5" fill="${f.col}" fill-opacity="0.22" stroke="${f.col}" stroke-width="1.5"/>
+      <circle cx="20" cy="29" r="2" fill="${f.col}"/>
+      <text x="36" y="26" font-family="${FONT_SANS}" font-size="13.5" font-weight="700" fill="${c.text}">${esc(f.t)}</text>
+      <text x="36" y="44" font-family="${FONT_MONO}" font-size="10" fill="${c.muted}">${esc(f.s)}</text>
+    </g>`
+    )
+    .join("");
+
+  const sloCards = slos
+    .map(
+      (s) => `
+    <g transform="translate(948, ${s.y})">
+      <rect width="296" height="58" rx="12" fill="${c.card}" stroke="${c.border}" stroke-width="1.2"/>
+      <circle class="pulse" cx="20" cy="29" r="4" fill="${s.col}"/>
+      <text x="36" y="26" font-family="${FONT_MONO}" font-size="12.5" font-weight="700" fill="${c.text}">${esc(s.t)}</text>
+      <text x="36" y="44" font-family="${FONT_SANS}" font-size="11" fill="${c.muted}">${esc(s.s)}</text>
+    </g>`
+    )
+    .join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 382" width="1280" height="382" role="img" aria-label="${isEs ? "Arquitectura de sistemas" : "Systems architecture blueprint"}">
+  <style>
+    @keyframes flowDash { to { stroke-dashoffset: -40; } }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .flow { animation: flowDash 2.2s linear infinite; }
+    .pulse { animation: pulseDot 2.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .flow, .pulse { animation: none; }
+    }
+  </style>
+  <rect width="1280" height="382" rx="22" fill="${c.bg}" stroke="${c.border}" stroke-width="1.5"/>
+
+  <!-- Column Headers -->
+  <text x="36" y="44" font-family="${FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="${c.muted}">${isEs ? "01 · SISTEMAS EN PRODUCCIÓN" : "01 · SHIPPED SYSTEMS"}</text>
+  <text x="472" y="44" font-family="${FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="${c.accent}">${isEs ? "02 · PILARES COMPARTIDOS" : "02 · SHARED FOUNDATIONS"}</text>
+  <text x="948" y="44" font-family="${FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="${c.ok}">${isEs ? "03 · RESULTADOS VERIFICADOS" : "03 · VERIFIED OUTCOMES"}</text>
+
+  <!-- Signal Paths -->
+  ${pathsBase}
+  ${pathsFlow}
+
+  <!-- Nodes -->
+  ${sysCards}
+  ${fndCards}
+  ${sloCards}
+</svg>
+`;
+}
+
+function stackGlyph(idx, color) {
+  if (idx === 0) {
+    return `<g transform="translate(254, 22)" stroke="${color}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="18" height="6" rx="2"/><rect x="2" y="12" width="18" height="6" rx="2"/><circle cx="6" cy="5" r="0.8" fill="${color}"/><circle cx="6" cy="15" r="0.8" fill="${color}"/></g>`;
+  }
+  if (idx === 1) {
+    return `<g transform="translate(254, 22)" stroke="${color}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 1l2.2 6.8L20 10l-6.8 2.2L11 19l-2.2-6.8L2 10l6.8-2.2z"/></g>`;
+  }
+  if (idx === 2) {
+    return `<g transform="translate(254, 22)" stroke="${color}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="18" height="14" rx="2.5"/><line x1="2" y1="8" x2="20" y2="8"/><line x1="8" y1="8" x2="8" y2="17"/></g>`;
+  }
+  return `<g transform="translate(254, 22)" stroke="${color}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 1L3 4.5v5.8C3 15 6.4 18.8 11 20c4.6-1.2 8-5 8-9.7V4.5z"/><path d="M8 10.5l2 2 4-4"/></g>`;
+}
+
 function renderStack(mode) {
   const c = PALETTE[mode];
+  const depthFilled = [5, 4, 5, 5];
   const cols = stackColumns
     .map((col, idx) => {
       const x = 20 + idx * 314;
@@ -116,23 +236,128 @@ function renderStack(mode) {
       const rows = col.items
         .map(
           (item, i) =>
-            `<circle cx="24" cy="${92 + i * 24}" r="2.5" fill="${accent}" /><text x="36" y="${96 + i * 24}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="${c.sub}">${esc(item)}</text>`
+            `<circle cx="24" cy="${96 + i * 24}" r="2.5" fill="${accent}" /><text x="36" y="${100 + i * 24}" font-family="${FONT_SANS}" font-size="12.5" fill="${c.sub}">${esc(item)}</text>`
         )
         .join("");
+      const segs = Array.from({ length: 5 }, (_, s) => {
+        const filled = s < (depthFilled[idx] ?? 4);
+        return `<rect x="${20 + s * 52}" y="228" width="46" height="4" rx="2" fill="${filled ? accent : c.border}" fill-opacity="${filled ? "0.9" : "0.6"}"/>`;
+      }).join("");
       return `
   <g transform="translate(${x}, 20)">
-    <rect width="298" height="202" rx="16" fill="${c.card}" stroke="${c.border}" stroke-width="1.2" />
+    <rect width="298" height="248" rx="16" fill="${c.card}" stroke="${c.border}" stroke-width="1.2" />
     <rect x="20" y="0" width="54" height="3" rx="1.5" fill="${accent}" />
-    <text x="20" y="32" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="${accent}">${esc(col.eyebrow)}</text>
-    <text x="20" y="59" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="${c.text}">${esc(col.title)}</text>
+    ${stackGlyph(idx, accent)}
+    <text x="20" y="32" font-family="${FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1" fill="${accent}">${esc(col.eyebrow)}</text>
+    <text x="20" y="61" font-family="${FONT_SANS}" font-size="16" font-weight="700" fill="${c.text}">${esc(col.title)}</text>
     ${rows}
+    ${segs}
   </g>`;
     })
     .join("");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 242" width="1280" height="242" role="img" aria-label="Engineering Stack &amp; Capabilities">
-  <rect width="1280" height="242" rx="22" fill="${c.bg}" stroke="${c.border}" stroke-width="1.5" />
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 288" width="1280" height="288" role="img" aria-label="Engineering Stack &amp; Capabilities">
+  <rect width="1280" height="288" rx="22" fill="${c.bg}" stroke="${c.border}" stroke-width="1.5" />
   ${cols}
+</svg>
+`;
+}
+
+function principleIcon(idx, color) {
+  if (idx === 0) {
+    return `<path d="M12 2L4 5.5v6C4 16.5 7.4 20.6 12 22c4.6-1.4 8-5.5 8-10.5v-6z" stroke="${color}" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="${color}" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  if (idx === 1) {
+    return `<rect x="4" y="4" width="16" height="6" rx="2" stroke="${color}" stroke-width="1.8" fill="none"/><rect x="4" y="14" width="16" height="6" rx="2" stroke="${color}" stroke-width="1.8" fill="none"/><circle cx="8" cy="7" r="1" fill="${color}"/><circle cx="8" cy="17" r="1" fill="${color}"/>`;
+  }
+  if (idx === 2) {
+    return `<polyline points="3 13 8 13 10.5 6 14 18 16.5 13 21 13" stroke="${color}" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  return `<rect x="4" y="4" width="7" height="7" rx="1.5" stroke="${color}" stroke-width="1.8" fill="none"/><rect x="13" y="4" width="7" height="7" rx="1.5" stroke="${color}" stroke-width="1.8" fill="none"/><rect x="4" y="13" width="7" height="7" rx="1.5" stroke="${color}" stroke-width="1.8" fill="none"/><rect x="13" y="13" width="7" height="7" rx="1.5" stroke="${color}" stroke-width="1.8" fill="${color}" fill-opacity="0.25"/>`;
+}
+
+function renderPrinciples(mode, lang) {
+  const c = PALETTE[mode];
+  const isEs = lang === "es";
+
+  const cards = isEs
+    ? [
+        {
+          t: "Seguridad por diseño",
+          l1: "Aislamiento multi-tenant, redacción de secretos, Anti-SSRF,",
+          l2: "workers Docker air-gapped y permisos default-deny.",
+          col: c.accent,
+        },
+        {
+          t: "Operación reproducible",
+          l1: "Stacks contenedorizados, CI/CD automatizado en Actions,",
+          l2: "escaneo de dependencias y releases versionados.",
+          col: c.ok,
+        },
+        {
+          t: "Evidencia verificable",
+          l1: "Benchmarks reales, tipado estricto, pruebas automatizadas",
+          l2: "y documentación operativa transparente.",
+          col: c.violet,
+        },
+        {
+          t: "Acabado editorial",
+          l1: "Sistemas de diseño claro/oscuro con intención, contraste",
+          l2: "WCAG 2.1 AA e interfaces limpias sin ruido visual.",
+          col: c.coral,
+        },
+      ]
+    : [
+        {
+          t: "Security by Design",
+          l1: "Tenant isolation, secret redaction, anti-SSRF guards,",
+          l2: "air-gapped Docker workers & default-deny permissions.",
+          col: c.accent,
+        },
+        {
+          t: "Reproducible Operations",
+          l1: "Containerized stacks, automated GitHub Actions CI/CD,",
+          l2: "dependency scanning & versioned releases everywhere.",
+          col: c.ok,
+        },
+        {
+          t: "Verifiable Evidence",
+          l1: "Real benchmarks, strict static typing, automated suites",
+          l2: "and transparent operational docs — never vaporware.",
+          col: c.violet,
+        },
+        {
+          t: "Editorial Craft",
+          l1: "Intentional light/dark design systems, WCAG 2.1 AA",
+          l2: "contrast & calm interfaces free of visual clutter.",
+          col: c.coral,
+        },
+      ];
+
+  const items = cards
+    .map((k, idx) => {
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const x = 22 + col * 628;
+      const y = 22 + row * 124;
+      return `
+    <g transform="translate(${x}, ${y})">
+      <rect width="608" height="108" rx="16" fill="${c.card}" stroke="${c.border}" stroke-width="1.2"/>
+      <rect x="0" y="22" width="3" height="64" rx="1.5" fill="${k.col}"/>
+      <g transform="translate(24, 30)">
+        <rect width="44" height="44" rx="12" fill="${c.elev}" stroke="${k.col}" stroke-opacity="0.35" stroke-width="1.2"/>
+        <g transform="translate(10, 10)">${principleIcon(idx, k.col)}</g>
+      </g>
+      <text x="86" y="42" font-family="${FONT_SANS}" font-size="16" font-weight="700" fill="${c.text}">${esc(k.t)}</text>
+      <text x="86" y="66" font-family="${FONT_SANS}" font-size="12.5" fill="${c.muted}">${esc(k.l1)}</text>
+      <text x="86" y="84" font-family="${FONT_SANS}" font-size="12.5" fill="${c.muted}">${esc(k.l2)}</text>
+    </g>`;
+    })
+    .join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 276" width="1280" height="276" role="img" aria-label="${isEs ? "Principios de ingeniería" : "Engineering Principles"}">
+  <rect width="1280" height="276" rx="22" fill="${c.bg}" stroke="${c.border}" stroke-width="1.5"/>
+  ${items}
 </svg>
 `;
 }
@@ -141,55 +366,10 @@ function renderFooter(mode) {
   const c = PALETTE[mode];
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 84" width="1280" height="84" role="img" aria-label="${esc(profile.handle)} Footer">
   <rect width="1280" height="84" rx="18" fill="${c.bg}" stroke="${c.border}" stroke-width="1.2" />
-  <text x="640" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="${c.text}">${esc(profile.handle)} — Engineering with Security, Clarity &amp; Craft</text>
-  <text x="640" y="59" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="11.5" fill="${c.muted}">Generated from data/projects.json · Modular &amp; ready for future systems</text>
+  <text x="640" y="38" text-anchor="middle" font-family="${FONT_SANS}" font-size="14" font-weight="700" fill="${c.text}">${esc(profile.handle)} — Engineering with Security, Clarity &amp; Craft</text>
+  <text x="640" y="59" text-anchor="middle" font-family="${FONT_MONO}" font-size="11.5" fill="${c.muted}">Generated from data/projects.json · Modular &amp; ready for future systems</text>
 </svg>
 `;
-}
-
-function renderMermaid(lang) {
-  const isEs = lang === "es";
-  const projNodes = featured
-    .map((p) => {
-      const dom = isEs ? p.domainEs || p.domain : p.domain;
-      return `    ${p.id}["${p.name} (${dom})"]`;
-    })
-    .join("\n");
-  const edges = featured
-    .map((p, idx) => {
-      const targets = [
-        "sec",
-        "data",
-        "ui",
-        "ops",
-      ];
-      return `  ${p.id} --> ${targets[idx % targets.length]}`;
-    })
-    .join("\n");
-
-  const labelSys = isEs ? "Sistemas en Produccion" : "Shipped Systems";
-  const labelCore = isEs ? "Pilares Compartidos" : "Shared Foundations";
-  const sec = isEs ? "Zero-Trust y Aislamiento" : "Zero-Trust & Isolation";
-  const dat = "PostgreSQL & Valkey 8";
-  const ui = isEs ? "UI Editorial WCAG 2.1 AA" : "Editorial WCAG 2.1 AA UI";
-  const ops = isEs ? "CI/CD y SBOM Automatizado" : "Automated CI & SBOM";
-
-  return `\`\`\`mermaid
-flowchart LR
-  subgraph SYS["${labelSys}"]
-${projNodes}
-  end
-  subgraph CORE["${labelCore}"]
-    sec["${sec}"]
-    data["${dat}"]
-    ui["${ui}"]
-    ops["${ops}"]
-  end
-${edges}
-  sec --> ops
-  data --> ops
-  ui --> ops
-\`\`\``;
 }
 
 function renderTechMatrix(lang) {
@@ -208,6 +388,38 @@ function renderTechMatrix(lang) {
     .join("\n");
 
   return `| ${isEs ? "Categoría" : "Category"} | ${isEs ? "Tecnologías principales" : "Core Technologies"} |\n| :--- | :--- |\n${rows}`;
+}
+
+function renderProjectBentoGrid(lang) {
+  const isEs = lang === "es";
+  const rows = [];
+  for (let i = 0; i < featured.length; i += 2) {
+    const pair = featured.slice(i, i + 2);
+    const cells = pair
+      .map((p) => {
+        const pic = `<picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/card-${p.id}-dark.png" />
+        <source media="(prefers-color-scheme: light)" srcset="assets/card-${p.id}-light.png" />
+        <img alt="${p.name} — ${isEs ? p.domainEs || p.domain : p.domain}" src="assets/card-${p.id}-dark.png" width="100%" />
+      </picture>`;
+        const media =
+          p.visibility === "public" && p.repo
+            ? `<a href="https://github.com/${p.repo}">${pic}</a>`
+            : pic;
+        const bar =
+          p.visibility === "public" && p.repo
+            ? `<a href="https://github.com/${p.repo}/actions/workflows/ci.yml"><img src="https://github.com/${p.repo}/actions/workflows/ci.yml/badge.svg" alt="${p.name} CI" /></a> &nbsp; <a href="https://github.com/${p.repo}"><strong>${isEs ? "Repo" : "Repo"}</strong></a> · <a href="https://github.com/${p.repo}/releases/tag/${p.version}"><code>${p.version}</code></a> · <a href="https://github.com/${p.repo}/blob/main/SECURITY.md">Security</a>`
+            : `<code>Private · Proprietary · ${p.version}</code> · <sub>${isEs ? "Todos los derechos reservados" : "All rights reserved"}</sub>`;
+        return `    <td width="50%" align="center" valign="top">
+      ${media}
+      <br />
+      ${bar}
+    </td>`;
+      })
+      .join("\n");
+    rows.push(`  <tr>\n${cells}\n  </tr>`);
+  }
+  return `<table width="100%">\n${rows.join("\n")}\n</table>`;
 }
 
 function renderDeepDives(lang) {
@@ -241,39 +453,22 @@ ${links}
     .join("\n\n");
 }
 
+function sectionPic(num, lang, alt) {
+  const suffix = lang === "es" ? "-es" : "";
+  return `<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-${num}${suffix}-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-${num}${suffix}-light.svg" />
+  <img alt="${esc(alt)}" src="assets/section-${num}${suffix}-dark.svg" width="100%" />
+</picture>`;
+}
+
 function renderReadme(lang) {
   const isEs = lang === "es";
+  const user = profile.handle;
+  const suffix = isEs ? "-es" : "";
   const langToggle = isEs
     ? `<a href="README.md">English</a> · <strong>Español</strong>`
     : `<strong>English</strong> · <a href="README.es.md">Español</a>`;
-
-  const tableRows = featured
-    .map((p) => {
-      const dom = isEs ? p.domainEs || p.domain : p.domain;
-      const met = isEs ? p.metricEs || p.metric : p.metric;
-      const link =
-        p.visibility === "public" && p.repo
-          ? `[**${p.name}**](https://github.com/${p.repo})`
-          : `**${p.name}**`;
-      const rel =
-        p.visibility === "public" && p.repo
-          ? `[\`${p.version}\`](https://github.com/${p.repo}/releases/tag/${p.version})`
-          : `\`${p.version}\``;
-      const status =
-        p.visibility === "public" && p.repo
-          ? `[![CI](https://github.com/${p.repo}/actions/workflows/ci.yml/badge.svg)](https://github.com/${p.repo}/actions/workflows/ci.yml)`
-          : `\`Private · Proprietary\``;
-      return `| ${link} | ${dom} | ${rel} | ${met} | ${status} |`;
-    })
-    .join("\n");
-
-  const currently = (isEs ? profile.currentlyEs : profile.currentlyEn)
-    .map((item) => `<li>${item.replaceAll("**", "<strong>").replace(/<strong>(.*?)<strong>/g, "<strong>$1</strong>")}</li>`)
-    .join("\n        ");
-
-  const whatIBuild = ((isEs ? profile.whatIBuildEs : profile.whatIBuildEn) || [])
-    .map((item) => `<li>${item.replaceAll("**", "<strong>").replace(/<strong>(.*?)<strong>/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, "<code>$1</code>")}</li>`)
-    .join("\n        ");
 
   const typingLines = ((isEs ? profile.typingLinesEs : profile.typingLinesEn) || [isEs ? profile.roleEs : profile.role])
     .map((line) => encodeURIComponent(line))
@@ -298,24 +493,14 @@ function renderReadme(lang) {
 </p>`
       : "";
 
-  const user = profile.handle;
-  const statsUrlDark = `https://github-readme-stats.vercel.app/api?username=${user}&amp;show_icons=true&amp;hide_border=false&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12`;
-  const statsUrlLight = `https://github-readme-stats.vercel.app/api?username=${user}&amp;show_icons=true&amp;hide_border=false&amp;bg_color=F9F8F4&amp;border_color=DDDCD4&amp;title_color=0B6B7A&amp;icon_color=157A46&amp;text_color=334155&amp;border_radius=12`;
-  const streakUrlDark = `https://streak-stats.demolab.com/?user=${user}&amp;background=090C12&amp;border=222A38&amp;stroke=222A38&amp;ring=36C2D6&amp;fire=3DD68C&amp;currStreakLabel=36C2D6&amp;currStreakNum=F8FAFC&amp;sideNums=F8FAFC&amp;sideLabels=8E9AAF&amp;dates=8E9AAF&amp;border_radius=12`;
-  const streakUrlLight = `https://streak-stats.demolab.com/?user=${user}&amp;background=F9F8F4&amp;border=DDDCD4&amp;stroke=DDDCD4&amp;ring=0B6B7A&amp;fire=157A46&amp;currStreakLabel=0B6B7A&amp;currStreakNum=14171A&amp;sideNums=14171A&amp;sideLabels=5B6472&amp;dates=5B6472&amp;border_radius=12`;
-  const langsUrlDark = `https://github-readme-stats.vercel.app/api/top-langs/?username=${user}&amp;layout=compact&amp;langs_count=8&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;text_color=CBD5E1&amp;border_radius=12`;
-  const langsUrlLight = `https://github-readme-stats.vercel.app/api/top-langs/?username=${user}&amp;layout=compact&amp;langs_count=8&amp;bg_color=F9F8F4&amp;border_color=DDDCD4&amp;title_color=0B6B7A&amp;text_color=334155&amp;border_radius=12`;
-  const prodUrlDark = `https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=${user}&amp;theme=tokyonight&amp;utcOffset=-6`;
-  const prodUrlLight = `https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=${user}&amp;theme=default&amp;utcOffset=-6`;
-  const summaryUrlDark = `https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=${user}&amp;theme=tokyonight`;
-  const summaryUrlLight = `https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=${user}&amp;theme=default`;
+  const liveBase = `https://raw.githubusercontent.com/${user}/${user}/output`;
 
   return `<a id="top"></a>
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png" />
     <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.png" />
-    <img alt="${profile.handle} — ${isEs ? profile.roleEs : profile.role}" src="assets/banner-dark.png" width="100%" />
+    <img alt="${user} — ${isEs ? profile.roleEs : profile.role}" src="assets/banner-dark.png" width="100%" />
   </picture>
 
   <br />
@@ -329,20 +514,20 @@ function renderReadme(lang) {
   <p>${langToggle}</p>
 
   <p>
-    <a href="https://github.com/${profile.handle}/${profile.handle}/actions/workflows/verify.yml"><img src="https://github.com/${profile.handle}/${profile.handle}/actions/workflows/verify.yml/badge.svg" alt="Profile CI" /></a>
+    <a href="https://github.com/${user}/${user}/actions/workflows/verify.yml"><img src="https://github.com/${user}/${user}/actions/workflows/verify.yml/badge.svg" alt="Verify Profile CI" /></a>
+    <a href="https://github.com/${user}/${user}/actions/workflows/dynamic-assets.yml"><img src="https://github.com/${user}/${user}/actions/workflows/dynamic-assets.yml/badge.svg" alt="Dynamic Assets" /></a>
     <img src="https://img.shields.io/badge/Systems-${featured.length}%20Shipped-0B6B7A?style=flat-square" alt="Systems Shipped" />
-    <img src="https://img.shields.io/badge/Focus-AI%20%C2%B7%20APIs%20%C2%B7%20AppSec-4338CA?style=flat-square" alt="Focus Areas" />
     <img src="https://img.shields.io/badge/Standard-Zero--Trust%20%C2%B7%20WCAG%20AA-157A46?style=flat-square" alt="Engineering Standards" />
   </p>
 
   <p>
-    <a href="${isEs ? "#sobre-mí" : "#about"}"><strong>${isEs ? "Sobre mí" : "About"}</strong></a> ·
-    <a href="${isEs ? "#ecosistema-de-ingeniería" : "#engineering-ecosystem"}"><strong>${isEs ? "Ecosistema" : "Ecosystem"}</strong></a> ·
-    <a href="${isEs ? "#sistemas-destacados" : "#featured-systems"}"><strong>${isEs ? "Proyectos" : "Featured Systems"}</strong></a> ·
-    <a href="#stack--craft"><strong>Stack</strong></a> ·
-    <a href="${isEs ? "#analítica-y-actividad" : "#analytics--activity"}"><strong>${isEs ? "Analítica" : "Analytics"}</strong></a> ·
-    <a href="${isEs ? "#principios-de-ingeniería" : "#engineering-principles"}"><strong>${isEs ? "Principios" : "Principles"}</strong></a> ·
-    <a href="docs/ADDING-PROJECTS.md"><strong>${isEs ? "Agregar proyectos" : "Add Projects"}</strong></a>
+    <a href="#about"><strong>${isEs ? "01 Terminal" : "01 Terminal"}</strong></a> ·
+    <a href="#architecture"><strong>${isEs ? "02 Arquitectura" : "02 Architecture"}</strong></a> ·
+    <a href="#systems"><strong>${isEs ? "03 Sistemas" : "03 Systems"}</strong></a> ·
+    <a href="#stack"><strong>04 Stack</strong></a> ·
+    <a href="#telemetry"><strong>${isEs ? "05 Telemetría" : "05 Telemetry"}</strong></a> ·
+    <a href="#principles"><strong>${isEs ? "06 Principios" : "06 Principles"}</strong></a> ·
+    <a href="docs/ADDING-PROJECTS.md"><strong>${isEs ? "+ Agregar" : "+ Add Project"}</strong></a>
   </p>
 </div>
 
@@ -352,69 +537,52 @@ function renderReadme(lang) {
   <img alt="" src="assets/divider-dark.svg" width="100%" />
 </picture>
 
-## ${isEs ? "Sobre mí" : "About"}
-
-${isEs ? profile.aboutEs : profile.aboutEn}
-
-> [!TIP]
-> **${isEs ? "Enfoque distintivo:" : "Core philosophy:"}** ${isEs ? "combinar rigor de arquitectura, seguridad por diseño y evidencia real con interfaces sobrias, rápidas y accesibles — pensadas para personas, no solo para compilar." : "pairing backend rigor, security-by-design, and verifiable evidence with calm, fast, accessible interfaces crafted for humans — not just to compile."}
-
-<table>
-  <tr>
-    <th width="50%" align="left">${isEs ? "Qué construyo" : "What I Engineer"}</th>
-    <th width="50%" align="left">${isEs ? "En qué estoy trabajando ahora" : "Currently Building &amp; Exploring"}</th>
-  </tr>
-  <tr>
-    <td valign="top">
-      <ul>
-        ${whatIBuild}
-      </ul>
-    </td>
-    <td valign="top">
-      <ul>
-        ${currently}
-      </ul>
-    </td>
-  </tr>
-</table>
-
----
-
-## ${isEs ? "Ecosistema de ingeniería" : "Engineering Ecosystem"}
-
-${renderMermaid(lang)}
+<a id="about"></a>
+${sectionPic("01", lang, isEs ? "Identidad y Terminal" : "Identity & Live Terminal")}
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/telemetry-light.svg" />
-    <img alt="Engineering Telemetry Snapshot" src="assets/telemetry-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="${liveBase}/terminal${suffix}-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="${liveBase}/terminal${suffix}-light.svg" />
+    <img alt="${user} Live Terminal &amp; Focus" src="${liveBase}/terminal${suffix}-dark.svg" width="100%" />
   </picture>
 </p>
 
----
+<br />
 
-## ${isEs ? "Sistemas destacados" : "Featured Systems"}
+<a id="architecture"></a>
+${sectionPic("02", lang, isEs ? "Blueprint de Arquitectura" : "Systems Architecture Blueprint")}
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/projects-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/projects-light.png" />
-    <img alt="Featured Systems Gallery" src="assets/projects-dark.png" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/ecosystem${suffix}-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/ecosystem${suffix}-light.svg" />
+    <img alt="Systems Architecture Blueprint" src="assets/ecosystem${suffix}-dark.svg" width="100%" />
   </picture>
 </p>
 
-| ${isEs ? "Sistema" : "System"} | ${isEs ? "Dominio" : "Domain"} | Release | ${isEs ? "Destacado" : "Highlight"} | ${isEs ? "Estado" : "Status"} |
-| :--- | :--- | :---: | :--- | :---: |
-${tableRows}
+<br />
 
-### ${isEs ? "Fichas de arquitectura (desplegables)" : "Architecture Deep-Dives"}
+<a id="systems"></a>
+${sectionPic("03", lang, isEs ? "Sistemas Destacados" : "Featured Systems")}
+
+${renderProjectBentoGrid(lang)}
+
+<br />
+
+<details>
+<summary><strong>${isEs ? "Explorar fichas de arquitectura completas (4 sistemas)" : "Expand architecture deep-dives (4 systems)"}</strong></summary>
+
+<br />
 
 ${renderDeepDives(lang)}
 
----
+</details>
 
-## Stack & Craft
+<br />
+
+<a id="stack"></a>
+${sectionPic("04", lang, isEs ? "Capacidades y Stack" : "Capabilities & Stack")}
 
 ${skillIconsBlock}
 
@@ -422,7 +590,7 @@ ${skillIconsBlock}
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg" />
-    <img alt="Engineering Stack & Capabilities" src="assets/stack-dark.svg" width="100%" />
+    <img alt="Engineering Stack &amp; Capabilities" src="assets/stack-dark.svg" width="100%" />
   </picture>
 </p>
 
@@ -435,87 +603,47 @@ ${renderTechMatrix(lang)}
 
 </details>
 
----
+<br />
 
-## ${isEs ? "Analítica y actividad" : "Analytics & Activity"}
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="${summaryUrlDark}" />
-    <source media="(prefers-color-scheme: light)" srcset="${summaryUrlLight}" />
-    <img alt="${user} Profile Summary" src="${summaryUrlDark}" width="100%" />
-  </picture>
-</p>
-
-<table align="center" width="100%">
-  <tr>
-    <td width="50%" align="center">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="${statsUrlDark}" />
-        <source media="(prefers-color-scheme: light)" srcset="${statsUrlLight}" />
-        <img alt="${user} GitHub Stats" src="${statsUrlDark}" width="100%" />
-      </picture>
-    </td>
-    <td width="50%" align="center">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="${streakUrlDark}" />
-        <source media="(prefers-color-scheme: light)" srcset="${streakUrlLight}" />
-        <img alt="${user} Streak Stats" src="${streakUrlDark}" width="100%" />
-      </picture>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="${langsUrlDark}" />
-        <source media="(prefers-color-scheme: light)" srcset="${langsUrlLight}" />
-        <img alt="${user} Top Languages" src="${langsUrlDark}" width="100%" />
-      </picture>
-    </td>
-    <td width="50%" align="center">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="${prodUrlDark}" />
-        <source media="(prefers-color-scheme: light)" srcset="${prodUrlLight}" />
-        <img alt="${user} Productive Time" src="${prodUrlDark}" width="100%" />
-      </picture>
-    </td>
-  </tr>
-</table>
+<a id="telemetry"></a>
+${sectionPic("05", lang, isEs ? "Telemetría en Vivo y Contribuciones 3D" : "Live Telemetry & 3D Contributions")}
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/${user}/${user}/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/${user}/${user}/output/github-snake.svg" />
-    <img alt="Contribution Snake Animation" src="https://raw.githubusercontent.com/${user}/${user}/output/github-snake-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="${liveBase}/live-dashboard${suffix}-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="${liveBase}/live-dashboard${suffix}-light.svg" />
+    <img alt="${user} Live GitHub Telemetry Dashboard" src="${liveBase}/live-dashboard${suffix}-dark.svg" width="100%" />
   </picture>
 </p>
 
----
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="${liveBase}/profile-3d-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="${liveBase}/profile-3d-light.svg" />
+    <img alt="${user} 3D Isometric Contribution Skyline" src="${liveBase}/profile-3d-dark.svg" width="100%" />
+  </picture>
+</p>
 
-## ${isEs ? "Principios de ingeniería" : "Engineering Principles"}
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="${liveBase}/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="${liveBase}/github-snake.svg" />
+    <img alt="Contribution Snake Animation" src="${liveBase}/github-snake-dark.svg" width="100%" />
+  </picture>
+</p>
 
-<table>
-  <tr>
-    <td width="50%">
-      <strong>${isEs ? "Seguridad por diseño" : "Security by Design"}</strong><br />
-      <sub>${isEs ? "Aislamiento multi-tenant, redacción de secretos, protección Anti-SSRF, workers Docker <em>air-gapped</em> y permisos <code>default-deny</code> desde la arquitectura." : "Tenant isolation, secret redaction, anti-SSRF guards, air-gapped Docker workers, and <code>default-deny</code> permissions baked into the core architecture."}</sub>
-    </td>
-    <td width="50%">
-      <strong>${isEs ? "Operación reproducible" : "Reproducible Operations"}</strong><br />
-      <sub>${isEs ? "Entornos contenedorizados, CI/CD automatizado en GitHub Actions, escaneo de dependencias y releases versionados en cada sistema." : "Containerized local stacks, automated GitHub Actions CI, dependency scanning, and versioned releases across every system."}</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <strong>${isEs ? "Evidencia verificable" : "Verifiable Evidence"}</strong><br />
-      <sub>${isEs ? "Benchmarks reales, tipado estricto, pruebas automatizadas y documentación operativa honesta." : "Real benchmarks, strict static typing, automated test suites, and transparent operational documentation — never vaporware."}</sub>
-    </td>
-    <td width="50%">
-      <strong>${isEs ? "Acabado editorial" : "Editorial Craft"}</strong><br />
-      <sub>${isEs ? "Sistemas de diseño claro/oscuro con intención, accesibilidad (<strong>WCAG 2.1 AA</strong>) e interfaces limpias sin ruido visual." : "Intentional light/dark design systems, accessibility (<strong>WCAG 2.1 AA</strong>), and calm, high-contrast interfaces free of visual noise."}</sub>
-    </td>
-  </tr>
-</table>
+<br />
+
+<a id="principles"></a>
+${sectionPic("06", lang, isEs ? "Principios de Ingeniería" : "Engineering Principles")}
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/principles${suffix}-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/principles${suffix}-light.svg" />
+    <img alt="${isEs ? "Principios de Ingeniería" : "Engineering Principles"}" src="assets/principles${suffix}-dark.svg" width="100%" />
+  </picture>
+</p>
 
 <br />
 
@@ -523,10 +651,10 @@ ${renderTechMatrix(lang)}
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg" />
-    <img alt="${profile.handle} Footer" src="assets/footer-dark.svg" width="100%" />
+    <img alt="${user} Footer" src="assets/footer-dark.svg" width="100%" />
   </picture>
   <br />
-  <sub><a href="#top">↑ ${isEs ? "Volver arriba" : "Back to top"}</a> · ${isEs ? "Para agregar futuros proyectos:" : "To add a future project:"} <a href="data/projects.json"><code>data/projects.json</code></a> → <code>npm run generate &amp;&amp; npm run render</code></sub>
+  <sub><a href="#top">↑ ${isEs ? "Volver arriba" : "Back to top"}</a> · ${isEs ? "Para agregar futuros proyectos:" : "To add a future project:"} <a href="data/projects.json"><code>data/projects.json</code></a> → <code>npm run render &amp;&amp; npm run generate</code></sub>
 </div>
 `;
 }
@@ -534,23 +662,35 @@ ${renderTechMatrix(lang)}
 const REQUIRED_PNGS = [
   "assets/banner-dark.png",
   "assets/banner-light.png",
-  "assets/projects-dark.png",
-  "assets/projects-light.png",
   "assets/social-preview.png",
+  ...featured.flatMap((p) => [`assets/card-${p.id}-dark.png`, `assets/card-${p.id}-light.png`]),
 ];
 
 const outputs = new Map([
   ["assets/divider-dark.svg", renderDivider("dark")],
   ["assets/divider-light.svg", renderDivider("light")],
-  ["assets/telemetry-dark.svg", renderTelemetry("dark")],
-  ["assets/telemetry-light.svg", renderTelemetry("light")],
+  ["assets/ecosystem-dark.svg", renderEcosystem("dark", "en")],
+  ["assets/ecosystem-light.svg", renderEcosystem("light", "en")],
+  ["assets/ecosystem-es-dark.svg", renderEcosystem("dark", "es")],
+  ["assets/ecosystem-es-light.svg", renderEcosystem("light", "es")],
   ["assets/stack-dark.svg", renderStack("dark")],
   ["assets/stack-light.svg", renderStack("light")],
+  ["assets/principles-dark.svg", renderPrinciples("dark", "en")],
+  ["assets/principles-light.svg", renderPrinciples("light", "en")],
+  ["assets/principles-es-dark.svg", renderPrinciples("dark", "es")],
+  ["assets/principles-es-light.svg", renderPrinciples("light", "es")],
   ["assets/footer-dark.svg", renderFooter("dark")],
   ["assets/footer-light.svg", renderFooter("light")],
   ["README.md", renderReadme("en")],
   ["README.es.md", renderReadme("es")],
 ]);
+
+for (const s of SECTIONS) {
+  outputs.set(`assets/section-${s.num}-dark.svg`, renderSectionHeader(s, "dark", "en"));
+  outputs.set(`assets/section-${s.num}-light.svg`, renderSectionHeader(s, "light", "en"));
+  outputs.set(`assets/section-${s.num}-es-dark.svg`, renderSectionHeader(s, "dark", "es"));
+  outputs.set(`assets/section-${s.num}-es-light.svg`, renderSectionHeader(s, "light", "es"));
+}
 
 if (CHECK_MODE) {
   let drift = false;

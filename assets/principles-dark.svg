@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 276" width="1280" height="276" role="img" aria-label="Engineering Principles">
+  <rect width="1280" height="276" rx="22" fill="#090C12" stroke="#222A38" stroke-width="1.5"/>
+  
+    <g transform="translate(22, 22)">
+      <rect width="608" height="108" rx="16" fill="#10151E" stroke="#222A38" stroke-width="1.2"/>
+      <rect x="0" y="22" width="3" height="64" rx="1.5" fill="#36C2D6"/>
+      <g transform="translate(24, 30)">
+        <rect width="44" height="44" rx="12" fill="#161D2A" stroke="#36C2D6" stroke-opacity="0.35" stroke-width="1.2"/>
+        <g transform="translate(10, 10)"><path d="M12 2L4 5.5v6C4 16.5 7.4 20.6 12 22c4.6-1.4 8-5.5 8-10.5v-6z" stroke="#36C2D6" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#36C2D6" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </g>
+      <text x="86" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">Security by Design</text>
+      <text x="86" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#8E9AAF">Tenant isolation, secret redaction, anti-SSRF guards,</text>
+      <text x="86" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#8E9AAF">air-gapped Docker workers &amp; default-deny permissions.</text>
+    </g>
+    <g transform="translate(650, 22)">
+      <rect width="608" height="108" rx="16" fill="#10151E" stroke="#222A38" stroke-width="1.2"/>
+      <rect x="0" y="22" width="3" height="64" rx="1.5" fill="#3DD68C"/>
+      <g transform="translate(24, 30)">
+        <rect width="44" height="44" rx="12" fill="#161D2A" stroke="#3DD68C" stroke-opacity="0.35" stroke-width="1.2"/>
+        <g transform="translate(10, 10)"><rect x="4" y="4" width="16" height="6" rx="2" stroke="#3DD68C" stroke-width="1.8" fill="none"/><rect x="4" y="14" width="16" height="6" rx="2" stroke="#3DD68C" stroke-width="1.8" fill="none"/><circle cx="8" cy="7" r="1" fill="#3DD68C"/><circle cx="8" cy="17" r="1" fill="#3DD68C"/></g>
+      </g>
+      <text x="86" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">Reproducible Operations</text>
+      <text x="86" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#8E9AAF">Containerized stacks, automated GitHub Actions CI/CD,</text>
+      <text x="86" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#8E9AAF">dependency scanning &amp; versioned releases everywhere.</text>
+    </g>
+    <g transform="translate(22, 146)">
+      <rect width="608" height="108" rx="16" fill="#10151E" stroke="#222A38" stroke-width="1.2"/>
+      <rect x="0" y="22" width="3" height="64" rx="1.5" fill="#818CF8"/>
+      <g transform="translate(24, 30)">
+        <rect width="44" height="44" rx="12" fill="#161D2A" stroke="#818CF8" stroke-opacity="0.35" stroke-width="1.2"/>
+        <g transform="translate(10, 10)"><polyline points="3 13 8 13 10.5 6 14 18 16.5 13 21 13" stroke="#818CF8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </g>
+      <text x="86" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">Verifiable Evidence</text>
+      <text x="86" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#8E9AAF">Real benchmarks, strict static typing, automated suites</text>
+      <text x="86" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#8E9AAF">and transparent operational docs — never vaporware.</text>
+    </g>
+    <g transform="translate(650, 146)">
+      <rect width="608" height="108" rx="16" fill="#10151E" stroke="#222A38" stroke-width="1.2"/>
+      <rect x="0" y="22" width="3" height="64" rx="1.5" fill="#EA7054"/>
+      <g transform="translate(24, 30)">
+        <rect width="44" height="44" rx="12" fill="#161D2A" stroke="#EA7054" stroke-opacity="0.35" stroke-width="1.2"/>
+        <g transform="translate(10, 10)"><rect x="4" y="4" width="7" height="7" rx="1.5" stroke="#EA7054" stroke-width="1.8" fill="none"/><rect x="13" y="4" width="7" height="7" rx="1.5" stroke="#EA7054" stroke-width="1.8" fill="none"/><rect x="4" y="13" width="7" height="7" rx="1.5" stroke="#EA7054" stroke-width="1.8" fill="none"/><rect x="13" y="13" width="7" height="7" rx="1.5" stroke="#EA7054" stroke-width="1.8" fill="#EA7054" fill-opacity="0.25"/></g>
+      </g>
+      <text x="86" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">Editorial Craft</text>
+      <text x="86" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#8E9AAF">Intentional light/dark design systems, WCAG 2.1 AA</text>
+      <text x="86" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#8E9AAF">contrast &amp; calm interfaces free of visual clutter.</text>
+    </g>
+</svg>

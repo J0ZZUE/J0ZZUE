@@ -17,20 +17,20 @@
   <p><strong>English</strong> · <a href="README.es.md">Español</a></p>
 
   <p>
-    <a href="https://github.com/J0ZZUE/J0ZZUE/actions/workflows/verify.yml"><img src="https://github.com/J0ZZUE/J0ZZUE/actions/workflows/verify.yml/badge.svg" alt="Profile CI" /></a>
+    <a href="https://github.com/J0ZZUE/J0ZZUE/actions/workflows/verify.yml"><img src="https://github.com/J0ZZUE/J0ZZUE/actions/workflows/verify.yml/badge.svg" alt="Verify Profile CI" /></a>
+    <a href="https://github.com/J0ZZUE/J0ZZUE/actions/workflows/dynamic-assets.yml"><img src="https://github.com/J0ZZUE/J0ZZUE/actions/workflows/dynamic-assets.yml/badge.svg" alt="Dynamic Assets" /></a>
     <img src="https://img.shields.io/badge/Systems-4%20Shipped-0B6B7A?style=flat-square" alt="Systems Shipped" />
-    <img src="https://img.shields.io/badge/Focus-AI%20%C2%B7%20APIs%20%C2%B7%20AppSec-4338CA?style=flat-square" alt="Focus Areas" />
     <img src="https://img.shields.io/badge/Standard-Zero--Trust%20%C2%B7%20WCAG%20AA-157A46?style=flat-square" alt="Engineering Standards" />
   </p>
 
   <p>
-    <a href="#about"><strong>About</strong></a> ·
-    <a href="#engineering-ecosystem"><strong>Ecosystem</strong></a> ·
-    <a href="#featured-systems"><strong>Featured Systems</strong></a> ·
-    <a href="#stack--craft"><strong>Stack</strong></a> ·
-    <a href="#analytics--activity"><strong>Analytics</strong></a> ·
-    <a href="#engineering-principles"><strong>Principles</strong></a> ·
-    <a href="docs/ADDING-PROJECTS.md"><strong>Add Projects</strong></a>
+    <a href="#about"><strong>01 Terminal</strong></a> ·
+    <a href="#architecture"><strong>02 Architecture</strong></a> ·
+    <a href="#systems"><strong>03 Systems</strong></a> ·
+    <a href="#stack"><strong>04 Stack</strong></a> ·
+    <a href="#telemetry"><strong>05 Telemetry</strong></a> ·
+    <a href="#principles"><strong>06 Principles</strong></a> ·
+    <a href="docs/ADDING-PROJECTS.md"><strong>+ Add Project</strong></a>
   </p>
 </div>
 
@@ -40,92 +40,96 @@
   <img alt="" src="assets/divider-dark.svg" width="100%" />
 </picture>
 
-## About
+<a id="about"></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-01-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-01-light.svg" />
+  <img alt="Identity &amp; Live Terminal" src="assets/section-01-dark.svg" width="100%" />
+</picture>
 
-I design and ship end-to-end software where backend rigor and interface craft carry equal weight. My work centers on multi-tenant architectures, verifiable AI pipelines, air-gapped security tooling, and calm, high-contrast web experiences built to last.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/terminal-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/terminal-light.svg" />
+    <img alt="J0ZZUE Live Terminal &amp; Focus" src="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/terminal-dark.svg" width="100%" />
+  </picture>
+</p>
 
-> [!TIP]
-> **Core philosophy:** pairing backend rigor, security-by-design, and verifiable evidence with calm, fast, accessible interfaces crafted for humans — not just to compile.
+<br />
 
-<table>
+<a id="architecture"></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-02-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-02-light.svg" />
+  <img alt="Systems Architecture Blueprint" src="assets/section-02-dark.svg" width="100%" />
+</picture>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/ecosystem-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/ecosystem-light.svg" />
+    <img alt="Systems Architecture Blueprint" src="assets/ecosystem-dark.svg" width="100%" />
+  </picture>
+</p>
+
+<br />
+
+<a id="systems"></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-03-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-03-light.svg" />
+  <img alt="Featured Systems" src="assets/section-03-dark.svg" width="100%" />
+</picture>
+
+<table width="100%">
   <tr>
-    <th width="50%" align="left">What I Engineer</th>
-    <th width="50%" align="left">Currently Building &amp; Exploring</th>
+    <td width="50%" align="center" valign="top">
+      <a href="https://github.com/J0ZZUE/aether"><picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/card-aether-dark.png" />
+        <source media="(prefers-color-scheme: light)" srcset="assets/card-aether-light.png" />
+        <img alt="Aether — AI Platform & Hybrid RAG" src="assets/card-aether-dark.png" width="100%" />
+      </picture></a>
+      <br />
+      <a href="https://github.com/J0ZZUE/aether/actions/workflows/ci.yml"><img src="https://github.com/J0ZZUE/aether/actions/workflows/ci.yml/badge.svg" alt="Aether CI" /></a> &nbsp; <a href="https://github.com/J0ZZUE/aether"><strong>Repo</strong></a> · <a href="https://github.com/J0ZZUE/aether/releases/tag/v0.2.0"><code>v0.2.0</code></a> · <a href="https://github.com/J0ZZUE/aether/blob/main/SECURITY.md">Security</a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="https://github.com/J0ZZUE/apiforge"><picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/card-apiforge-dark.png" />
+        <source media="(prefers-color-scheme: light)" srcset="assets/card-apiforge-light.png" />
+        <img alt="APIForge — API Gateway & Governance" src="assets/card-apiforge-dark.png" width="100%" />
+      </picture></a>
+      <br />
+      <a href="https://github.com/J0ZZUE/apiforge/actions/workflows/ci.yml"><img src="https://github.com/J0ZZUE/apiforge/actions/workflows/ci.yml/badge.svg" alt="APIForge CI" /></a> &nbsp; <a href="https://github.com/J0ZZUE/apiforge"><strong>Repo</strong></a> · <a href="https://github.com/J0ZZUE/apiforge/releases/tag/v1.0.0"><code>v1.0.0</code></a> · <a href="https://github.com/J0ZZUE/apiforge/blob/main/SECURITY.md">Security</a>
+    </td>
   </tr>
   <tr>
-    <td valign="top">
-      <ul>
-        <li><strong>Multi-tenant backends</strong> with strict RLS isolation, atomic rate limiting, and audit logs.</li>
-        <li><strong>Verifiable AI pipelines</strong> using hybrid RAG (<code>HNSW + RRF</code>), local Ollama models, and cooperative SSE cancellation.</li>
-        <li><strong>Air-gapped AppSec tooling</strong> generating SPDX SBOMs, SAST, redacted secrets, and PDF audit reports.</li>
-        <li><strong>Local-first editorial interfaces</strong> with adaptive dark/light themes, WCAG 2.1 AA contrast, and offline PWAs.</li>
-      </ul>
+    <td width="50%" align="center" valign="top">
+      <a href="https://github.com/J0ZZUE/devvault"><picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/card-devvault-dark.png" />
+        <source media="(prefers-color-scheme: light)" srcset="assets/card-devvault-light.png" />
+        <img alt="DevVault — AppSec & Repository Intelligence" src="assets/card-devvault-dark.png" width="100%" />
+      </picture></a>
+      <br />
+      <a href="https://github.com/J0ZZUE/devvault/actions/workflows/ci.yml"><img src="https://github.com/J0ZZUE/devvault/actions/workflows/ci.yml/badge.svg" alt="DevVault CI" /></a> &nbsp; <a href="https://github.com/J0ZZUE/devvault"><strong>Repo</strong></a> · <a href="https://github.com/J0ZZUE/devvault/releases/tag/v1.0.0"><code>v1.0.0</code></a> · <a href="https://github.com/J0ZZUE/devvault/blob/main/SECURITY.md">Security</a>
     </td>
-    <td valign="top">
-      <ul>
-        <li>Building <strong>domain-focused enterprise architectures</strong> with strict multi-tenant isolation and full auditability.</li>
-        <li>Deepening <strong>automated RAG evaluation</strong>, Prometheus observability, and cooperative streaming cancellation.</li>
-        <li>Documenting reproducible <strong>cloud IaC reference topologies</strong> and hardened container workflows.</li>
-      </ul>
+    <td width="50%" align="center" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/card-folio-dark.png" />
+        <source media="(prefers-color-scheme: light)" srcset="assets/card-folio-light.png" />
+        <img alt="Folio — Local-First Document Studio" src="assets/card-folio-dark.png" width="100%" />
+      </picture>
+      <br />
+      <code>Private · Proprietary · v1.0.0</code> · <sub>All rights reserved</sub>
     </td>
   </tr>
 </table>
 
----
+<br />
 
-## Engineering Ecosystem
+<details>
+<summary><strong>Expand architecture deep-dives (4 systems)</strong></summary>
 
-```mermaid
-flowchart LR
-  subgraph SYS["Shipped Systems"]
-    aether["Aether (AI Platform & Hybrid RAG)"]
-    apiforge["APIForge (API Gateway & Governance)"]
-    devvault["DevVault (AppSec & Repository Intelligence)"]
-    folio["Folio (Local-First Document Studio)"]
-  end
-  subgraph CORE["Shared Foundations"]
-    sec["Zero-Trust & Isolation"]
-    data["PostgreSQL & Valkey 8"]
-    ui["Editorial WCAG 2.1 AA UI"]
-    ops["Automated CI & SBOM"]
-  end
-  aether --> sec
-  apiforge --> data
-  devvault --> ui
-  folio --> ops
-  sec --> ops
-  data --> ops
-  ui --> ops
-```
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/telemetry-light.svg" />
-    <img alt="Engineering Telemetry Snapshot" src="assets/telemetry-dark.svg" width="100%" />
-  </picture>
-</p>
-
----
-
-## Featured Systems
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/projects-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/projects-light.png" />
-    <img alt="Featured Systems Gallery" src="assets/projects-dark.png" width="100%" />
-  </picture>
-</p>
-
-| System | Domain | Release | Highlight | Status |
-| :--- | :--- | :---: | :--- | :---: |
-| [**Aether**](https://github.com/J0ZZUE/aether) | AI Platform & Hybrid RAG | [`v0.2.0`](https://github.com/J0ZZUE/aether/releases/tag/v0.2.0) | 15.4 ms SSE cancel · p95 5.6 ms | [![CI](https://github.com/J0ZZUE/aether/actions/workflows/ci.yml/badge.svg)](https://github.com/J0ZZUE/aether/actions/workflows/ci.yml) |
-| [**APIForge**](https://github.com/J0ZZUE/apiforge) | API Gateway & Governance | [`v1.0.0`](https://github.com/J0ZZUE/apiforge/releases/tag/v1.0.0) | 8.4 ms p95 · PG18 FORCE RLS | [![CI](https://github.com/J0ZZUE/apiforge/actions/workflows/ci.yml/badge.svg)](https://github.com/J0ZZUE/apiforge/actions/workflows/ci.yml) |
-| [**DevVault**](https://github.com/J0ZZUE/devvault) | AppSec & Repository Intelligence | [`v1.0.0`](https://github.com/J0ZZUE/devvault/releases/tag/v1.0.0) | 4 SHA-256 air-gapped analyzers | [![CI](https://github.com/J0ZZUE/devvault/actions/workflows/ci.yml/badge.svg)](https://github.com/J0ZZUE/devvault/actions/workflows/ci.yml) |
-| **Folio** | Local-First Document Studio | `v1.0.0` | 20+ formats · 100% client-side PWA | `Private · Proprietary` |
-
-### Architecture Deep-Dives
+<br />
 
 <details>
 <summary><strong>Aether `v0.2.0`</strong> — AI Platform & Hybrid RAG</summary>
@@ -191,9 +195,16 @@ flowchart LR
 
 </details>
 
----
+</details>
 
-## Stack & Craft
+<br />
+
+<a id="stack"></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-04-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-04-light.svg" />
+  <img alt="Capabilities &amp; Stack" src="assets/section-04-dark.svg" width="100%" />
+</picture>
 
 <p align="center">
   <picture>
@@ -213,7 +224,7 @@ flowchart LR
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg" />
-    <img alt="Engineering Stack & Capabilities" src="assets/stack-dark.svg" width="100%" />
+    <img alt="Engineering Stack &amp; Capabilities" src="assets/stack-dark.svg" width="100%" />
   </picture>
 </p>
 
@@ -231,52 +242,30 @@ flowchart LR
 
 </details>
 
----
+<br />
 
-## Analytics & Activity
+<a id="telemetry"></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-05-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-05-light.svg" />
+  <img alt="Live Telemetry &amp; 3D Contributions" src="assets/section-05-dark.svg" width="100%" />
+</picture>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=J0ZZUE&amp;theme=tokyonight" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=J0ZZUE&amp;theme=default" />
-    <img alt="J0ZZUE Profile Summary" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=J0ZZUE&amp;theme=tokyonight" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/live-dashboard-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/live-dashboard-light.svg" />
+    <img alt="J0ZZUE Live GitHub Telemetry Dashboard" src="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/live-dashboard-dark.svg" width="100%" />
   </picture>
 </p>
 
-<table align="center" width="100%">
-  <tr>
-    <td width="50%" align="center">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=J0ZZUE&amp;show_icons=true&amp;hide_border=false&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" />
-        <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=J0ZZUE&amp;show_icons=true&amp;hide_border=false&amp;bg_color=F9F8F4&amp;border_color=DDDCD4&amp;title_color=0B6B7A&amp;icon_color=157A46&amp;text_color=334155&amp;border_radius=12" />
-        <img alt="J0ZZUE GitHub Stats" src="https://github-readme-stats.vercel.app/api?username=J0ZZUE&amp;show_icons=true&amp;hide_border=false&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" width="100%" />
-      </picture>
-    </td>
-    <td width="50%" align="center">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=J0ZZUE&amp;background=090C12&amp;border=222A38&amp;stroke=222A38&amp;ring=36C2D6&amp;fire=3DD68C&amp;currStreakLabel=36C2D6&amp;currStreakNum=F8FAFC&amp;sideNums=F8FAFC&amp;sideLabels=8E9AAF&amp;dates=8E9AAF&amp;border_radius=12" />
-        <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=J0ZZUE&amp;background=F9F8F4&amp;border=DDDCD4&amp;stroke=DDDCD4&amp;ring=0B6B7A&amp;fire=157A46&amp;currStreakLabel=0B6B7A&amp;currStreakNum=14171A&amp;sideNums=14171A&amp;sideLabels=5B6472&amp;dates=5B6472&amp;border_radius=12" />
-        <img alt="J0ZZUE Streak Stats" src="https://streak-stats.demolab.com/?user=J0ZZUE&amp;background=090C12&amp;border=222A38&amp;stroke=222A38&amp;ring=36C2D6&amp;fire=3DD68C&amp;currStreakLabel=36C2D6&amp;currStreakNum=F8FAFC&amp;sideNums=F8FAFC&amp;sideLabels=8E9AAF&amp;dates=8E9AAF&amp;border_radius=12" width="100%" />
-      </picture>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=J0ZZUE&amp;layout=compact&amp;langs_count=8&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;text_color=CBD5E1&amp;border_radius=12" />
-        <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=J0ZZUE&amp;layout=compact&amp;langs_count=8&amp;bg_color=F9F8F4&amp;border_color=DDDCD4&amp;title_color=0B6B7A&amp;text_color=334155&amp;border_radius=12" />
-        <img alt="J0ZZUE Top Languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=J0ZZUE&amp;layout=compact&amp;langs_count=8&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;text_color=CBD5E1&amp;border_radius=12" width="100%" />
-      </picture>
-    </td>
-    <td width="50%" align="center">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=J0ZZUE&amp;theme=tokyonight&amp;utcOffset=-6" />
-        <source media="(prefers-color-scheme: light)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=J0ZZUE&amp;theme=default&amp;utcOffset=-6" />
-        <img alt="J0ZZUE Productive Time" src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=J0ZZUE&amp;theme=tokyonight&amp;utcOffset=-6" width="100%" />
-      </picture>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/profile-3d-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/profile-3d-light.svg" />
+    <img alt="J0ZZUE 3D Isometric Contribution Skyline" src="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/profile-3d-dark.svg" width="100%" />
+  </picture>
+</p>
 
 <p align="center">
   <picture>
@@ -286,32 +275,22 @@ flowchart LR
   </picture>
 </p>
 
----
+<br />
 
-## Engineering Principles
+<a id="principles"></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-06-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-06-light.svg" />
+  <img alt="Engineering Principles" src="assets/section-06-dark.svg" width="100%" />
+</picture>
 
-<table>
-  <tr>
-    <td width="50%">
-      <strong>Security by Design</strong><br />
-      <sub>Tenant isolation, secret redaction, anti-SSRF guards, air-gapped Docker workers, and <code>default-deny</code> permissions baked into the core architecture.</sub>
-    </td>
-    <td width="50%">
-      <strong>Reproducible Operations</strong><br />
-      <sub>Containerized local stacks, automated GitHub Actions CI, dependency scanning, and versioned releases across every system.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <strong>Verifiable Evidence</strong><br />
-      <sub>Real benchmarks, strict static typing, automated test suites, and transparent operational documentation — never vaporware.</sub>
-    </td>
-    <td width="50%">
-      <strong>Editorial Craft</strong><br />
-      <sub>Intentional light/dark design systems, accessibility (<strong>WCAG 2.1 AA</strong>), and calm, high-contrast interfaces free of visual noise.</sub>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/principles-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/principles-light.svg" />
+    <img alt="Engineering Principles" src="assets/principles-dark.svg" width="100%" />
+  </picture>
+</p>
 
 <br />
 
@@ -322,5 +301,5 @@ flowchart LR
     <img alt="J0ZZUE Footer" src="assets/footer-dark.svg" width="100%" />
   </picture>
   <br />
-  <sub><a href="#top">↑ Back to top</a> · To add a future project: <a href="data/projects.json"><code>data/projects.json</code></a> → <code>npm run generate &amp;&amp; npm run render</code></sub>
+  <sub><a href="#top">↑ Back to top</a> · To add a future project: <a href="data/projects.json"><code>data/projects.json</code></a> → <code>npm run render &amp;&amp; npm run generate</code></sub>
 </div>
