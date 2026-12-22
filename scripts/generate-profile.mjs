@@ -9,7 +9,7 @@ const ASSETS_DIR = path.join(ROOT, "assets");
 const CHECK_MODE = process.argv.includes("--check");
 
 const data = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
-const { profile, techBadges = [], stackColumns, projects } = data;
+const { profile, techBadges = [], skillIcons = {}, stackColumns, projects } = data;
 const featured = projects.filter((p) => p.status === "featured");
 const publicCount = featured.filter((p) => p.visibility === "public").length;
 
@@ -268,8 +268,47 @@ function renderReadme(lang) {
     .join("\n");
 
   const currently = (isEs ? profile.currentlyEs : profile.currentlyEn)
-    .map((item) => `- ${item}`)
-    .join("\n");
+    .map((item) => `<li>${item.replaceAll("**", "<strong>").replace(/<strong>(.*?)<strong>/g, "<strong>$1</strong>")}</li>`)
+    .join("\n        ");
+
+  const whatIBuild = ((isEs ? profile.whatIBuildEs : profile.whatIBuildEn) || [])
+    .map((item) => `<li>${item.replaceAll("**", "<strong>").replace(/<strong>(.*?)<strong>/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, "<code>$1</code>")}</li>`)
+    .join("\n        ");
+
+  const typingLines = ((isEs ? profile.typingLinesEs : profile.typingLinesEn) || [isEs ? profile.roleEs : profile.role])
+    .map((line) => encodeURIComponent(line))
+    .join(";");
+
+  const row1 = (skillIcons.row1 || []).join(",");
+  const row2 = (skillIcons.row2 || []).join(",");
+  const skillIconsBlock =
+    row1 && row2
+      ? `<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=${row1}&amp;theme=dark&amp;perline=9" />
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=${row1}&amp;theme=light&amp;perline=9" />
+    <img alt="Core Languages &amp; Frameworks" src="https://skillicons.dev/icons?i=${row1}&amp;theme=dark&amp;perline=9" />
+  </picture>
+  <br />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=${row2}&amp;theme=dark&amp;perline=9" />
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=${row2}&amp;theme=light&amp;perline=9" />
+    <img alt="Data, Security &amp; Infrastructure" src="https://skillicons.dev/icons?i=${row2}&amp;theme=dark&amp;perline=9" />
+  </picture>
+</p>`
+      : "";
+
+  const user = profile.handle;
+  const statsUrlDark = `https://github-readme-stats.vercel.app/api?username=${user}&amp;show_icons=true&amp;hide_border=false&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12`;
+  const statsUrlLight = `https://github-readme-stats.vercel.app/api?username=${user}&amp;show_icons=true&amp;hide_border=false&amp;bg_color=F9F8F4&amp;border_color=DDDCD4&amp;title_color=0B6B7A&amp;icon_color=157A46&amp;text_color=334155&amp;border_radius=12`;
+  const streakUrlDark = `https://streak-stats.demolab.com/?user=${user}&amp;background=090C12&amp;border=222A38&amp;stroke=222A38&amp;ring=36C2D6&amp;fire=3DD68C&amp;currStreakLabel=36C2D6&amp;currStreakNum=F8FAFC&amp;sideNums=F8FAFC&amp;sideLabels=8E9AAF&amp;dates=8E9AAF&amp;border_radius=12`;
+  const streakUrlLight = `https://streak-stats.demolab.com/?user=${user}&amp;background=F9F8F4&amp;border=DDDCD4&amp;stroke=DDDCD4&amp;ring=0B6B7A&amp;fire=157A46&amp;currStreakLabel=0B6B7A&amp;currStreakNum=14171A&amp;sideNums=14171A&amp;sideLabels=5B6472&amp;dates=5B6472&amp;border_radius=12`;
+  const langsUrlDark = `https://github-readme-stats.vercel.app/api/top-langs/?username=${user}&amp;layout=compact&amp;langs_count=8&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;text_color=CBD5E1&amp;border_radius=12`;
+  const langsUrlLight = `https://github-readme-stats.vercel.app/api/top-langs/?username=${user}&amp;layout=compact&amp;langs_count=8&amp;bg_color=F9F8F4&amp;border_color=DDDCD4&amp;title_color=0B6B7A&amp;text_color=334155&amp;border_radius=12`;
+  const prodUrlDark = `https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=${user}&amp;theme=tokyonight&amp;utcOffset=-6`;
+  const prodUrlLight = `https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=${user}&amp;theme=default&amp;utcOffset=-6`;
+  const summaryUrlDark = `https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=${user}&amp;theme=tokyonight`;
+  const summaryUrlLight = `https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=${user}&amp;theme=default`;
 
   return `<a id="top"></a>
 <div align="center">
@@ -280,6 +319,12 @@ function renderReadme(lang) {
   </picture>
 
   <br />
+
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=17&amp;pause=1400&amp;color=36C2D6&amp;center=true&amp;vCenter=true&amp;width=680&amp;height=34&amp;lines=${typingLines}" />
+    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=17&amp;pause=1400&amp;color=0B6B7A&amp;center=true&amp;vCenter=true&amp;width=680&amp;height=34&amp;lines=${typingLines}" />
+    <img alt="${isEs ? profile.roleEs : profile.role}" src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=17&amp;pause=1400&amp;color=36C2D6&amp;center=true&amp;vCenter=true&amp;width=680&amp;height=34&amp;lines=${typingLines}" />
+  </picture>
 
   <p>${langToggle}</p>
 
@@ -295,6 +340,7 @@ function renderReadme(lang) {
     <a href="${isEs ? "#ecosistema-de-ingeniería" : "#engineering-ecosystem"}"><strong>${isEs ? "Ecosistema" : "Ecosystem"}</strong></a> ·
     <a href="${isEs ? "#sistemas-destacados" : "#featured-systems"}"><strong>${isEs ? "Proyectos" : "Featured Systems"}</strong></a> ·
     <a href="#stack--craft"><strong>Stack</strong></a> ·
+    <a href="${isEs ? "#analítica-y-actividad" : "#analytics--activity"}"><strong>${isEs ? "Analítica" : "Analytics"}</strong></a> ·
     <a href="${isEs ? "#principios-de-ingeniería" : "#engineering-principles"}"><strong>${isEs ? "Principios" : "Principles"}</strong></a> ·
     <a href="docs/ADDING-PROJECTS.md"><strong>${isEs ? "Agregar proyectos" : "Add Projects"}</strong></a>
   </p>
@@ -313,9 +359,24 @@ ${isEs ? profile.aboutEs : profile.aboutEn}
 > [!TIP]
 > **${isEs ? "Enfoque distintivo:" : "Core philosophy:"}** ${isEs ? "combinar rigor de arquitectura, seguridad por diseño y evidencia real con interfaces sobrias, rápidas y accesibles — pensadas para personas, no solo para compilar." : "pairing backend rigor, security-by-design, and verifiable evidence with calm, fast, accessible interfaces crafted for humans — not just to compile."}
 
-### ${isEs ? "En qué estoy trabajando ahora" : "Currently Building & Exploring"}
-
-${currently}
+<table>
+  <tr>
+    <th width="50%" align="left">${isEs ? "Qué construyo" : "What I Engineer"}</th>
+    <th width="50%" align="left">${isEs ? "En qué estoy trabajando ahora" : "Currently Building &amp; Exploring"}</th>
+  </tr>
+  <tr>
+    <td valign="top">
+      <ul>
+        ${whatIBuild}
+      </ul>
+    </td>
+    <td valign="top">
+      <ul>
+        ${currently}
+      </ul>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -355,6 +416,8 @@ ${renderDeepDives(lang)}
 
 ## Stack & Craft
 
+${skillIconsBlock}
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg" />
@@ -363,7 +426,69 @@ ${renderDeepDives(lang)}
   </picture>
 </p>
 
+<details>
+<summary><strong>${isEs ? "Ver matriz completa de tecnologías (Shields.io)" : "Expand full technology badge matrix (Shields.io)"}</strong></summary>
+
+<br />
+
 ${renderTechMatrix(lang)}
+
+</details>
+
+---
+
+## ${isEs ? "Analítica y actividad" : "Analytics & Activity"}
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="${summaryUrlDark}" />
+    <source media="(prefers-color-scheme: light)" srcset="${summaryUrlLight}" />
+    <img alt="${user} Profile Summary" src="${summaryUrlDark}" width="100%" />
+  </picture>
+</p>
+
+<table align="center" width="100%">
+  <tr>
+    <td width="50%" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="${statsUrlDark}" />
+        <source media="(prefers-color-scheme: light)" srcset="${statsUrlLight}" />
+        <img alt="${user} GitHub Stats" src="${statsUrlDark}" width="100%" />
+      </picture>
+    </td>
+    <td width="50%" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="${streakUrlDark}" />
+        <source media="(prefers-color-scheme: light)" srcset="${streakUrlLight}" />
+        <img alt="${user} Streak Stats" src="${streakUrlDark}" width="100%" />
+      </picture>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="${langsUrlDark}" />
+        <source media="(prefers-color-scheme: light)" srcset="${langsUrlLight}" />
+        <img alt="${user} Top Languages" src="${langsUrlDark}" width="100%" />
+      </picture>
+    </td>
+    <td width="50%" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="${prodUrlDark}" />
+        <source media="(prefers-color-scheme: light)" srcset="${prodUrlLight}" />
+        <img alt="${user} Productive Time" src="${prodUrlDark}" width="100%" />
+      </picture>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/${user}/${user}/output/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/${user}/${user}/output/github-snake.svg" />
+    <img alt="Contribution Snake Animation" src="https://raw.githubusercontent.com/${user}/${user}/output/github-snake-dark.svg" width="100%" />
+  </picture>
+</p>
 
 ---
 

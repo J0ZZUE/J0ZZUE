@@ -7,6 +7,30 @@
     "tagline": "Crafting secure, observable systems & editorial interfaces — from AI orchestration and reactive gateways to AppSec tooling and local-first apps.",
     "aboutEn": "I design and ship end-to-end software where backend rigor and interface craft carry equal weight. My work centers on multi-tenant architectures, verifiable AI pipelines, air-gapped security tooling, and calm, high-contrast web experiences built to last.",
     "aboutEs": "Diseño y construyo software de extremo a extremo donde el rigor de backend y el cuidado visual tienen el mismo peso. Mi trabajo se enfoca en arquitecturas multi-tenant, pipelines de IA verificables, herramientas AppSec aisladas e interfaces web limpias y duraderas.",
+    "typingLinesEn": [
+      "Full-Stack & Systems Engineer",
+      "AI Platforms · Hybrid RAG · Cooperative Streaming",
+      "Reactive API Gateways · PostgreSQL FORCE RLS",
+      "Air-Gapped AppSec & Editorial Web Interfaces"
+    ],
+    "typingLinesEs": [
+      "Ingeniero Full-Stack y de Sistemas",
+      "Plataformas de IA · RAG Híbrido · Streaming",
+      "Gateways Reactivos · PostgreSQL FORCE RLS",
+      "AppSec Air-Gapped e Interfaces Editoriales"
+    ],
+    "whatIBuildEn": [
+      "**Multi-tenant backends** with strict RLS isolation, atomic rate limiting, and audit logs.",
+      "**Verifiable AI pipelines** using hybrid RAG (`HNSW + RRF`), local Ollama models, and cooperative SSE cancellation.",
+      "**Air-gapped AppSec tooling** generating SPDX SBOMs, SAST, redacted secrets, and PDF audit reports.",
+      "**Local-first editorial interfaces** with adaptive dark/light themes, WCAG 2.1 AA contrast, and offline PWAs."
+    ],
+    "whatIBuildEs": [
+      "**Backends multi-tenant** con aislamiento RLS estricto, rate limiting atómico y auditoría completa.",
+      "**Pipelines de IA verificables** con RAG híbrido (`HNSW + RRF`), Ollama local y cancelación SSE cooperativa.",
+      "**Herramientas AppSec aisladas** con SBOM SPDX, SAST, secretos redactados y reportes PDF.",
+      "**Interfaces editoriales local-first** con temas claro/oscuro adaptativos, WCAG 2.1 AA y PWAs offline."
+    ],
     "currentlyEn": [
       "Building **domain-focused enterprise architectures** with strict multi-tenant isolation and full auditability.",
       "Deepening **automated RAG evaluation**, Prometheus observability, and cooperative streaming cancellation.",
@@ -27,6 +51,10 @@
       "AppSec & Isolation",
       "Design Systems"
     ]
+  },
+  "skillIcons": {
+    "row1": ["ts", "py", "java", "react", "vite", "tailwind", "fastapi", "spring", "nestjs"],
+    "row2": ["postgres", "redis", "prisma", "docker", "githubactions", "prometheus", "grafana", "linux", "git"]
   },
   "techBadges": [
     {

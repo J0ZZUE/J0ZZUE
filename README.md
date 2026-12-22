@@ -8,6 +8,12 @@
 
   <br />
 
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=17&amp;pause=1400&amp;color=36C2D6&amp;center=true&amp;vCenter=true&amp;width=680&amp;height=34&amp;lines=Full-Stack%20%26%20Systems%20Engineer;AI%20Platforms%20%C2%B7%20Hybrid%20RAG%20%C2%B7%20Cooperative%20Streaming;Reactive%20API%20Gateways%20%C2%B7%20PostgreSQL%20FORCE%20RLS;Air-Gapped%20AppSec%20%26%20Editorial%20Web%20Interfaces" />
+    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=17&amp;pause=1400&amp;color=0B6B7A&amp;center=true&amp;vCenter=true&amp;width=680&amp;height=34&amp;lines=Full-Stack%20%26%20Systems%20Engineer;AI%20Platforms%20%C2%B7%20Hybrid%20RAG%20%C2%B7%20Cooperative%20Streaming;Reactive%20API%20Gateways%20%C2%B7%20PostgreSQL%20FORCE%20RLS;Air-Gapped%20AppSec%20%26%20Editorial%20Web%20Interfaces" />
+    <img alt="Full-Stack & Systems Engineer" src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=17&amp;pause=1400&amp;color=36C2D6&amp;center=true&amp;vCenter=true&amp;width=680&amp;height=34&amp;lines=Full-Stack%20%26%20Systems%20Engineer;AI%20Platforms%20%C2%B7%20Hybrid%20RAG%20%C2%B7%20Cooperative%20Streaming;Reactive%20API%20Gateways%20%C2%B7%20PostgreSQL%20FORCE%20RLS;Air-Gapped%20AppSec%20%26%20Editorial%20Web%20Interfaces" />
+  </picture>
+
   <p><strong>English</strong> · <a href="README.es.md">Español</a></p>
 
   <p>
@@ -22,6 +28,7 @@
     <a href="#engineering-ecosystem"><strong>Ecosystem</strong></a> ·
     <a href="#featured-systems"><strong>Featured Systems</strong></a> ·
     <a href="#stack--craft"><strong>Stack</strong></a> ·
+    <a href="#analytics--activity"><strong>Analytics</strong></a> ·
     <a href="#engineering-principles"><strong>Principles</strong></a> ·
     <a href="docs/ADDING-PROJECTS.md"><strong>Add Projects</strong></a>
   </p>
@@ -40,11 +47,29 @@ I design and ship end-to-end software where backend rigor and interface craft ca
 > [!TIP]
 > **Core philosophy:** pairing backend rigor, security-by-design, and verifiable evidence with calm, fast, accessible interfaces crafted for humans — not just to compile.
 
-### Currently Building & Exploring
-
-- Building **domain-focused enterprise architectures** with strict multi-tenant isolation and full auditability.
-- Deepening **automated RAG evaluation**, Prometheus observability, and cooperative streaming cancellation.
-- Documenting reproducible **cloud IaC reference topologies** and hardened container workflows.
+<table>
+  <tr>
+    <th width="50%" align="left">What I Engineer</th>
+    <th width="50%" align="left">Currently Building &amp; Exploring</th>
+  </tr>
+  <tr>
+    <td valign="top">
+      <ul>
+        <li><strong>Multi-tenant backends</strong> with strict RLS isolation, atomic rate limiting, and audit logs.</li>
+        <li><strong>Verifiable AI pipelines</strong> using hybrid RAG (<code>HNSW + RRF</code>), local Ollama models, and cooperative SSE cancellation.</li>
+        <li><strong>Air-gapped AppSec tooling</strong> generating SPDX SBOMs, SAST, redacted secrets, and PDF audit reports.</li>
+        <li><strong>Local-first editorial interfaces</strong> with adaptive dark/light themes, WCAG 2.1 AA contrast, and offline PWAs.</li>
+      </ul>
+    </td>
+    <td valign="top">
+      <ul>
+        <li>Building <strong>domain-focused enterprise architectures</strong> with strict multi-tenant isolation and full auditability.</li>
+        <li>Deepening <strong>automated RAG evaluation</strong>, Prometheus observability, and cooperative streaming cancellation.</li>
+        <li>Documenting reproducible <strong>cloud IaC reference topologies</strong> and hardened container workflows.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -172,11 +197,30 @@ flowchart LR
 
 <p align="center">
   <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,py,java,react,vite,tailwind,fastapi,spring,nestjs&amp;theme=dark&amp;perline=9" />
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=ts,py,java,react,vite,tailwind,fastapi,spring,nestjs&amp;theme=light&amp;perline=9" />
+    <img alt="Core Languages &amp; Frameworks" src="https://skillicons.dev/icons?i=ts,py,java,react,vite,tailwind,fastapi,spring,nestjs&amp;theme=dark&amp;perline=9" />
+  </picture>
+  <br />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=postgres,redis,prisma,docker,githubactions,prometheus,grafana,linux,git&amp;theme=dark&amp;perline=9" />
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=postgres,redis,prisma,docker,githubactions,prometheus,grafana,linux,git&amp;theme=light&amp;perline=9" />
+    <img alt="Data, Security &amp; Infrastructure" src="https://skillicons.dev/icons?i=postgres,redis,prisma,docker,githubactions,prometheus,grafana,linux,git&amp;theme=dark&amp;perline=9" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg" />
     <img alt="Engineering Stack & Capabilities" src="assets/stack-dark.svg" width="100%" />
   </picture>
 </p>
+
+<details>
+<summary><strong>Expand full technology badge matrix (Shields.io)</strong></summary>
+
+<br />
 
 | Category | Core Technologies |
 | :--- | :--- |
@@ -184,6 +228,63 @@ flowchart LR
 | **Backend & Data** | <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&amp;logo=fastapi&amp;logoColor=white" alt="FastAPI" /> <img src="https://img.shields.io/badge/Spring%20Boot-6DB33F?style=flat-square&amp;logo=springboot&amp;logoColor=white" alt="Spring Boot" /> <img src="https://img.shields.io/badge/NestJS-E0234E?style=flat-square&amp;logo=nestjs&amp;logoColor=white" alt="NestJS" /> <img src="https://img.shields.io/badge/PostgreSQL-336791?style=flat-square&amp;logo=postgresql&amp;logoColor=white" alt="PostgreSQL" /> <img src="https://img.shields.io/badge/Valkey%208-38BDF8?style=flat-square&amp;logo=redis&amp;logoColor=white" alt="Valkey 8" /> <img src="https://img.shields.io/badge/Prisma-2D3748?style=flat-square&amp;logo=prisma&amp;logoColor=white" alt="Prisma" /> |
 | **Frontend & Design** | <img src="https://img.shields.io/badge/React%2019-2563EB?style=flat-square&amp;logo=react&amp;logoColor=white" alt="React 19" /> <img src="https://img.shields.io/badge/Vite%208-646CFF?style=flat-square&amp;logo=vite&amp;logoColor=white" alt="Vite 8" /> <img src="https://img.shields.io/badge/Tailwind%20CSS-0EA5E9?style=flat-square&amp;logo=tailwindcss&amp;logoColor=white" alt="Tailwind CSS" /> <img src="https://img.shields.io/badge/Vitest-15803D?style=flat-square&amp;logo=vitest&amp;logoColor=white" alt="Vitest" /> <img src="https://img.shields.io/badge/PWA%20%2F%20OPFS-6D28D9?style=flat-square&amp;logo=pwa&amp;logoColor=white" alt="PWA / OPFS" /> |
 | **Security & DevOps** | <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&amp;logo=docker&amp;logoColor=white" alt="Docker" /> <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&amp;logo=githubactions&amp;logoColor=white" alt="GitHub Actions" /> <img src="https://img.shields.io/badge/Trivy%20SBOM-1904DA?style=flat-square&amp;logo=aqua&amp;logoColor=white" alt="Trivy SBOM" /> <img src="https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&amp;logo=prometheus&amp;logoColor=white" alt="Prometheus" /> <img src="https://img.shields.io/badge/Grafana-F46800?style=flat-square&amp;logo=grafana&amp;logoColor=white" alt="Grafana" /> |
+
+</details>
+
+---
+
+## Analytics & Activity
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=J0ZZUE&amp;theme=tokyonight" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=J0ZZUE&amp;theme=default" />
+    <img alt="J0ZZUE Profile Summary" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=J0ZZUE&amp;theme=tokyonight" width="100%" />
+  </picture>
+</p>
+
+<table align="center" width="100%">
+  <tr>
+    <td width="50%" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=J0ZZUE&amp;show_icons=true&amp;hide_border=false&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" />
+        <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=J0ZZUE&amp;show_icons=true&amp;hide_border=false&amp;bg_color=F9F8F4&amp;border_color=DDDCD4&amp;title_color=0B6B7A&amp;icon_color=157A46&amp;text_color=334155&amp;border_radius=12" />
+        <img alt="J0ZZUE GitHub Stats" src="https://github-readme-stats.vercel.app/api?username=J0ZZUE&amp;show_icons=true&amp;hide_border=false&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" width="100%" />
+      </picture>
+    </td>
+    <td width="50%" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=J0ZZUE&amp;background=090C12&amp;border=222A38&amp;stroke=222A38&amp;ring=36C2D6&amp;fire=3DD68C&amp;currStreakLabel=36C2D6&amp;currStreakNum=F8FAFC&amp;sideNums=F8FAFC&amp;sideLabels=8E9AAF&amp;dates=8E9AAF&amp;border_radius=12" />
+        <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=J0ZZUE&amp;background=F9F8F4&amp;border=DDDCD4&amp;stroke=DDDCD4&amp;ring=0B6B7A&amp;fire=157A46&amp;currStreakLabel=0B6B7A&amp;currStreakNum=14171A&amp;sideNums=14171A&amp;sideLabels=5B6472&amp;dates=5B6472&amp;border_radius=12" />
+        <img alt="J0ZZUE Streak Stats" src="https://streak-stats.demolab.com/?user=J0ZZUE&amp;background=090C12&amp;border=222A38&amp;stroke=222A38&amp;ring=36C2D6&amp;fire=3DD68C&amp;currStreakLabel=36C2D6&amp;currStreakNum=F8FAFC&amp;sideNums=F8FAFC&amp;sideLabels=8E9AAF&amp;dates=8E9AAF&amp;border_radius=12" width="100%" />
+      </picture>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=J0ZZUE&amp;layout=compact&amp;langs_count=8&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;text_color=CBD5E1&amp;border_radius=12" />
+        <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=J0ZZUE&amp;layout=compact&amp;langs_count=8&amp;bg_color=F9F8F4&amp;border_color=DDDCD4&amp;title_color=0B6B7A&amp;text_color=334155&amp;border_radius=12" />
+        <img alt="J0ZZUE Top Languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=J0ZZUE&amp;layout=compact&amp;langs_count=8&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;text_color=CBD5E1&amp;border_radius=12" width="100%" />
+      </picture>
+    </td>
+    <td width="50%" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=J0ZZUE&amp;theme=tokyonight&amp;utcOffset=-6" />
+        <source media="(prefers-color-scheme: light)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=J0ZZUE&amp;theme=default&amp;utcOffset=-6" />
+        <img alt="J0ZZUE Productive Time" src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=J0ZZUE&amp;theme=tokyonight&amp;utcOffset=-6" width="100%" />
+      </picture>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/github-snake.svg" />
+    <img alt="Contribution Snake Animation" src="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/github-snake-dark.svg" width="100%" />
+  </picture>
+</p>
 
 ---
 
