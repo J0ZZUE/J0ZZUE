@@ -3,12 +3,12 @@
     "handle": "J0ZZUE",
     "name": "Jossue",
     "role": "Full-Stack & Systems Engineer",
-    "tagline": "Designing secure, observable, production-grade platforms — from AI orchestration and reactive gateways to AppSec tooling and local-first apps.",
+    "tagline": "Crafting secure, observable systems & editorial interfaces — from AI orchestration and reactive gateways to AppSec tooling and local-first apps.",
     "focusAreas": [
-      "AI Systems & RAG",
+      "AI & Hybrid RAG",
       "Distributed Backends",
       "AppSec & Isolation",
-      "Editorial UI / UX"
+      "Design Systems"
     ]
   },
   "stackColumns": [
@@ -78,7 +78,9 @@
       "accentLight": "#0B6B7A",
       "metric": "15.4 ms SSE cancel · p95 5.6 ms",
       "stack": ["Python 3.12", "FastAPI", "pgvector", "Valkey 8", "React 19"],
-      "summary": "Multi-provider AI platform (local Ollama + cloud), pgvector HNSW + RRF citations, and OWASP LLM default-deny agents."
+      "summary": "Multi-provider AI platform (local Ollama + cloud), pgvector HNSW + RRF citations, and OWASP LLM default-deny agents.",
+      "screenshotDark": "c:/Users/Jossue/Documents/GitHub/aether/docs/screenshots/03-chat-rag-dark.png",
+      "screenshotLight": "c:/Users/Jossue/Documents/GitHub/aether/docs/screenshots/04-chat-rag-light.png"
     },
     {
       "id": "apiforge",
@@ -92,7 +94,9 @@
       "accentLight": "#0369A1",
       "metric": "8.4 ms p95 · PG18 FORCE RLS",
       "stack": ["Java 25 LTS", "Spring Boot 4.2", "PostgreSQL 18", "Valkey 8 Lua", "React 19"],
-      "summary": "Multi-tenant API control plane and reactive Netty gateway with atomic Lua rate limits, secret redaction, and Developer Portal."
+      "summary": "Multi-tenant API control plane and reactive Netty gateway with atomic Lua rate limits, secret redaction, and Developer Portal.",
+      "screenshotDark": "c:/Users/Jossue/Documents/GitHub/apiforge/docs/screenshots/overview-dark.png",
+      "screenshotLight": "c:/Users/Jossue/Documents/GitHub/apiforge/docs/screenshots/overview-light.png"
     },
     {
       "id": "devvault",
@@ -106,7 +110,9 @@
       "accentLight": "#4338CA",
       "metric": "4 SHA-256 air-gapped analyzers",
       "stack": ["NestJS 12", "TypeScript", "Prisma 7", "PostgreSQL 18", "Docker"],
-      "summary": "Air-gapped repository intelligence platform generating SPDX SBOMs, SAST, redacted secrets, and editorial PDF 1.4 audit reports."
+      "summary": "Air-gapped repository intelligence platform generating SPDX SBOMs, SAST, redacted secrets, and editorial PDF 1.4 audit reports.",
+      "screenshotDark": "c:/Users/Jossue/Documents/GitHub/devvault/docs/screenshots/overview-dark.png",
+      "screenshotLight": "c:/Users/Jossue/Documents/GitHub/devvault/docs/screenshots/overview-light.png"
     },
     {
       "id": "folio",
@@ -120,7 +126,9 @@
       "accentLight": "#B83B28",
       "metric": "20+ formats · 100% client-side PWA",
       "stack": ["React 19", "TypeScript 7", "Vite 8", "OPFS / WASM", "Tailwind v4"],
-      "summary": "Proprietary local-first editorial PDF studio & multi-format converter with searchable OCR, AES-256 encryption, and 12 semantic themes."
+      "summary": "Proprietary local-first editorial PDF studio & multi-format converter with searchable OCR, AES-256 encryption, and 12 semantic themes.",
+      "screenshotDark": "c:/Users/Jossue/Documents/Apps/folio/docs/screenshots/home-dark.png",
+      "screenshotLight": "c:/Users/Jossue/Documents/Apps/folio/docs/screenshots/home-light.png"
     }
   ]
 }

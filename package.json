@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "generate": "node scripts/generate-profile.mjs",
+    "render": "node scripts/render-visuals.mjs",
     "check": "node scripts/generate-profile.mjs --check"
   }
 }

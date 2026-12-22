@@ -1,27 +1,34 @@
 <a id="top"></a>
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg" />
-    <img alt="J0ZZUE — Full-Stack & Systems Engineer" src="assets/banner-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.png" />
+    <img alt="J0ZZUE — Full-Stack & Systems Engineer" src="assets/banner-dark.png" width="100%" />
   </picture>
 
   <br />
 
-  <p align="center">
-    <sub>Designing secure, observable, production-grade platforms — from AI orchestration and reactive gateways to AppSec tooling and local-first apps.</sub>
+  <p>
+    <a href="#featured-systems"><strong>Featured Systems</strong></a> ·
+    <a href="#stack--craft"><strong>Stack &amp; Craft</strong></a> ·
+    <a href="#engineering-principles"><strong>Principles</strong></a> ·
+    <a href="docs/ADDING-PROJECTS.md"><strong>Add Future Projects</strong></a>
   </p>
 </div>
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg" />
+  <img alt="" src="assets/divider-dark.svg" width="100%" />
+</picture>
 
 ## Featured Systems
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/projects-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/projects-light.svg" />
-    <img alt="Featured Projects Grid" src="assets/projects-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/projects-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/projects-light.png" />
+    <img alt="Featured Systems Gallery" src="assets/projects-dark.png" width="100%" />
   </picture>
 </p>
 
@@ -32,9 +39,9 @@
 | [**DevVault**](https://github.com/J0ZZUE/devvault) | AppSec & Repository Intelligence | `v1.0.0` | 4 SHA-256 air-gapped analyzers | [![CI](https://github.com/J0ZZUE/devvault/actions/workflows/ci.yml/badge.svg)](https://github.com/J0ZZUE/devvault/actions/workflows/ci.yml) |
 | **Folio** | Local-First Document Studio | `v1.0.0` | 20+ formats · 100% client-side PWA | `Private · Proprietary` |
 
----
+<br />
 
-## Engineering Stack & Focus
+## Stack & Craft
 
 <p align="center">
   <picture>
@@ -44,20 +51,34 @@
   </picture>
 </p>
 
----
+<br />
 
-## Engineering Standards
+## Engineering Principles
 
-- **Security by design:** strict tenant isolation, secret redaction, SSRF guards, air-gapped Docker workers, and `default-deny` permissions.
-- **Reproducible operations:** clean container stacks, automated CI pipelines, dependency scanning, and versioned releases.
-- **Verifiable evidence:** real benchmarks, strict static typing, automated tests, and honest operational documentation.
-- **Editorial craft:** intentional light/dark design systems, accessibility (**WCAG 2.1 AA**), and distraction-free interfaces.
+<table>
+  <tr>
+    <td width="50%">
+      <strong>Security by Design</strong><br />
+      <sub>Tenant isolation, secret redaction, anti-SSRF guards, air-gapped Docker workers, and <code>default-deny</code> permissions baked into the core architecture.</sub>
+    </td>
+    <td width="50%">
+      <strong>Reproducible Operations</strong><br />
+      <sub>Containerized local stacks, automated GitHub Actions CI, dependency scanning, and versioned releases across every system.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <strong>Verifiable Evidence</strong><br />
+      <sub>Real benchmarks, strict static typing, automated test suites, and transparent operational documentation — never vaporware.</sub>
+    </td>
+    <td width="50%">
+      <strong>Editorial Craft</strong><br />
+      <sub>Intentional light/dark design systems, accessibility (<strong>WCAG 2.1 AA</strong>), and calm, high-contrast interfaces free of visual noise.</sub>
+    </td>
+  </tr>
+</table>
 
----
-
-<p align="center">
-  <sub>Want to add a new project to this portfolio? Edit <a href="data/projects.json"><code>data/projects.json</code></a> and run <code>npm run generate</code> — see <a href="docs/ADDING-PROJECTS.md"><strong>ADDING-PROJECTS.md</strong></a>.</sub>
-</p>
+<br />
 
 <div align="center">
   <picture>
@@ -65,4 +86,6 @@
     <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg" />
     <img alt="J0ZZUE Footer" src="assets/footer-dark.svg" width="100%" />
   </picture>
+  <br />
+  <sub>To add a future project: edit <a href="data/projects.json"><code>data/projects.json</code></a>, run <code>npm run generate &amp;&amp; npm run render</code>, and push.</sub>
 </div>

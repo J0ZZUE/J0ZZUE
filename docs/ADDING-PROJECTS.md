@@ -1,10 +1,10 @@
 # Cómo agregar futuros proyectos / Adding Future Projects
 
-Este repositorio es **100% modular y sin dependencias externas**: los gráficos SVG adaptativos (`dark`/`light`) y el `README.md` se generan automáticamente desde [`data/projects.json`](../data/projects.json).
+Este repositorio es **100% modular**: el `README.md`, los SVGs adaptativos y las imágenes **Retina `2×`** (`banner`, `projects`, `social-preview`) se generan automáticamente desde [`data/projects.json`](../data/projects.json).
 
 ## Paso a paso (30 segundos)
 
-1. Abre **`data/projects.json`** y agrega una nueva entrada en el arreglo `"projects"`:
+1. Agrega una nueva entrada en **`data/projects.json`**:
    ```json
    {
      "id": "mi-proyecto",
@@ -16,20 +16,23 @@ Este repositorio es **100% modular y sin dependencias externas**: los gráficos 
      "domain": "Backend / AI / Mobile",
      "accentDark": "#38BDF8",
      "accentLight": "#0369A1",
-     "metric": "SLO < 20 ms · 100% test",
+     "metric": "SLO < 20 ms · 100% tests",
      "stack": ["TypeScript", "PostgreSQL", "Docker"],
-     "summary": "Descripción breve en 1-2 líneas explicando qué problema resuelve."
+     "summary": "Descripción breve en 1-2 líneas explicando qué problema resuelve.",
+     "screenshotDark": "c:/ruta/local/dark.png",
+     "screenshotLight": "c:/ruta/local/light.png"
    }
    ```
-   - Usa `"visibility": "private"` y `"repo": null` para proyectos propietarios o privados (no se generarán enlaces rotos ni badges de CI).
-   - Cambia `"status"` a `"archived"` si algún día quieres ocultarlo del grid principal sin borrarlo del catálogo.
+   - `screenshotDark` y `screenshotLight` son **opcionales**: si los omites, la tarjeta muestra un encabezado geométrico elegante con el color de acento del proyecto.
+   - Usa `"visibility": "private"` y `"repo": null` para proyectos propietarios o privados.
 
-2. Regenera los SVGs y el `README.md`:
+2. Regenera los textos, SVGs y PNGs Retina:
    ```bash
    npm run generate
+   npm run render
    ```
 
-3. Verifica que todo esté sincronizado (misma verificación que corre en GitHub Actions):
+3. Verifica que todo esté sincronizado:
    ```bash
    npm run check
    ```
@@ -40,5 +43,3 @@ Este repositorio es **100% modular y sin dependencias externas**: los gráficos 
    git commit -m "docs: add mi-proyecto to profile portfolio"
    git push origin main
    ```
-
-El grid de proyectos (`assets/projects-dark.svg` y `assets/projects-light.svg`), el contador del banner (`N Shipped Systems`) y la tabla del directorio se expanden **automáticamente** con cada nuevo proyecto.
