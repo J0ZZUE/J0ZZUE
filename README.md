@@ -381,6 +381,7 @@
   <p>
     <a href="mailto:kpojos2@gmail.com"><img src="https://img.shields.io/badge/Gmail-kpojos2%40gmail.com-157A46?style=flat-square&amp;logo=gmail&amp;logoColor=white" alt="Gmail" /></a>
     <a href="mailto:metanait.211@hotmail.com"><img src="https://img.shields.io/badge/Hotmail-metanait.211%40hotmail.com-0B6B7A?style=flat-square&amp;logo=microsoftoutlook&amp;logoColor=white" alt="Hotmail" /></a>
+    <a href="https://j0zzue.github.io"><img src="https://img.shields.io/badge/Portfolio-j0zzue.github.io-0B6B7A?style=flat-square&amp;logo=googlechrome&amp;logoColor=white" alt="Portfolio" /></a>
     <a href="https://github.com/J0ZZUE/J0ZZUE/discussions"><img src="https://img.shields.io/badge/Start%20a%20Discussion-4338CA?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub Discussions" /></a>
     <a href="https://github.com/J0ZZUE"><img src="https://img.shields.io/badge/GitHub%20Profile-161D2A?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub Profile" /></a>
   </p>

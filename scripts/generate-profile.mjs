@@ -563,8 +563,11 @@ function renderConnectBar(lang) {
   if (links.linkedin) {
     btns.push(`<a href="${links.linkedin}"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&amp;logo=linkedin&amp;logoColor=white" alt="LinkedIn" /></a>`);
   }
+  if (links.website) {
+    btns.push(`<a href="${links.website}"><img src="https://img.shields.io/badge/Portfolio-j0zzue.github.io-0B6B7A?style=flat-square&amp;logo=googlechrome&amp;logoColor=white" alt="Portfolio" /></a>`);
+  }
   btns.push(`<a href="${links.discussions || `https://github.com/${user}/${user}/discussions`}"><img src="https://img.shields.io/badge/${encodeURIComponent(isEs ? "Iniciar Conversación" : "Start a Discussion")}-4338CA?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub Discussions" /></a>`);
-  btns.push(`<a href="${links.website || `https://github.com/${user}`}"><img src="https://img.shields.io/badge/${encodeURIComponent(isEs ? "Perfil GitHub" : "GitHub Profile")}-161D2A?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub Profile" /></a>`);
+  btns.push(`<a href="https://github.com/${user}"><img src="https://img.shields.io/badge/${encodeURIComponent(isEs ? "Perfil GitHub" : "GitHub Profile")}-161D2A?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub Profile" /></a>`);
   return `<div align="center">
   <p><strong>${isEs ? "Conectar y colaborar" : "Connect &amp; Collaborate"}</strong><br /><sub>${esc(location)} · ${esc(availability)}</sub></p>
   <p>
