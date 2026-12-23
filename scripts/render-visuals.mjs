@@ -62,7 +62,7 @@ function buildBannerHtml(mode) {
     .canvas {
       position: relative; width: 1280px; height: 360px;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 40px 58px;
+      padding: 38px 52px;
       background-color: ${bg};
       background-image:
         radial-gradient(ellipse 52% 65% at 84% 18%, ${glow1}, transparent 65%),
@@ -73,7 +73,7 @@ function buildBannerHtml(mode) {
       color: ${text};
       -webkit-font-smoothing: antialiased;
     }
-    .left { width: 690px; display: flex; flex-direction: column; gap: 18px; }
+    .left { width: 714px; display: flex; flex-direction: column; gap: 18px; }
     .brand { display: flex; align-items: center; gap: 14px; }
     .mono-mark {
       width: 44px; height: 44px; border-radius: 12px;
@@ -85,7 +85,7 @@ function buildBannerHtml(mode) {
     .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em; color: ${accent}; }
     .role { font-size: 12.5px; color: ${muted}; margin-top: 2px; }
     .name { font-family: 'Instrument Serif', Georgia, serif; font-size: 82px; font-weight: 400; line-height: 0.92; letter-spacing: -0.02em; color: ${text}; }
-    .sub { font-size: 17px; line-height: 1.45; color: ${sub}; max-width: 600px; }
+    .sub { font-size: 16.5px; line-height: 1.45; color: ${sub}; max-width: 684px; }
     .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
     .pill {
       display: inline-flex; align-items: center; gap: 7px;
@@ -96,7 +96,7 @@ function buildBannerHtml(mode) {
     .pdot { width: 6px; height: 6px; border-radius: 999px; }
 
     .snapshot {
-      width: 440px; border-radius: 20px; padding: 20px 22px;
+      width: 424px; border-radius: 20px; padding: 20px 22px;
       background: ${card}; border: 1px solid ${border};
       box-shadow: ${isDark ? "0 20px 48px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08)" : "0 18px 40px rgba(20,23,26,0.07), inset 0 1px 0 rgba(255,255,255,0.9)"};
     }
@@ -280,7 +280,7 @@ function buildCardHtml(p, mode) {
     .media-fade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 54%, ${card} 100%); pointer-events: none; }
     .top-badges { position: absolute; top: 14px; right: 14px; display: flex; gap: 7px; z-index: 2; }
     .action-pill {
-      position: absolute; top: 14px; left: 14px; z-index: 2;
+      position: absolute; bottom: 10px; right: 14px; z-index: 2;
       font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em;
       padding: 4px 10px; border-radius: 999px;
       background: ${isDark ? "rgba(9,12,18,0.84)" : "rgba(255,255,255,0.92)"};
@@ -399,7 +399,7 @@ function buildSocialHtml() {
     }
     .t-dot { width: 6px; height: 6px; border-radius: 999px; }
     .float-pill {
-      position: absolute; left: -16px; bottom: -16px;
+      position: absolute; left: 50%; transform: translateX(-50%); bottom: -18px;
       display: inline-flex; align-items: center; gap: 8px;
       padding: 9px 16px; border-radius: 999px;
       background: rgba(11,15,23,0.94); border: 1px solid rgba(54,194,214,0.5);
