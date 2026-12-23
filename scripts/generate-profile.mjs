@@ -677,14 +677,11 @@ function renderReadme(lang) {
   </p>
 
   <p>
-    <a href="#about"><strong>${isEs ? "01 Terminal" : "01 Terminal"}</strong></a> ·
-    <a href="#architecture"><strong>${isEs ? "02 Arquitectura" : "02 Architecture"}</strong></a> ·
-    <a href="#systems"><strong>${isEs ? "03 Sistemas" : "03 Systems"}</strong></a> ·
-    <a href="#stack"><strong>04 Stack</strong></a> ·
-    <a href="#telemetry"><strong>${isEs ? "05 Telemetría" : "05 Telemetry"}</strong></a> ·
-    <a href="#principles"><strong>${isEs ? "06 Principios" : "06 Principles"}</strong></a> ·
-    <a href="#fun"><strong>07 Lounge</strong></a> ·
-    <a href="docs/ADDING-PROJECTS.md"><strong>${isEs ? "+ Agregar" : "+ Add Project"}</strong></a>
+    <a href="#about"><strong>01 Terminal</strong></a> ·
+    <a href="#systems"><strong>${isEs ? "02 Sistemas" : "02 Systems"}</strong></a> ·
+    <a href="#architecture"><strong>${isEs ? "03 Arquitectura" : "03 Architecture"}</strong></a> ·
+    <a href="#telemetry"><strong>${isEs ? "04 Telemetría" : "04 Telemetry"}</strong></a> ·
+    <a href="#principles"><strong>${isEs ? "05 Principios &amp; Lounge" : "05 Principles &amp; Lounge"}</strong></a>
   </p>
 </div>
 
@@ -707,21 +704,6 @@ ${sectionPic("01", lang, isEs ? "Identidad y Terminal" : "Identity & Live Termin
 
 <br />
 
-<a id="architecture"></a>
-${sectionPic("02", lang, isEs ? "Blueprint de Arquitectura" : "Systems Architecture Blueprint")}
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/ecosystem${suffix}-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/ecosystem${suffix}-light.svg" />
-    <img alt="Systems Architecture Blueprint" src="assets/ecosystem${suffix}-dark.svg" width="100%" />
-  </picture>
-</p>
-
-${renderArchitectureNotes(lang)}
-
-<br />
-
 <a id="systems"></a>
 ${sectionPic("03", lang, isEs ? "Sistemas Destacados" : "Featured Systems")}
 
@@ -737,6 +719,81 @@ ${renderProjectBentoGrid(lang)}
 ${renderDeepDives(lang)}
 
 </details>
+
+<br />
+
+<a id="architecture"></a>
+${sectionPic("02", lang, isEs ? "Blueprint de Arquitectura" : "Systems Architecture Blueprint")}
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/ecosystem${suffix}-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/ecosystem${suffix}-light.svg" />
+    <img alt="Systems Architecture Blueprint" src="assets/ecosystem${suffix}-dark.svg" width="100%" />
+  </picture>
+</p>
+
+${renderArchitectureNotes(lang)}
+
+<br />
+
+<a id="telemetry"></a>
+${sectionPic("05", lang, isEs ? "Telemetría en Vivo y Contribuciones 3D" : "Live Telemetry & 3D Contributions")}
+
+${skillIconsBlock}
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg" />
+    <img alt="Engineering Stack &amp; Capabilities" src="assets/stack-dark.svg" width="100%" />
+  </picture>
+</p>
+
+<details>
+<summary><strong>${isEs ? "Ver matriz completa de tecnologías (Shields.io)" : "Expand full technology badge matrix (Shields.io)"}</strong></summary>
+
+<br />
+
+${renderTechMatrix(lang)}
+
+</details>
+
+<br />
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="${liveBase}/live-dashboard${suffix}-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="${liveBase}/live-dashboard${suffix}-light.svg" />
+    <img alt="${user} Live GitHub Telemetry Dashboard" src="${liveBase}/live-dashboard${suffix}-dark.svg" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="${liveBase}/profile-3d-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="${liveBase}/profile-3d-light.svg" />
+    <img alt="${user} 3D Isometric Contribution Skyline" src="${liveBase}/profile-3d-dark.svg" width="100%" />
+  </picture>
+</p>
+
+<br />
+
+<a id="principles"></a>
+${sectionPic("06", lang, isEs ? "Principios de Ingeniería" : "Engineering Principles")}
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/principles${suffix}-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/principles${suffix}-light.svg" />
+    <img alt="${isEs ? "Principios de Ingeniería" : "Engineering Principles"}" src="assets/principles${suffix}-dark.svg" width="100%" />
+  </picture>
+</p>
+
+<br />
+
+<details>
+<summary><strong>✦ ${isEs ? "Playground: Órbita de repos, Pins en vivo, Contribution Snake, Dev Lounge y Chiste" : "Playground: Repo Orbit, Live Pins, Contribution Snake, Dev Lounge &amp; Joke"}</strong></summary>
 
 <br />
 
@@ -768,51 +825,6 @@ ${renderDeepDives(lang)}
   </tr>
 </table>
 
-<br />
-
-<a id="stack"></a>
-${sectionPic("04", lang, isEs ? "Capacidades y Stack" : "Capabilities & Stack")}
-
-${skillIconsBlock}
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg" />
-    <img alt="Engineering Stack &amp; Capabilities" src="assets/stack-dark.svg" width="100%" />
-  </picture>
-</p>
-
-<details>
-<summary><strong>${isEs ? "Ver matriz completa de tecnologías (Shields.io)" : "Expand full technology badge matrix (Shields.io)"}</strong></summary>
-
-<br />
-
-${renderTechMatrix(lang)}
-
-</details>
-
-<br />
-
-<a id="telemetry"></a>
-${sectionPic("05", lang, isEs ? "Telemetría en Vivo y Contribuciones 3D" : "Live Telemetry & 3D Contributions")}
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="${liveBase}/live-dashboard${suffix}-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="${liveBase}/live-dashboard${suffix}-light.svg" />
-    <img alt="${user} Live GitHub Telemetry Dashboard" src="${liveBase}/live-dashboard${suffix}-dark.svg" width="100%" />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="${liveBase}/profile-3d-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="${liveBase}/profile-3d-light.svg" />
-    <img alt="${user} 3D Isometric Contribution Skyline" src="${liveBase}/profile-3d-dark.svg" width="100%" />
-  </picture>
-</p>
-
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="${liveBase}/github-snake-dark.svg" />
@@ -820,24 +832,6 @@ ${sectionPic("05", lang, isEs ? "Telemetría en Vivo y Contribuciones 3D" : "Liv
     <img alt="Contribution Snake Animation" src="${liveBase}/github-snake-dark.svg" width="100%" />
   </picture>
 </p>
-
-<br />
-
-<a id="principles"></a>
-${sectionPic("06", lang, isEs ? "Principios de Ingeniería" : "Engineering Principles")}
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/principles${suffix}-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/principles${suffix}-light.svg" />
-    <img alt="${isEs ? "Principios de Ingeniería" : "Engineering Principles"}" src="assets/principles${suffix}-dark.svg" width="100%" />
-  </picture>
-</p>
-
-<br />
-
-<a id="fun"></a>
-${sectionPic("07", lang, isEs ? "Playground y Dev Lounge" : "Playground & Dev Lounge")}
 
 <p align="center">
   <picture>
@@ -854,6 +848,8 @@ ${sectionPic("07", lang, isEs ? "Playground y Dev Lounge" : "Playground & Dev Lo
     <img alt="Daily Developer Joke" src="https://readme-jokes.vercel.app/api?bgColor=%23090C12&amp;borderColor=%23222A38&amp;qColor=%2336C2D6&amp;aColor=%23CBD5E1&amp;textColor=%23CBD5E1" />
   </picture>
 </p>
+
+</details>
 
 <br />
 

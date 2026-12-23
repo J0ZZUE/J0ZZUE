@@ -27,13 +27,10 @@
 
   <p>
     <a href="#about"><strong>01 Terminal</strong></a> ·
-    <a href="#architecture"><strong>02 Architecture</strong></a> ·
-    <a href="#systems"><strong>03 Systems</strong></a> ·
-    <a href="#stack"><strong>04 Stack</strong></a> ·
-    <a href="#telemetry"><strong>05 Telemetry</strong></a> ·
-    <a href="#principles"><strong>06 Principles</strong></a> ·
-    <a href="#fun"><strong>07 Lounge</strong></a> ·
-    <a href="docs/ADDING-PROJECTS.md"><strong>+ Add Project</strong></a>
+    <a href="#systems"><strong>02 Systems</strong></a> ·
+    <a href="#architecture"><strong>03 Architecture</strong></a> ·
+    <a href="#telemetry"><strong>04 Telemetry</strong></a> ·
+    <a href="#principles"><strong>05 Principles &amp; Lounge</strong></a>
   </p>
 </div>
 
@@ -57,35 +54,6 @@
     <img alt="J0ZZUE Live Terminal &amp; Focus" src="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/terminal-dark.svg" width="100%" />
   </picture>
 </p>
-
-<br />
-
-<a id="architecture"></a>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/section-02-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/section-02-light.svg" />
-  <img alt="Systems Architecture Blueprint" src="assets/section-02-dark.svg" width="100%" />
-</picture>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/ecosystem-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/ecosystem-light.svg" />
-    <img alt="Systems Architecture Blueprint" src="assets/ecosystem-dark.svg" width="100%" />
-  </picture>
-</p>
-
-<details>
-<summary><strong>Read verified Architecture Decisions &amp; Benchmarks (4 deep-dives)</strong></summary>
-
-<br />
-
-- **[`Aether · ADR-005`](https://github.com/J0ZZUE/aether/blob/main/docs/adr/ADR-005-cancelacion-pubsub.md)** — 15.4 ms Cooperative SSE Cancellation via Valkey 8 Pub/Sub
-- **[`Aether · ADR-002`](https://github.com/J0ZZUE/aether/blob/main/docs/adr/ADR-002-postgres-pgvector-rrf.md)** — Verifiable Hybrid RAG with pgvector HNSW + RRF (k=60)
-- **[`APIForge · Architecture`](https://github.com/J0ZZUE/apiforge/blob/main/docs/en/architecture/overview.md)** — Reactive Netty Gateway (8.4 ms p95) & PostgreSQL 18 FORCE RLS
-- **[`DevVault · Benchmark`](https://github.com/J0ZZUE/devvault/blob/main/docs/validation/public-repos-benchmark.md)** — Air-Gapped SHA-256 Docker Scanners & Real-Repo Benchmark
-
-</details>
 
 <br />
 
@@ -214,53 +182,40 @@
 
 <br />
 
+<a id="architecture"></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-02-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-02-light.svg" />
+  <img alt="Systems Architecture Blueprint" src="assets/section-02-dark.svg" width="100%" />
+</picture>
+
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/repo-orbit-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/repo-orbit-light.svg" />
-    <img alt="Repository Solar System Orbit" src="assets/repo-orbit-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/ecosystem-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/ecosystem-light.svg" />
+    <img alt="Systems Architecture Blueprint" src="assets/ecosystem-dark.svg" width="100%" />
   </picture>
 </p>
 
-<table width="100%">
-  <tr>
-    <td width="33%" align="center">
-      <a href="https://github.com/J0ZZUE/aether">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=aether&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" />
-          <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=aether&amp;bg_color=F9F8F4&amp;border_color=DDDCD4&amp;title_color=0B6B7A&amp;icon_color=157A46&amp;text_color=334155&amp;border_radius=12" />
-          <img alt="Aether Live Pin" src="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=aether&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" width="100%" />
-        </picture>
-      </a>
-    </td>
-    <td width="33%" align="center">
-      <a href="https://github.com/J0ZZUE/apiforge">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=apiforge&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" />
-          <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=apiforge&amp;bg_color=F9F8F4&amp;border_color=DDDCD4&amp;title_color=0B6B7A&amp;icon_color=157A46&amp;text_color=334155&amp;border_radius=12" />
-          <img alt="APIForge Live Pin" src="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=apiforge&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" width="100%" />
-        </picture>
-      </a>
-    </td>
-    <td width="33%" align="center">
-      <a href="https://github.com/J0ZZUE/devvault">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=devvault&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" />
-          <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=devvault&amp;bg_color=F9F8F4&amp;border_color=DDDCD4&amp;title_color=0B6B7A&amp;icon_color=157A46&amp;text_color=334155&amp;border_radius=12" />
-          <img alt="DevVault Live Pin" src="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=devvault&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" width="100%" />
-        </picture>
-      </a>
-    </td>
-  </tr>
-</table>
+<details>
+<summary><strong>Read verified Architecture Decisions &amp; Benchmarks (4 deep-dives)</strong></summary>
 
 <br />
 
-<a id="stack"></a>
+- **[`Aether · ADR-005`](https://github.com/J0ZZUE/aether/blob/main/docs/adr/ADR-005-cancelacion-pubsub.md)** — 15.4 ms Cooperative SSE Cancellation via Valkey 8 Pub/Sub
+- **[`Aether · ADR-002`](https://github.com/J0ZZUE/aether/blob/main/docs/adr/ADR-002-postgres-pgvector-rrf.md)** — Verifiable Hybrid RAG with pgvector HNSW + RRF (k=60)
+- **[`APIForge · Architecture`](https://github.com/J0ZZUE/apiforge/blob/main/docs/en/architecture/overview.md)** — Reactive Netty Gateway (8.4 ms p95) & PostgreSQL 18 FORCE RLS
+- **[`DevVault · Benchmark`](https://github.com/J0ZZUE/devvault/blob/main/docs/validation/public-repos-benchmark.md)** — Air-Gapped SHA-256 Docker Scanners & Real-Repo Benchmark
+
+</details>
+
+<br />
+
+<a id="telemetry"></a>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/section-04-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/section-04-light.svg" />
-  <img alt="Capabilities &amp; Stack" src="assets/section-04-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-05-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-05-light.svg" />
+  <img alt="Live Telemetry &amp; 3D Contributions" src="assets/section-05-dark.svg" width="100%" />
 </picture>
 
 <p align="center">
@@ -301,13 +256,6 @@
 
 <br />
 
-<a id="telemetry"></a>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/section-05-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/section-05-light.svg" />
-  <img alt="Live Telemetry &amp; 3D Contributions" src="assets/section-05-dark.svg" width="100%" />
-</picture>
-
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/live-dashboard-dark.svg" />
@@ -321,14 +269,6 @@
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/profile-3d-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/profile-3d-light.svg" />
     <img alt="J0ZZUE 3D Isometric Contribution Skyline" src="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/profile-3d-dark.svg" width="100%" />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/github-snake.svg" />
-    <img alt="Contribution Snake Animation" src="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/github-snake-dark.svg" width="100%" />
   </picture>
 </p>
 
@@ -351,12 +291,58 @@
 
 <br />
 
-<a id="fun"></a>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/section-07-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/section-07-light.svg" />
-  <img alt="Playground &amp; Dev Lounge" src="assets/section-07-dark.svg" width="100%" />
-</picture>
+<details>
+<summary><strong>✦ Playground: Repo Orbit, Live Pins, Contribution Snake, Dev Lounge &amp; Joke</strong></summary>
+
+<br />
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/repo-orbit-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/repo-orbit-light.svg" />
+    <img alt="Repository Solar System Orbit" src="assets/repo-orbit-dark.svg" width="100%" />
+  </picture>
+</p>
+
+<table width="100%">
+  <tr>
+    <td width="33%" align="center">
+      <a href="https://github.com/J0ZZUE/aether">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=aether&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" />
+          <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=aether&amp;bg_color=F9F8F4&amp;border_color=DDDCD4&amp;title_color=0B6B7A&amp;icon_color=157A46&amp;text_color=334155&amp;border_radius=12" />
+          <img alt="Aether Live Pin" src="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=aether&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" width="100%" />
+        </picture>
+      </a>
+    </td>
+    <td width="33%" align="center">
+      <a href="https://github.com/J0ZZUE/apiforge">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=apiforge&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" />
+          <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=apiforge&amp;bg_color=F9F8F4&amp;border_color=DDDCD4&amp;title_color=0B6B7A&amp;icon_color=157A46&amp;text_color=334155&amp;border_radius=12" />
+          <img alt="APIForge Live Pin" src="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=apiforge&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" width="100%" />
+        </picture>
+      </a>
+    </td>
+    <td width="33%" align="center">
+      <a href="https://github.com/J0ZZUE/devvault">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=devvault&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" />
+          <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=devvault&amp;bg_color=F9F8F4&amp;border_color=DDDCD4&amp;title_color=0B6B7A&amp;icon_color=157A46&amp;text_color=334155&amp;border_radius=12" />
+          <img alt="DevVault Live Pin" src="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=devvault&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" width="100%" />
+        </picture>
+      </a>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/github-snake.svg" />
+    <img alt="Contribution Snake Animation" src="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/github-snake-dark.svg" width="100%" />
+  </picture>
+</p>
 
 <p align="center">
   <picture>
@@ -373,6 +359,8 @@
     <img alt="Daily Developer Joke" src="https://readme-jokes.vercel.app/api?bgColor=%23090C12&amp;borderColor=%23222A38&amp;qColor=%2336C2D6&amp;aColor=%23CBD5E1&amp;textColor=%23CBD5E1" />
   </picture>
 </p>
+
+</details>
 
 <br />
 
