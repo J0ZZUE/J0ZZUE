@@ -9,7 +9,7 @@ const ASSETS_DIR = path.join(ROOT, "assets");
 const CHECK_MODE = process.argv.includes("--check");
 
 const data = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
-const { profile, techBadges = [], skillIcons = {}, stackColumns, projects } = data;
+const { profile, architectureNotes = [], techBadges = [], skillIcons = {}, stackColumns, projects } = data;
 const featured = projects.filter((p) => p.status === "featured");
 
 const esc = (s) =>
@@ -525,6 +525,51 @@ function renderProjectBentoGrid(lang) {
   return `<table width="100%">\n${rows.join("\n")}\n</table>`;
 }
 
+function renderArchitectureNotes(lang) {
+  if (!architectureNotes.length) return "";
+  const isEs = lang === "es";
+  const items = architectureNotes
+    .map((n) => {
+      const title = isEs ? n.titleEs || n.titleEn : n.titleEn;
+      const url = (isEs ? n.urlEs || n.url : n.urlEn || n.url) || "#";
+      return `- **[\`${n.tag}\`](${url})** — ${title}`;
+    })
+    .join("\n");
+  return `<details>
+<summary><strong>${isEs ? `Decisiones de arquitectura y benchmarks verificados (${architectureNotes.length} notas)` : `Read verified Architecture Decisions &amp; Benchmarks (${architectureNotes.length} deep-dives)`}</strong></summary>
+
+<br />
+
+${items}
+
+</details>`;
+}
+
+function renderConnectBar(lang) {
+  const isEs = lang === "es";
+  const user = profile.handle;
+  const links = profile.links || {};
+  const btns = [
+    `<a href="${links.discussions || `https://github.com/${user}/${user}/discussions`}"><img src="https://img.shields.io/badge/${encodeURIComponent(isEs ? "Iniciar Conversación" : "Start a Discussion")}-0B6B7A?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub Discussions" /></a>`,
+    `<a href="https://github.com/${user}?tab=repositories"><img src="https://img.shields.io/badge/${encodeURIComponent(isEs ? "Explorar Repositorios" : "Explore Repositories")}-161D2A?style=flat-square&amp;logo=github&amp;logoColor=white" alt="Repositories" /></a>`,
+  ];
+  if (links.linkedin) {
+    btns.push(`<a href="${links.linkedin}"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&amp;logo=linkedin&amp;logoColor=white" alt="LinkedIn" /></a>`);
+  }
+  if (links.email) {
+    btns.push(`<a href="mailto:${links.email}"><img src="https://img.shields.io/badge/Email-157A46?style=flat-square&amp;logo=gmail&amp;logoColor=white" alt="Email" /></a>`);
+  }
+  if (links.website) {
+    btns.push(`<a href="${links.website}"><img src="https://img.shields.io/badge/Portfolio-4338CA?style=flat-square&amp;logo=googlechrome&amp;logoColor=white" alt="Portfolio" /></a>`);
+  }
+  return `<div align="center">
+  <p><strong>${isEs ? "Conectar y colaborar" : "Connect &amp; Collaborate"}</strong></p>
+  <p>
+    ${btns.join("\n    ")}
+  </p>
+</div>`;
+}
+
 function renderDeepDives(lang) {
   const isEs = lang === "es";
   return featured
@@ -666,6 +711,8 @@ ${sectionPic("02", lang, isEs ? "Blueprint de Arquitectura" : "Systems Architect
   </picture>
 </p>
 
+${renderArchitectureNotes(lang)}
+
 <br />
 
 <a id="systems"></a>
@@ -800,6 +847,10 @@ ${sectionPic("07", lang, isEs ? "Playground y Dev Lounge" : "Playground & Dev Lo
     <img alt="Daily Developer Joke" src="https://readme-jokes.vercel.app/api?bgColor=%23090C12&amp;borderColor=%23222A38&amp;qColor=%2336C2D6&amp;aColor=%23CBD5E1&amp;textColor=%23CBD5E1" />
   </picture>
 </p>
+
+<br />
+
+${renderConnectBar(lang)}
 
 <br />
 

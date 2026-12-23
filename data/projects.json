@@ -45,6 +45,12 @@
       "adrsDocumented": "11+ ADRs",
       "ecosystems": "Py · Java · TS"
     },
+    "links": {
+      "discussions": "https://github.com/J0ZZUE/J0ZZUE/discussions",
+      "linkedin": null,
+      "email": null,
+      "website": null
+    },
     "focusAreas": [
       "AI & Hybrid RAG",
       "Distributed Backends",
@@ -52,6 +58,33 @@
       "Design Systems"
     ]
   },
+  "architectureNotes": [
+    {
+      "tag": "Aether · ADR-005",
+      "titleEn": "15.4 ms Cooperative SSE Cancellation via Valkey 8 Pub/Sub",
+      "titleEs": "Cancelación SSE cooperativa en 15.4 ms con Valkey 8 Pub/Sub",
+      "url": "https://github.com/J0ZZUE/aether/blob/main/docs/adr/ADR-005-cancelacion-pubsub.md"
+    },
+    {
+      "tag": "Aether · ADR-002",
+      "titleEn": "Verifiable Hybrid RAG with pgvector HNSW + RRF (k=60)",
+      "titleEs": "RAG híbrido verificable con pgvector HNSW + RRF (k=60)",
+      "url": "https://github.com/J0ZZUE/aether/blob/main/docs/adr/ADR-002-postgres-pgvector-rrf.md"
+    },
+    {
+      "tag": "APIForge · Architecture",
+      "titleEn": "Reactive Netty Gateway (8.4 ms p95) & PostgreSQL 18 FORCE RLS",
+      "titleEs": "Gateway reactivo Netty (8.4 ms p95) y PostgreSQL 18 FORCE RLS",
+      "urlEn": "https://github.com/J0ZZUE/apiforge/blob/main/docs/en/architecture/overview.md",
+      "urlEs": "https://github.com/J0ZZUE/apiforge/blob/main/docs/es/architecture/overview.md"
+    },
+    {
+      "tag": "DevVault · Benchmark",
+      "titleEn": "Air-Gapped SHA-256 Docker Scanners & Real-Repo Benchmark",
+      "titleEs": "Analizadores Docker air-gapped SHA-256 y benchmark real",
+      "url": "https://github.com/J0ZZUE/devvault/blob/main/docs/validation/public-repos-benchmark.md"
+    }
+  ],
   "skillIcons": {
     "row1": ["ts", "py", "java", "react", "vite", "tailwind", "fastapi", "spring", "nestjs"],
     "row2": ["postgres", "redis", "prisma", "docker", "githubactions", "prometheus", "grafana", "linux", "git"]

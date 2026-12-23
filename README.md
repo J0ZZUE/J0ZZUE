@@ -74,6 +74,18 @@
   </picture>
 </p>
 
+<details>
+<summary><strong>Read verified Architecture Decisions &amp; Benchmarks (4 deep-dives)</strong></summary>
+
+<br />
+
+- **[`Aether · ADR-005`](https://github.com/J0ZZUE/aether/blob/main/docs/adr/ADR-005-cancelacion-pubsub.md)** — 15.4 ms Cooperative SSE Cancellation via Valkey 8 Pub/Sub
+- **[`Aether · ADR-002`](https://github.com/J0ZZUE/aether/blob/main/docs/adr/ADR-002-postgres-pgvector-rrf.md)** — Verifiable Hybrid RAG with pgvector HNSW + RRF (k=60)
+- **[`APIForge · Architecture`](https://github.com/J0ZZUE/apiforge/blob/main/docs/en/architecture/overview.md)** — Reactive Netty Gateway (8.4 ms p95) & PostgreSQL 18 FORCE RLS
+- **[`DevVault · Benchmark`](https://github.com/J0ZZUE/devvault/blob/main/docs/validation/public-repos-benchmark.md)** — Air-Gapped SHA-256 Docker Scanners & Real-Repo Benchmark
+
+</details>
+
 <br />
 
 <a id="systems"></a>
@@ -360,6 +372,16 @@
     <img alt="Daily Developer Joke" src="https://readme-jokes.vercel.app/api?bgColor=%23090C12&amp;borderColor=%23222A38&amp;qColor=%2336C2D6&amp;aColor=%23CBD5E1&amp;textColor=%23CBD5E1" />
   </picture>
 </p>
+
+<br />
+
+<div align="center">
+  <p><strong>Connect &amp; Collaborate</strong></p>
+  <p>
+    <a href="https://github.com/J0ZZUE/J0ZZUE/discussions"><img src="https://img.shields.io/badge/Start%20a%20Discussion-0B6B7A?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub Discussions" /></a>
+    <a href="https://github.com/J0ZZUE?tab=repositories"><img src="https://img.shields.io/badge/Explore%20Repositories-161D2A?style=flat-square&amp;logo=github&amp;logoColor=white" alt="Repositories" /></a>
+  </p>
+</div>
 
 <br />
 
