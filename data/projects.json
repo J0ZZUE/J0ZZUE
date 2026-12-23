@@ -4,6 +4,9 @@
     "name": "Jossue",
     "role": "Full-Stack & Systems Engineer",
     "roleEs": "Ingeniero Full-Stack y de Sistemas",
+    "location": "Puebla, Pue., Mexico",
+    "availabilityEn": "Available · Freelance",
+    "availabilityEs": "Disponible · Freelance",
     "tagline": "Crafting secure, observable systems & editorial interfaces — from AI orchestration and reactive gateways to AppSec tooling and local-first apps.",
     "aboutEn": "I design and ship end-to-end software where backend rigor and interface craft carry equal weight. My work centers on multi-tenant architectures, verifiable AI pipelines, air-gapped security tooling, and calm, high-contrast web experiences built to last.",
     "aboutEs": "Diseño y construyo software de extremo a extremo donde el rigor de backend y el cuidado visual tienen el mismo peso. Mi trabajo se enfoca en arquitecturas multi-tenant, pipelines de IA verificables, herramientas AppSec aisladas e interfaces web limpias y duraderas.",
@@ -48,8 +51,9 @@
     "links": {
       "discussions": "https://github.com/J0ZZUE/J0ZZUE/discussions",
       "linkedin": null,
-      "email": null,
-      "website": null
+      "email": "kpojos2@gmail.com",
+      "emailAlt": "metanait.211@hotmail.com",
+      "website": "https://github.com/J0ZZUE"
     },
     "focusAreas": [
       "AI & Hybrid RAG",

@@ -21,6 +21,7 @@
     <a href="https://github.com/J0ZZUE/J0ZZUE/actions/workflows/dynamic-assets.yml"><img src="https://github.com/J0ZZUE/J0ZZUE/actions/workflows/dynamic-assets.yml/badge.svg" alt="Dynamic Assets" /></a>
     <img src="https://komarev.com/ghpvc/?username=J0ZZUE&amp;label=Visitors&amp;color=0B6B7A&amp;style=flat-square" alt="Profile Visitors" />
     <img src="https://img.shields.io/badge/Systems-4%20Shipped-0B6B7A?style=flat-square" alt="Systems Shipped" />
+    <img src="https://img.shields.io/badge/Disponible-Freelance-157A46?style=flat-square" alt="Availability" />
     <img src="https://img.shields.io/badge/Standard-Zero--Trust%20%C2%B7%20WCAG%20AA-157A46?style=flat-square" alt="Engineering Standards" />
   </p>
 
@@ -376,10 +377,12 @@
 <br />
 
 <div align="center">
-  <p><strong>Conectar y colaborar</strong></p>
+  <p><strong>Conectar y colaborar</strong><br /><sub>Puebla, Pue., Mexico · Disponible · Freelance</sub></p>
   <p>
-    <a href="https://github.com/J0ZZUE/J0ZZUE/discussions"><img src="https://img.shields.io/badge/Iniciar%20Conversaci%C3%B3n-0B6B7A?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub Discussions" /></a>
-    <a href="https://github.com/J0ZZUE?tab=repositories"><img src="https://img.shields.io/badge/Explorar%20Repositorios-161D2A?style=flat-square&amp;logo=github&amp;logoColor=white" alt="Repositories" /></a>
+    <a href="mailto:kpojos2@gmail.com"><img src="https://img.shields.io/badge/Gmail-kpojos2%40gmail.com-157A46?style=flat-square&amp;logo=gmail&amp;logoColor=white" alt="Gmail" /></a>
+    <a href="mailto:metanait.211@hotmail.com"><img src="https://img.shields.io/badge/Hotmail-metanait.211%40hotmail.com-0B6B7A?style=flat-square&amp;logo=microsoftoutlook&amp;logoColor=white" alt="Hotmail" /></a>
+    <a href="https://github.com/J0ZZUE/J0ZZUE/discussions"><img src="https://img.shields.io/badge/Iniciar%20Conversaci%C3%B3n-4338CA?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub Discussions" /></a>
+    <a href="https://github.com/J0ZZUE"><img src="https://img.shields.io/badge/Perfil%20GitHub-161D2A?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub Profile" /></a>
   </p>
 </div>
 

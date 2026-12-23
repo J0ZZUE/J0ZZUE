@@ -256,7 +256,7 @@ function renderTerminalSvg(mode, lang, metrics) {
   const c = PALETTE[mode];
   const isEs = lang === "es";
 
-  const roleVal = isEs ? "Full-Stack y Sistemas" : "Full-Stack & Systems";
+  const roleVal = isEs ? "Full-Stack · Freelance" : "Full-Stack · Freelance";
   const systemsVal = `${String(featured.length).padStart(2, "0")} (${publicCount} ${isEs ? "Púb" : "Pub"} · ${privateCount} ${isEs ? "Priv" : "Priv"})`;
   const stackVal = "TypeScript · Python · Java 25";
   const standardsVal = "Zero-Trust · WCAG 2.1 AA";
@@ -269,7 +269,7 @@ function renderTerminalSvg(mode, lang, metrics) {
     { k: isEs ? "RACHA" : "STREAK", v: `${metrics.activeStreak}d ${isEs ? "activa" : "active"} · ${isEs ? "máx" : "best"} ${metrics.longestStreak}d`, vc: c.amber },
     { k: "STACK", v: stackVal, vc: c.text },
     { k: isEs ? "ESTÁNDAR" : "STANDARDS", v: standardsVal, vc: c.violet },
-    { k: "ZONA / TZ", v: "America/Mexico_City (UTC-6)", vc: c.muted },
+    { k: "LOC / TZ", v: "Puebla, MX (UTC-6)", vc: c.muted },
   ];
 
   const specRows = specs

@@ -549,21 +549,24 @@ function renderConnectBar(lang) {
   const isEs = lang === "es";
   const user = profile.handle;
   const links = profile.links || {};
-  const btns = [
-    `<a href="${links.discussions || `https://github.com/${user}/${user}/discussions`}"><img src="https://img.shields.io/badge/${encodeURIComponent(isEs ? "Iniciar Conversación" : "Start a Discussion")}-0B6B7A?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub Discussions" /></a>`,
-    `<a href="https://github.com/${user}?tab=repositories"><img src="https://img.shields.io/badge/${encodeURIComponent(isEs ? "Explorar Repositorios" : "Explore Repositories")}-161D2A?style=flat-square&amp;logo=github&amp;logoColor=white" alt="Repositories" /></a>`,
-  ];
+  const location = profile.location || "Puebla, Pue., Mexico";
+  const availability = isEs
+    ? profile.availabilityEs || "Disponible · Freelance"
+    : profile.availabilityEn || "Available · Freelance";
+  const btns = [];
+  if (links.email) {
+    btns.push(`<a href="mailto:${links.email}"><img src="https://img.shields.io/badge/Gmail-${encodeURIComponent(links.email)}-157A46?style=flat-square&amp;logo=gmail&amp;logoColor=white" alt="Gmail" /></a>`);
+  }
+  if (links.emailAlt) {
+    btns.push(`<a href="mailto:${links.emailAlt}"><img src="https://img.shields.io/badge/Hotmail-${encodeURIComponent(links.emailAlt)}-0B6B7A?style=flat-square&amp;logo=microsoftoutlook&amp;logoColor=white" alt="Hotmail" /></a>`);
+  }
   if (links.linkedin) {
     btns.push(`<a href="${links.linkedin}"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&amp;logo=linkedin&amp;logoColor=white" alt="LinkedIn" /></a>`);
   }
-  if (links.email) {
-    btns.push(`<a href="mailto:${links.email}"><img src="https://img.shields.io/badge/Email-157A46?style=flat-square&amp;logo=gmail&amp;logoColor=white" alt="Email" /></a>`);
-  }
-  if (links.website) {
-    btns.push(`<a href="${links.website}"><img src="https://img.shields.io/badge/Portfolio-4338CA?style=flat-square&amp;logo=googlechrome&amp;logoColor=white" alt="Portfolio" /></a>`);
-  }
+  btns.push(`<a href="${links.discussions || `https://github.com/${user}/${user}/discussions`}"><img src="https://img.shields.io/badge/${encodeURIComponent(isEs ? "Iniciar Conversación" : "Start a Discussion")}-4338CA?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub Discussions" /></a>`);
+  btns.push(`<a href="${links.website || `https://github.com/${user}`}"><img src="https://img.shields.io/badge/${encodeURIComponent(isEs ? "Perfil GitHub" : "GitHub Profile")}-161D2A?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub Profile" /></a>`);
   return `<div align="center">
-  <p><strong>${isEs ? "Conectar y colaborar" : "Connect &amp; Collaborate"}</strong></p>
+  <p><strong>${isEs ? "Conectar y colaborar" : "Connect &amp; Collaborate"}</strong><br /><sub>${esc(location)} · ${esc(availability)}</sub></p>
   <p>
     ${btns.join("\n    ")}
   </p>
@@ -666,6 +669,7 @@ function renderReadme(lang) {
     <a href="https://github.com/${user}/${user}/actions/workflows/dynamic-assets.yml"><img src="https://github.com/${user}/${user}/actions/workflows/dynamic-assets.yml/badge.svg" alt="Dynamic Assets" /></a>
     <img src="https://komarev.com/ghpvc/?username=${user}&amp;label=Visitors&amp;color=0B6B7A&amp;style=flat-square" alt="Profile Visitors" />
     <img src="https://img.shields.io/badge/Systems-${featured.length}%20Shipped-0B6B7A?style=flat-square" alt="Systems Shipped" />
+    <img src="https://img.shields.io/badge/${isEs ? "Disponible-Freelance" : "Available-Freelance"}-157A46?style=flat-square" alt="Availability" />
     <img src="https://img.shields.io/badge/Standard-Zero--Trust%20%C2%B7%20WCAG%20AA-157A46?style=flat-square" alt="Engineering Standards" />
   </p>
 
