@@ -65,12 +65,10 @@ function renderDivider(mode) {
 
 const SECTIONS = [
   { num: "01", en: "IDENTITY & LIVE TERMINAL", es: "IDENTIDAD Y TERMINAL EN VIVO", metaEn: "INTERACTIVE BENTO", metaEs: "BENTO INTERACTIVO" },
-  { num: "02", en: "SYSTEMS ARCHITECTURE BLUEPRINT", es: "BLUEPRINT DE ARQUITECTURA", metaEn: "SIGNAL FLOW", metaEs: "FLUJO DE SEÑALES" },
-  { num: "03", en: "FEATURED SYSTEMS", es: "SISTEMAS DESTACADOS", metaEn: "CLICKABLE BENTO 2×2", metaEs: "BENTO 2×2 CLICABLE" },
-  { num: "04", en: "CAPABILITIES & STACK", es: "CAPACIDADES Y STACK", metaEn: "MULTI-RUNTIME", metaEs: "MULTI-RUNTIME" },
-  { num: "05", en: "LIVE TELEMETRY & 3D CONTRIBUTIONS", es: "TELEMETRÍA EN VIVO Y CONTRIBUCIONES 3D", metaEn: "AUTO-SYNC · 6H", metaEs: "SYNC AUTO · 6H" },
-  { num: "06", en: "ENGINEERING PRINCIPLES", es: "PRINCIPIOS DE INGENIERÍA", metaEn: "STANDARDS", metaEs: "ESTÁNDARES" },
-  { num: "07", en: "PLAYGROUND & DEV LOUNGE", es: "PLAYGROUND Y DEV LOUNGE", metaEn: "JUST FOR FUN", metaEs: "POR PURO GUSTO" },
+  { num: "02", en: "FEATURED SYSTEMS", es: "SISTEMAS DESTACADOS", metaEn: "CLICKABLE BENTO 2×2", metaEs: "BENTO 2×2 CLICABLE" },
+  { num: "03", en: "SYSTEMS ARCHITECTURE & ADRS", es: "ARQUITECTURA Y ADRS", metaEn: "SIGNAL FLOW", metaEs: "FLUJO DE SEÑALES" },
+  { num: "04", en: "STACK, TELEMETRY & 3D SKYLINE", es: "STACK, TELEMETRÍA Y SKYLINE 3D", metaEn: "AUTO-SYNC · 6H", metaEs: "SYNC AUTO · 6H" },
+  { num: "05", en: "ENGINEERING PRINCIPLES & PLAYGROUND", es: "PRINCIPIOS Y PLAYGROUND", metaEn: "STANDARDS", metaEs: "ESTÁNDARES" },
 ];
 
 function renderSectionHeader(section, mode, lang) {
@@ -705,7 +703,7 @@ ${sectionPic("01", lang, isEs ? "Identidad y Terminal" : "Identity & Live Termin
 <br />
 
 <a id="systems"></a>
-${sectionPic("03", lang, isEs ? "Sistemas Destacados" : "Featured Systems")}
+${sectionPic("02", lang, isEs ? "Sistemas Destacados" : "Featured Systems")}
 
 ${renderProjectBentoGrid(lang)}
 
@@ -723,7 +721,7 @@ ${renderDeepDives(lang)}
 <br />
 
 <a id="architecture"></a>
-${sectionPic("02", lang, isEs ? "Blueprint de Arquitectura" : "Systems Architecture Blueprint")}
+${sectionPic("03", lang, isEs ? "Arquitectura y ADRs" : "Systems Architecture & ADRs")}
 
 <p align="center">
   <picture>
@@ -738,7 +736,7 @@ ${renderArchitectureNotes(lang)}
 <br />
 
 <a id="telemetry"></a>
-${sectionPic("05", lang, isEs ? "Telemetría en Vivo y Contribuciones 3D" : "Live Telemetry & 3D Contributions")}
+${sectionPic("04", lang, isEs ? "Stack, Telemetría y Skyline 3D" : "Stack, Telemetry & 3D Skyline")}
 
 ${skillIconsBlock}
 
@@ -780,7 +778,7 @@ ${renderTechMatrix(lang)}
 <br />
 
 <a id="principles"></a>
-${sectionPic("06", lang, isEs ? "Principios de Ingeniería" : "Engineering Principles")}
+${sectionPic("05", lang, isEs ? "Principios y Playground" : "Engineering Principles & Playground")}
 
 <p align="center">
   <picture>

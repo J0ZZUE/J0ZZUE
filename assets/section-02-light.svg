@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 54" width="1280" height="54" role="img" aria-label="02 SYSTEMS ARCHITECTURE BLUEPRINT">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 54" width="1280" height="54" role="img" aria-label="02 FEATURED SYSTEMS">
   <rect x="0" y="14" width="38" height="24" rx="7" fill="#F3F2EC" stroke="#DDDCD4" stroke-width="1"/>
   <text x="19" y="30" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700" fill="#0B6B7A">02</text>
-  <text x="52" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="1.4" fill="#14171A">SYSTEMS ARCHITECTURE BLUEPRINT</text>
+  <text x="52" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="1.4" fill="#14171A">FEATURED SYSTEMS</text>
   <line x1="0" y1="49" x2="1280" y2="49" stroke="#DDDCD4" stroke-width="1"/>
   <rect x="0" y="48" width="96" height="2" rx="1" fill="#0B6B7A"/>
-  <text x="1280" y="30" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="1.1" fill="#5B6472">SIGNAL FLOW</text>
+  <text x="1280" y="30" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="1.1" fill="#5B6472">CLICKABLE BENTO 2×2</text>
 </svg>

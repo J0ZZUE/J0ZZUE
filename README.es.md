@@ -59,9 +59,9 @@
 
 <a id="systems"></a>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/section-03-es-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/section-03-es-light.svg" />
-  <img alt="Sistemas Destacados" src="assets/section-03-es-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-02-es-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-02-es-light.svg" />
+  <img alt="Sistemas Destacados" src="assets/section-02-es-dark.svg" width="100%" />
 </picture>
 
 <table width="100%">
@@ -184,9 +184,9 @@
 
 <a id="architecture"></a>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/section-02-es-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/section-02-es-light.svg" />
-  <img alt="Blueprint de Arquitectura" src="assets/section-02-es-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-03-es-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-03-es-light.svg" />
+  <img alt="Arquitectura y ADRs" src="assets/section-03-es-dark.svg" width="100%" />
 </picture>
 
 <p align="center">
@@ -213,9 +213,9 @@
 
 <a id="telemetry"></a>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/section-05-es-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/section-05-es-light.svg" />
-  <img alt="Telemetría en Vivo y Contribuciones 3D" src="assets/section-05-es-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-04-es-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-04-es-light.svg" />
+  <img alt="Stack, Telemetría y Skyline 3D" src="assets/section-04-es-dark.svg" width="100%" />
 </picture>
 
 <p align="center">
@@ -276,9 +276,9 @@
 
 <a id="principles"></a>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/section-06-es-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/section-06-es-light.svg" />
-  <img alt="Principios de Ingeniería" src="assets/section-06-es-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-05-es-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-05-es-light.svg" />
+  <img alt="Principios y Playground" src="assets/section-05-es-dark.svg" width="100%" />
 </picture>
 
 <p align="center">
