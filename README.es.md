@@ -8,30 +8,26 @@
 
   <br />
 
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=17&amp;pause=1400&amp;color=36C2D6&amp;center=true&amp;vCenter=true&amp;width=680&amp;height=34&amp;lines=Ingeniero%20Full-Stack%20y%20de%20Sistemas;Plataformas%20de%20IA%20%C2%B7%20RAG%20H%C3%ADbrido%20%C2%B7%20Streaming;Gateways%20Reactivos%20%C2%B7%20PostgreSQL%20FORCE%20RLS;AppSec%20Air-Gapped%20e%20Interfaces%20Editoriales" />
-    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=17&amp;pause=1400&amp;color=0B6B7A&amp;center=true&amp;vCenter=true&amp;width=680&amp;height=34&amp;lines=Ingeniero%20Full-Stack%20y%20de%20Sistemas;Plataformas%20de%20IA%20%C2%B7%20RAG%20H%C3%ADbrido%20%C2%B7%20Streaming;Gateways%20Reactivos%20%C2%B7%20PostgreSQL%20FORCE%20RLS;AppSec%20Air-Gapped%20e%20Interfaces%20Editoriales" />
-    <img alt="Ingeniero Full-Stack y de Sistemas" src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=17&amp;pause=1400&amp;color=36C2D6&amp;center=true&amp;vCenter=true&amp;width=680&amp;height=34&amp;lines=Ingeniero%20Full-Stack%20y%20de%20Sistemas;Plataformas%20de%20IA%20%C2%B7%20RAG%20H%C3%ADbrido%20%C2%B7%20Streaming;Gateways%20Reactivos%20%C2%B7%20PostgreSQL%20FORCE%20RLS;AppSec%20Air-Gapped%20e%20Interfaces%20Editoriales" />
-  </picture>
+  <p>
+    <sub><strong>Ingeniero Full-Stack y de Sistemas</strong> — Plataformas de IA, Gateways Reactivos, AppSec Air-Gapped e Interfaces Local-First.</sub>
+  </p>
 
   <p><a href="README.md">English</a> · <strong>Español</strong></p>
 
   <p>
     <a href="https://github.com/J0ZZUE/J0ZZUE/actions/workflows/verify.yml"><img src="https://github.com/J0ZZUE/J0ZZUE/actions/workflows/verify.yml/badge.svg" alt="Verify Profile CI" /></a>
     <a href="https://github.com/J0ZZUE/J0ZZUE/actions/workflows/dynamic-assets.yml"><img src="https://github.com/J0ZZUE/J0ZZUE/actions/workflows/dynamic-assets.yml/badge.svg" alt="Dynamic Assets" /></a>
-    <img src="https://komarev.com/ghpvc/?username=J0ZZUE&amp;label=Visitors&amp;color=0B6B7A&amp;style=flat-square" alt="Profile Visitors" />
-    <img src="https://img.shields.io/badge/Systems-4%20Shipped-0B6B7A?style=flat-square" alt="Systems Shipped" />
-    <img src="https://img.shields.io/badge/Disponible-Freelance-157A46?style=flat-square" alt="Availability" />
-    <img src="https://img.shields.io/badge/Standard-Zero--Trust%20%C2%B7%20WCAG%20AA-157A46?style=flat-square" alt="Engineering Standards" />
+    <img src="https://img.shields.io/badge/Systems-04%20Shipped-161B24?style=flat-square&amp;labelColor=0D0F14" alt="Systems Shipped" />
+    <img src="https://img.shields.io/badge/Disponible-Freelance-1F4E54?style=flat-square&amp;labelColor=0D0F14" alt="Availability" />
+    <img src="https://komarev.com/ghpvc/?username=J0ZZUE&amp;label=Visitors&amp;color=1F4E54&amp;style=flat-square" alt="Profile Visitors" />
   </p>
 
   <p>
-    <a href="#about"><strong>01 Terminal</strong></a> ·
+    <a href="#about"><strong>01 Resumen</strong></a> ·
     <a href="#systems"><strong>02 Sistemas</strong></a> ·
     <a href="#architecture"><strong>03 Arquitectura</strong></a> ·
-    <a href="#telemetry"><strong>04 Telemetría</strong></a> ·
-    <a href="#principles"><strong>05 Principios &amp; Lounge</strong></a> ·
-    <a href="https://j0zzue.github.io/#lab"><strong>✦ Lab en Vivo</strong></a>
+    <a href="#telemetry"><strong>04 Stack y Telemetría</strong></a> ·
+    <a href="https://j0zzue.github.io/#studio"><strong>✦ Estudio Interactivo ↗</strong></a>
   </p>
 </div>
 
@@ -45,7 +41,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/section-01-es-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/section-01-es-light.svg" />
-  <img alt="Identidad y Terminal" src="assets/section-01-es-dark.svg" width="100%" />
+  <img alt="Resumen y Terminal" src="assets/section-01-es-dark.svg" width="100%" />
 </picture>
 
 <p align="center">
@@ -62,7 +58,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/section-02-es-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/section-02-es-light.svg" />
-  <img alt="Sistemas Destacados" src="assets/section-02-es-dark.svg" width="100%" />
+  <img alt="Sistemas Seleccionados" src="assets/section-02-es-dark.svg" width="100%" />
 </picture>
 
 <table width="100%">
@@ -111,7 +107,7 @@
 <br />
 
 <details>
-<summary><strong>▶ Ver demostraciones en vivo y pruebas reales (4 grabaciones lossless 1440×900)</strong></summary>
+<summary><strong>▶ Ver grabaciones en vivo 1440×900 lossless (4 sistemas)</strong></summary>
 
 <br />
 
@@ -146,84 +142,11 @@
 
 <br />
 
-<details>
-<summary><strong>Explorar fichas de arquitectura completas (4 sistemas)</strong></summary>
-
-<br />
-
-<details>
-<summary><strong>Aether `v0.2.0`</strong> — Plataforma de IA y RAG Híbrido</summary>
-
-<br />
-
-- **Problema:** Operar IA en producción suele fragmentarse entre interfaces aisladas, claves expuestas, respuestas sin fuentes y agentes con permisos excesivos.
-- **Arquitectura:** Monolito modular FastAPI + worker ARQ, PostgreSQL 16 con pgvector HNSW + RRF (k=60), cancelación Pub/Sub en Valkey 8 e interfaz React 19 con Run Trace Inspector.
-
-- Cancelación cooperativa de streaming en 15.4 ms (SLO < 500 ms)
-- Bóveda AES-256-GCM, bloqueo SSRF post-DNS e ingesta anti-zip-bomb
-- 22/22 tests backend, mypy --strict y métricas Prometheus
-
-**Enlaces:** [Repository](https://github.com/J0ZZUE/aether) · [Release `v0.2.0`](https://github.com/J0ZZUE/aether/releases/tag/v0.2.0) · [Actions CI](https://github.com/J0ZZUE/aether/actions/workflows/ci.yml) · [Security](https://github.com/J0ZZUE/aether/blob/main/SECURITY.md)
-
-</details>
-
-<details>
-<summary><strong>APIForge `v1.0.0`</strong> — API Gateway y Gobernanza</summary>
-
-<br />
-
-- **Problema:** Gestionar APIs multi-tenant exige separar el tráfico de datos de la gobernanza sin fugas entre organizaciones ni secretos en logs.
-- **Arquitectura:** Gateway reactivo sobre Netty + control-api en Spring Boot 4.2 + telemetry-worker sobre Valkey Streams, respaldados por PostgreSQL 18 FORCE RLS.
-
-- Rate limits atómicos en Lua y revocación de claves vía Pub/Sub (< 2 s)
-- SecretRedactor obligatorio, protección Anti-SSRF y errores RFC 9457
-- 5/5 módulos Maven en verde + 7/7 tests Vitest + IaC k6/K8s/Terraform
-
-**Enlaces:** [Repository](https://github.com/J0ZZUE/apiforge) · [Release `v1.0.0`](https://github.com/J0ZZUE/apiforge/releases/tag/v1.0.0) · [Actions CI](https://github.com/J0ZZUE/apiforge/actions/workflows/ci.yml) · [Security](https://github.com/J0ZZUE/apiforge/blob/main/SECURITY.md)
-
-</details>
-
-<details>
-<summary><strong>DevVault `v1.0.0`</strong> — AppSec e Inteligencia de Repositorios</summary>
-
-<br />
-
-- **Problema:** Auditar código fuente sin riesgo requiere aislamiento estricto de red y archivos, versiones fijadas y cero exposición de secretos.
-- **Arquitectura:** NestJS 12 + Prisma 7 + BullMQ orquestando 4 contenedores Docker fijados por SHA-256 (Syft, Semgrep CE, Betterleaks, OSV-Scanner) con --network=none y --read-only.
-
-- Probado en repos públicos reales (express, flask, gin y bloqueo symlink en zod)
-- Generador PDF 1.4 editorial sin dependencias y CSV protegido contra fórmulas
-- 31/31 pruebas piloto/unitarias y 5/5 suites E2E verificadas
-
-**Enlaces:** [Repository](https://github.com/J0ZZUE/devvault) · [Release `v1.0.0`](https://github.com/J0ZZUE/devvault/releases/tag/v1.0.0) · [Actions CI](https://github.com/J0ZZUE/devvault/actions/workflows/ci.yml) · [Security](https://github.com/J0ZZUE/devvault/blob/main/SECURITY.md)
-
-</details>
-
-<details>
-<summary><strong>Folio `v1.0.0`</strong> — Estudio Documental Local-First</summary>
-
-<br />
-
-- **Problema:** La mayoría de herramientas PDF online imponen límites de peso, marcas de agua, anuncios y suben documentos privados a servidores externos.
-- **Arquitectura:** Motor 100% en navegador con OPFS, Web Workers, pdf-lib, pdfjs-dist, OCR Tesseract y code splitting en Vite 8 como PWA offline.
-
-- Conversión bidireccional Office/Web/Datos preservando tablas editables
-- 12 temas semánticos claro/oscuro y mesa de luz controlada por teclado
-- Oxlint 0 warnings, TypeScript 7 limpio y 53/53 tests Vitest
-
-**Disponibilidad:** `Private · Proprietary` — Código cerrado, todos los derechos reservados.
-
-</details>
-
-</details>
-
-<br />
-
 <a id="architecture"></a>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/section-03-es-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/section-03-es-light.svg" />
-  <img alt="Arquitectura y ADRs" src="assets/section-03-es-dark.svg" width="100%" />
+  <img alt="Arquitectura y SLOs Medidos" src="assets/section-03-es-dark.svg" width="100%" />
 </picture>
 
 <p align="center">
@@ -242,17 +165,12 @@
   </picture>
 </p>
 
-<details>
-<summary><strong>Decisiones de arquitectura y benchmarks verificados (4 notas)</strong></summary>
-
-<br />
-
-- **[`Aether · ADR-005`](https://github.com/J0ZZUE/aether/blob/main/docs/adr/ADR-005-cancelacion-pubsub.md)** — Cancelación SSE cooperativa en 15.4 ms con Valkey 8 Pub/Sub
-- **[`Aether · ADR-002`](https://github.com/J0ZZUE/aether/blob/main/docs/adr/ADR-002-postgres-pgvector-rrf.md)** — RAG híbrido verificable con pgvector HNSW + RRF (k=60)
-- **[`APIForge · Architecture`](https://github.com/J0ZZUE/apiforge/blob/main/docs/es/architecture/overview.md)** — Gateway reactivo Netty (8.4 ms p95) y PostgreSQL 18 FORCE RLS
-- **[`DevVault · Benchmark`](https://github.com/J0ZZUE/devvault/blob/main/docs/validation/public-repos-benchmark.md)** — Analizadores Docker air-gapped SHA-256 y benchmark real
-
-</details>
+| Registro / ADR | Decisión verificada |
+| :--- | :--- |
+| [`Aether · ADR-005`](https://github.com/J0ZZUE/aether/blob/main/docs/adr/ADR-005-cancelacion-pubsub.md) | Cancelación SSE cooperativa en 15.4 ms con Valkey 8 Pub/Sub |
+| [`Aether · ADR-002`](https://github.com/J0ZZUE/aether/blob/main/docs/adr/ADR-002-postgres-pgvector-rrf.md) | RAG híbrido verificable con pgvector HNSW + RRF (k=60) |
+| [`APIForge · Architecture`](https://github.com/J0ZZUE/apiforge/blob/main/docs/es/architecture/overview.md) | Gateway reactivo Netty (8.4 ms p95) y PostgreSQL 18 FORCE RLS |
+| [`DevVault · Benchmark`](https://github.com/J0ZZUE/devvault/blob/main/docs/validation/public-repos-benchmark.md) | Analizadores Docker air-gapped SHA-256 y benchmark real |
 
 <br />
 
@@ -260,46 +178,16 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/section-04-es-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/section-04-es-light.svg" />
-  <img alt="Stack, Telemetría y Skyline 3D" src="assets/section-04-es-dark.svg" width="100%" />
+  <img alt="Stack, Telemetría y Bóveda" src="assets/section-04-es-dark.svg" width="100%" />
 </picture>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,py,java,react,vite,tailwind,fastapi,spring,nestjs&amp;theme=dark&amp;perline=9" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=ts,py,java,react,vite,tailwind,fastapi,spring,nestjs&amp;theme=light&amp;perline=9" />
-    <img alt="Core Languages &amp; Frameworks" src="https://skillicons.dev/icons?i=ts,py,java,react,vite,tailwind,fastapi,spring,nestjs&amp;theme=dark&amp;perline=9" />
-  </picture>
-  <br />
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=postgres,redis,prisma,docker,githubactions,prometheus,grafana,linux,git&amp;theme=dark&amp;perline=9" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=postgres,redis,prisma,docker,githubactions,prometheus,grafana,linux,git&amp;theme=light&amp;perline=9" />
-    <img alt="Data, Security &amp; Infrastructure" src="https://skillicons.dev/icons?i=postgres,redis,prisma,docker,githubactions,prometheus,grafana,linux,git&amp;theme=dark&amp;perline=9" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stack-es-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/stack-es-light.svg" />
+    <img alt="Stack multi-runtime y herramientas" src="assets/stack-es-dark.svg" width="100%" />
   </picture>
 </p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg" />
-    <img alt="Engineering Stack &amp; Capabilities" src="assets/stack-dark.svg" width="100%" />
-  </picture>
-</p>
-
-<details>
-<summary><strong>Ver matriz completa de tecnologías (Shields.io)</strong></summary>
-
-<br />
-
-| Categoría | Tecnologías principales |
-| :--- | :--- |
-| **Lenguajes** | <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="TypeScript" /> <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python" /> <img src="https://img.shields.io/badge/Java%2025-007396?style=flat-square&amp;logo=openjdk&amp;logoColor=white" alt="Java 25" /> <img src="https://img.shields.io/badge/SQL-336791?style=flat-square&amp;logo=postgresql&amp;logoColor=white" alt="SQL" /> |
-| **Backend y Datos** | <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&amp;logo=fastapi&amp;logoColor=white" alt="FastAPI" /> <img src="https://img.shields.io/badge/Spring%20Boot-6DB33F?style=flat-square&amp;logo=springboot&amp;logoColor=white" alt="Spring Boot" /> <img src="https://img.shields.io/badge/NestJS-E0234E?style=flat-square&amp;logo=nestjs&amp;logoColor=white" alt="NestJS" /> <img src="https://img.shields.io/badge/PostgreSQL-336791?style=flat-square&amp;logo=postgresql&amp;logoColor=white" alt="PostgreSQL" /> <img src="https://img.shields.io/badge/Valkey%208-38BDF8?style=flat-square&amp;logo=redis&amp;logoColor=white" alt="Valkey 8" /> <img src="https://img.shields.io/badge/Prisma-2D3748?style=flat-square&amp;logo=prisma&amp;logoColor=white" alt="Prisma" /> |
-| **Frontend y Diseño** | <img src="https://img.shields.io/badge/React%2019-2563EB?style=flat-square&amp;logo=react&amp;logoColor=white" alt="React 19" /> <img src="https://img.shields.io/badge/Vite%208-646CFF?style=flat-square&amp;logo=vite&amp;logoColor=white" alt="Vite 8" /> <img src="https://img.shields.io/badge/Tailwind%20CSS-0EA5E9?style=flat-square&amp;logo=tailwindcss&amp;logoColor=white" alt="Tailwind CSS" /> <img src="https://img.shields.io/badge/Vitest-15803D?style=flat-square&amp;logo=vitest&amp;logoColor=white" alt="Vitest" /> <img src="https://img.shields.io/badge/PWA%20%2F%20OPFS-6D28D9?style=flat-square&amp;logo=pwa&amp;logoColor=white" alt="PWA / OPFS" /> |
-| **Seguridad y DevOps** | <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&amp;logo=docker&amp;logoColor=white" alt="Docker" /> <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&amp;logo=githubactions&amp;logoColor=white" alt="GitHub Actions" /> <img src="https://img.shields.io/badge/Trivy%20SBOM-1904DA?style=flat-square&amp;logo=aqua&amp;logoColor=white" alt="Trivy SBOM" /> <img src="https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&amp;logo=prometheus&amp;logoColor=white" alt="Prometheus" /> <img src="https://img.shields.io/badge/Grafana-F46800?style=flat-square&amp;logo=grafana&amp;logoColor=white" alt="Grafana" /> |
-
-</details>
-
-<br />
 
 <p align="center">
   <picture>
@@ -311,41 +199,22 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/profile-3d-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/profile-3d-light.svg" />
-    <img alt="J0ZZUE 3D Isometric Contribution Skyline" src="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/profile-3d-dark.svg" width="100%" />
-  </picture>
-</p>
-
-<br />
-
-<a id="principles"></a>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/section-05-es-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/section-05-es-light.svg" />
-  <img alt="Principios y Playground" src="assets/section-05-es-dark.svg" width="100%" />
-</picture>
-
-<p align="center">
-  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/principles-es-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/principles-es-light.svg" />
     <img alt="Principios de Ingeniería" src="assets/principles-es-dark.svg" width="100%" />
   </picture>
 </p>
 
-<br />
-
 <details>
-<summary><strong>✦ Playground: Órbita de repos, Pins en vivo, Contribution Snake, Dev Lounge y Chiste</strong></summary>
+<summary><strong>✦ Bóveda Interactiva: Skyline 3D, Repo Pins, Órbita, Snake y Dev Lounge</strong></summary>
 
 <br />
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/repo-orbit-es-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/repo-orbit-es-light.svg" />
-    <img alt="Repository Solar System Orbit" src="assets/repo-orbit-es-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/profile-3d-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/profile-3d-light.svg" />
+    <img alt="J0ZZUE 3D Isometric Contribution Skyline" src="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/profile-3d-dark.svg" width="100%" />
   </picture>
 </p>
 
@@ -357,6 +226,14 @@
   </picture>
   <br />
   <sub><a href="https://github.com/J0ZZUE/aether"><strong>aether</strong></a> · <a href="https://github.com/J0ZZUE/apiforge"><strong>apiforge</strong></a> · <a href="https://github.com/J0ZZUE/devvault"><strong>devvault</strong></a></sub>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/repo-orbit-es-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/repo-orbit-es-light.svg" />
+    <img alt="Repository Solar System Orbit" src="assets/repo-orbit-es-dark.svg" width="100%" />
+  </picture>
 </p>
 
 <p align="center">
@@ -390,11 +267,11 @@
 <div align="center">
   <p><strong>Conectar y colaborar</strong><br /><sub>Puebla, Pue., Mexico · Disponible · Freelance</sub></p>
   <p>
-    <a href="mailto:kpojos2@gmail.com"><img src="https://img.shields.io/badge/Gmail-kpojos2%40gmail.com-157A46?style=flat-square&amp;logo=gmail&amp;logoColor=white" alt="Gmail" /></a>
-    <a href="mailto:metanait.211@hotmail.com"><img src="https://img.shields.io/badge/Hotmail-metanait.211%40hotmail.com-0B6B7A?style=flat-square&amp;logo=microsoftoutlook&amp;logoColor=white" alt="Hotmail" /></a>
-    <a href="https://j0zzue.github.io"><img src="https://img.shields.io/badge/Portfolio-j0zzue.github.io-0B6B7A?style=flat-square&amp;logo=googlechrome&amp;logoColor=white" alt="Portfolio" /></a>
-    <a href="https://github.com/J0ZZUE/J0ZZUE/discussions"><img src="https://img.shields.io/badge/Iniciar%20Conversaci%C3%B3n-4338CA?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub Discussions" /></a>
-    <a href="https://github.com/J0ZZUE"><img src="https://img.shields.io/badge/Perfil%20GitHub-161D2A?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub Profile" /></a>
+    <a href="mailto:kpojos2@gmail.com"><img src="https://img.shields.io/badge/Gmail-kpojos2%40gmail.com-161B24?style=flat-square&amp;labelColor=0D0F14&amp;logo=gmail&amp;logoColor=CBD5E1" alt="Gmail" /></a>
+    <a href="mailto:metanait.211@hotmail.com"><img src="https://img.shields.io/badge/Hotmail-metanait.211%40hotmail.com-161B24?style=flat-square&amp;labelColor=0D0F14&amp;logo=microsoftoutlook&amp;logoColor=CBD5E1" alt="Hotmail" /></a>
+    <a href="https://j0zzue.github.io"><img src="https://img.shields.io/badge/Portfolio-j0zzue.github.io-1F4E54?style=flat-square&amp;labelColor=0D0F14&amp;logo=googlechrome&amp;logoColor=CBD5E1" alt="Portfolio" /></a>
+    <a href="https://github.com/J0ZZUE/J0ZZUE/discussions"><img src="https://img.shields.io/badge/Iniciar%20Conversaci%C3%B3n-161B24?style=flat-square&amp;labelColor=0D0F14&amp;logo=github&amp;logoColor=CBD5E1" alt="GitHub Discussions" /></a>
+    <a href="https://github.com/J0ZZUE"><img src="https://img.shields.io/badge/GitHub-%40J0ZZUE-161B24?style=flat-square&amp;labelColor=0D0F14&amp;logo=github&amp;logoColor=CBD5E1" alt="GitHub Profile" /></a>
   </p>
 </div>
 
@@ -407,11 +284,5 @@
     <img alt="J0ZZUE Footer" src="assets/footer-dark.svg" width="100%" />
   </picture>
   <br />
-  <sub><a href="#top">↑ Volver arriba</a> · Para agregar futuros proyectos: <a href="data/projects.json"><code>data/projects.json</code></a> → <code>npm run render &amp;&amp; npm run generate</code></sub>
-  <br /><br />
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=waving&amp;section=footer&amp;height=86&amp;color=0:090C12,55:0B6B7A,100:36C2D6" />
-    <source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=waving&amp;section=footer&amp;height=86&amp;color=0:F9F8F4,55:5BBAD0,100:0B6B7A" />
-    <img alt="" src="https://capsule-render.vercel.app/api?type=waving&amp;section=footer&amp;height=86&amp;color=0:090C12,55:0B6B7A,100:36C2D6" width="100%" />
-  </picture>
+  <sub><a href="#top">↑ Volver arriba</a> · <a href="data/projects.json"><code>data/projects.json</code></a> → <code>npm run render &amp;&amp; npm run generate</code></sub>
 </div>

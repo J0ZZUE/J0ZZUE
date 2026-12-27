@@ -64,11 +64,10 @@ function renderDivider(mode) {
 }
 
 const SECTIONS = [
-  { num: "01", en: "IDENTITY & LIVE TERMINAL", es: "IDENTIDAD Y TERMINAL EN VIVO", metaEn: "INTERACTIVE BENTO", metaEs: "BENTO INTERACTIVO" },
-  { num: "02", en: "FEATURED SYSTEMS", es: "SISTEMAS DESTACADOS", metaEn: "CLICKABLE BENTO 2×2", metaEs: "BENTO 2×2 CLICABLE" },
-  { num: "03", en: "SYSTEMS ARCHITECTURE & ADRS", es: "ARQUITECTURA Y ADRS", metaEn: "SIGNAL FLOW", metaEs: "FLUJO DE SEÑALES" },
-  { num: "04", en: "STACK, TELEMETRY & 3D SKYLINE", es: "STACK, TELEMETRÍA Y SKYLINE 3D", metaEn: "AUTO-SYNC · 6H", metaEs: "SYNC AUTO · 6H" },
-  { num: "05", en: "ENGINEERING PRINCIPLES & PLAYGROUND", es: "PRINCIPIOS Y PLAYGROUND", metaEn: "STANDARDS", metaEs: "ESTÁNDARES" },
+  { num: "01", en: "OVERVIEW & LIVE TERMINAL", es: "RESUMEN Y TERMINAL EN VIVO", metaEn: "SYSTEMS MONOGRAPH", metaEs: "MONOGRAFÍA DE SISTEMAS" },
+  { num: "02", en: "SELECTED SYSTEMS", es: "SISTEMAS SELECCIONADOS", metaEn: "04 SHIPPED · BENTO 2×2", metaEs: "04 CREADOS · BENTO 2×2" },
+  { num: "03", en: "ARCHITECTURE & MEASURED SLOS", es: "ARQUITECTURA Y SLOS MEDIDOS", metaEn: "SIGNAL FLOW & ADRS", metaEs: "FLUJO Y ADRS" },
+  { num: "04", en: "STACK, TELEMETRY & VAULT", es: "STACK, TELEMETRÍA Y BÓVEDA", metaEn: "AUTO-SYNC · 6H", metaEs: "SYNC AUTO · 6H" },
 ];
 
 function renderSectionHeader(section, mode, lang) {
@@ -307,38 +306,47 @@ function stackGlyph(idx, color) {
   return `<g transform="translate(254, 22)" stroke="${color}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 1L3 4.5v5.8C3 15 6.4 18.8 11 20c4.6-1.2 8-5 8-9.7V4.5z"/><path d="M8 10.5l2 2 4-4"/></g>`;
 }
 
-function renderStack(mode) {
+function renderStack(mode, lang = "en") {
   const c = PALETTE[mode];
+  const isEs = lang === "es";
   const depthFilled = [5, 4, 5, 5];
   const cols = stackColumns
     .map((col, idx) => {
-      const x = 20 + idx * 314;
+      const x = 22 + idx * 314;
       const accent = mode === "dark" ? col.accentDark : col.accentLight;
       const rows = col.items
         .map(
           (item, i) =>
-            `<circle cx="24" cy="${96 + i * 24}" r="2.5" fill="${accent}" /><text x="36" y="${100 + i * 24}" font-family="${FONT_SANS}" font-size="12.5" fill="${c.sub}">${esc(item)}</text>`
+            `<circle cx="22" cy="${94 + i * 24}" r="2.2" fill="${accent}" /><text x="34" y="${98 + i * 24}" font-family="${FONT_SANS}" font-size="12.5" fill="${c.sub}">${esc(item)}</text>`
         )
         .join("");
       const segs = Array.from({ length: 5 }, (_, s) => {
         const filled = s < (depthFilled[idx] ?? 4);
-        return `<rect x="${20 + s * 52}" y="228" width="46" height="4" rx="2" fill="${filled ? accent : c.border}" fill-opacity="${filled ? "0.9" : "0.6"}"/>`;
+        return `<rect x="${20 + s * 51}" y="208" width="45" height="3.5" rx="1.75" fill="${filled ? accent : c.border}" fill-opacity="${filled ? "0.9" : "0.55"}"/>`;
       }).join("");
       return `
-  <g transform="translate(${x}, 20)">
-    <rect width="298" height="248" rx="16" fill="${c.card}" stroke="${c.border}" stroke-width="1.2" />
+  <g transform="translate(${x}, 64)">
+    <rect width="294" height="230" rx="16" fill="${c.card}" stroke="${c.border}" stroke-width="1.2" />
     <rect x="20" y="0" width="54" height="3" rx="1.5" fill="${accent}" />
     ${stackGlyph(idx, accent)}
-    <text x="20" y="32" font-family="${FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1" fill="${accent}">${esc(col.eyebrow)}</text>
-    <text x="20" y="61" font-family="${FONT_SANS}" font-size="16" font-weight="700" fill="${c.text}">${esc(col.title)}</text>
+    <text x="20" y="32" font-family="${FONT_MONO}" font-size="10" font-weight="700" letter-spacing="1" fill="${accent}">${esc(col.eyebrow)}</text>
+    <text x="20" y="59" font-family="${FONT_SANS}" font-size="16" font-weight="700" fill="${c.text}">${esc(col.title)}</text>
     ${rows}
     ${segs}
   </g>`;
     })
     .join("");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 288" width="1280" height="288" role="img" aria-label="Engineering Stack &amp; Capabilities">
-  <rect width="1280" height="288" rx="22" fill="${c.bg}" stroke="${c.border}" stroke-width="1.5" />
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 316" width="1280" height="316" role="img" aria-label="${isEs ? "Stack multi-runtime y herramientas en producción" : "Multi-runtime stack and production tooling"}">
+  <style>
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .pulse { animation: pulseDot 2.2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+  </style>
+  <rect width="1280" height="316" rx="22" fill="${c.bg}" stroke="${c.border}" stroke-width="1.5" />
+  <circle class="pulse" cx="32" cy="32" r="4" fill="${c.ok}" />
+  <text x="44" y="36" font-family="${FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="${c.accent}">${isEs ? "STACK MULTI-RUNTIME Y HERRAMIENTAS EN PRODUCCIÓN" : "MULTI-RUNTIME STACK &amp; PRODUCTION TOOLING"}</text>
+  <text x="1256" y="36" text-anchor="end" font-family="${FONT_MONO}" font-size="10" font-weight="600" fill="${c.muted}">${isEs ? "04 DOMINIOS · VERIFICADO EN CI" : "04 DOMAINS · VERIFIED IN CI"}</text>
   ${cols}
 </svg>
 `;
@@ -608,21 +616,14 @@ function renderProjectBentoGrid(lang) {
 function renderArchitectureNotes(lang) {
   if (!architectureNotes.length) return "";
   const isEs = lang === "es";
-  const items = architectureNotes
+  const rows = architectureNotes
     .map((n) => {
       const title = isEs ? n.titleEs || n.titleEn : n.titleEn;
       const url = (isEs ? n.urlEs || n.url : n.urlEn || n.url) || "#";
-      return `- **[\`${n.tag}\`](${url})** — ${title}`;
+      return `| [\`${n.tag}\`](${url}) | ${title} |`;
     })
     .join("\n");
-  return `<details>
-<summary><strong>${isEs ? `Decisiones de arquitectura y benchmarks verificados (${architectureNotes.length} notas)` : `Read verified Architecture Decisions &amp; Benchmarks (${architectureNotes.length} deep-dives)`}</strong></summary>
-
-<br />
-
-${items}
-
-</details>`;
+  return `| ${isEs ? "Registro / ADR" : "Record / ADR"} | ${isEs ? "Decisión verificada" : "Verified decision"} |\n| :--- | :--- |\n${rows}`;
 }
 
 function renderConnectBar(lang) {
@@ -635,19 +636,16 @@ function renderConnectBar(lang) {
     : profile.availabilityEn || "Available · Freelance";
   const btns = [];
   if (links.email) {
-    btns.push(`<a href="mailto:${links.email}"><img src="https://img.shields.io/badge/Gmail-${encodeURIComponent(links.email)}-157A46?style=flat-square&amp;logo=gmail&amp;logoColor=white" alt="Gmail" /></a>`);
+    btns.push(`<a href="mailto:${links.email}"><img src="https://img.shields.io/badge/Gmail-${encodeURIComponent(links.email)}-161B24?style=flat-square&amp;labelColor=0D0F14&amp;logo=gmail&amp;logoColor=CBD5E1" alt="Gmail" /></a>`);
   }
   if (links.emailAlt) {
-    btns.push(`<a href="mailto:${links.emailAlt}"><img src="https://img.shields.io/badge/Hotmail-${encodeURIComponent(links.emailAlt)}-0B6B7A?style=flat-square&amp;logo=microsoftoutlook&amp;logoColor=white" alt="Hotmail" /></a>`);
-  }
-  if (links.linkedin) {
-    btns.push(`<a href="${links.linkedin}"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&amp;logo=linkedin&amp;logoColor=white" alt="LinkedIn" /></a>`);
+    btns.push(`<a href="mailto:${links.emailAlt}"><img src="https://img.shields.io/badge/Hotmail-${encodeURIComponent(links.emailAlt)}-161B24?style=flat-square&amp;labelColor=0D0F14&amp;logo=microsoftoutlook&amp;logoColor=CBD5E1" alt="Hotmail" /></a>`);
   }
   if (links.website) {
-    btns.push(`<a href="${links.website}"><img src="https://img.shields.io/badge/Portfolio-j0zzue.github.io-0B6B7A?style=flat-square&amp;logo=googlechrome&amp;logoColor=white" alt="Portfolio" /></a>`);
+    btns.push(`<a href="${links.website}"><img src="https://img.shields.io/badge/Portfolio-j0zzue.github.io-1F4E54?style=flat-square&amp;labelColor=0D0F14&amp;logo=googlechrome&amp;logoColor=CBD5E1" alt="Portfolio" /></a>`);
   }
-  btns.push(`<a href="${links.discussions || `https://github.com/${user}/${user}/discussions`}"><img src="https://img.shields.io/badge/${encodeURIComponent(isEs ? "Iniciar Conversación" : "Start a Discussion")}-4338CA?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub Discussions" /></a>`);
-  btns.push(`<a href="https://github.com/${user}"><img src="https://img.shields.io/badge/${encodeURIComponent(isEs ? "Perfil GitHub" : "GitHub Profile")}-161D2A?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub Profile" /></a>`);
+  btns.push(`<a href="${links.discussions || `https://github.com/${user}/${user}/discussions`}"><img src="https://img.shields.io/badge/${encodeURIComponent(isEs ? "Iniciar Conversación" : "Start a Discussion")}-161B24?style=flat-square&amp;labelColor=0D0F14&amp;logo=github&amp;logoColor=CBD5E1" alt="GitHub Discussions" /></a>`);
+  btns.push(`<a href="https://github.com/${user}"><img src="https://img.shields.io/badge/GitHub-%40${user}-161B24?style=flat-square&amp;labelColor=0D0F14&amp;logo=github&amp;logoColor=CBD5E1" alt="GitHub Profile" /></a>`);
   return `<div align="center">
   <p><strong>${isEs ? "Conectar y colaborar" : "Connect &amp; Collaborate"}</strong><br /><sub>${esc(location)} · ${esc(availability)}</sub></p>
   <p>
@@ -704,29 +702,6 @@ function renderReadme(lang) {
     ? `<a href="README.md">English</a> · <strong>Español</strong>`
     : `<strong>English</strong> · <a href="README.es.md">Español</a>`;
 
-  const typingLines = ((isEs ? profile.typingLinesEs : profile.typingLinesEn) || [isEs ? profile.roleEs : profile.role])
-    .map((line) => encodeURIComponent(line))
-    .join(";");
-
-  const row1 = (skillIcons.row1 || []).join(",");
-  const row2 = (skillIcons.row2 || []).join(",");
-  const skillIconsBlock =
-    row1 && row2
-      ? `<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=${row1}&amp;theme=dark&amp;perline=9" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=${row1}&amp;theme=light&amp;perline=9" />
-    <img alt="Core Languages &amp; Frameworks" src="https://skillicons.dev/icons?i=${row1}&amp;theme=dark&amp;perline=9" />
-  </picture>
-  <br />
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=${row2}&amp;theme=dark&amp;perline=9" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=${row2}&amp;theme=light&amp;perline=9" />
-    <img alt="Data, Security &amp; Infrastructure" src="https://skillicons.dev/icons?i=${row2}&amp;theme=dark&amp;perline=9" />
-  </picture>
-</p>`
-      : "";
-
   const liveBase = `https://raw.githubusercontent.com/${user}/${user}/output`;
 
   return `<a id="top"></a>
@@ -739,30 +714,26 @@ function renderReadme(lang) {
 
   <br />
 
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=17&amp;pause=1400&amp;color=36C2D6&amp;center=true&amp;vCenter=true&amp;width=680&amp;height=34&amp;lines=${typingLines}" />
-    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=17&amp;pause=1400&amp;color=0B6B7A&amp;center=true&amp;vCenter=true&amp;width=680&amp;height=34&amp;lines=${typingLines}" />
-    <img alt="${isEs ? profile.roleEs : profile.role}" src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=17&amp;pause=1400&amp;color=36C2D6&amp;center=true&amp;vCenter=true&amp;width=680&amp;height=34&amp;lines=${typingLines}" />
-  </picture>
+  <p>
+    <sub><strong>${esc(isEs ? profile.roleEs : profile.role)}</strong> — ${esc(isEs ? "Plataformas de IA, Gateways Reactivos, AppSec Air-Gapped e Interfaces Local-First." : "AI Platforms, Reactive API Gateways, Air-Gapped AppSec & Local-First Editorial Interfaces.")}</sub>
+  </p>
 
   <p>${langToggle}</p>
 
   <p>
     <a href="https://github.com/${user}/${user}/actions/workflows/verify.yml"><img src="https://github.com/${user}/${user}/actions/workflows/verify.yml/badge.svg" alt="Verify Profile CI" /></a>
     <a href="https://github.com/${user}/${user}/actions/workflows/dynamic-assets.yml"><img src="https://github.com/${user}/${user}/actions/workflows/dynamic-assets.yml/badge.svg" alt="Dynamic Assets" /></a>
-    <img src="https://komarev.com/ghpvc/?username=${user}&amp;label=Visitors&amp;color=0B6B7A&amp;style=flat-square" alt="Profile Visitors" />
-    <img src="https://img.shields.io/badge/Systems-${featured.length}%20Shipped-0B6B7A?style=flat-square" alt="Systems Shipped" />
-    <img src="https://img.shields.io/badge/${isEs ? "Disponible-Freelance" : "Available-Freelance"}-157A46?style=flat-square" alt="Availability" />
-    <img src="https://img.shields.io/badge/Standard-Zero--Trust%20%C2%B7%20WCAG%20AA-157A46?style=flat-square" alt="Engineering Standards" />
+    <img src="https://img.shields.io/badge/Systems-0${featured.length}%20Shipped-161B24?style=flat-square&amp;labelColor=0D0F14" alt="Systems Shipped" />
+    <img src="https://img.shields.io/badge/${isEs ? "Disponible-Freelance" : "Available-Freelance"}-1F4E54?style=flat-square&amp;labelColor=0D0F14" alt="Availability" />
+    <img src="https://komarev.com/ghpvc/?username=${user}&amp;label=Visitors&amp;color=1F4E54&amp;style=flat-square" alt="Profile Visitors" />
   </p>
 
   <p>
-    <a href="#about"><strong>01 Terminal</strong></a> ·
+    <a href="#about"><strong>${isEs ? "01 Resumen" : "01 Overview"}</strong></a> ·
     <a href="#systems"><strong>${isEs ? "02 Sistemas" : "02 Systems"}</strong></a> ·
     <a href="#architecture"><strong>${isEs ? "03 Arquitectura" : "03 Architecture"}</strong></a> ·
-    <a href="#telemetry"><strong>${isEs ? "04 Telemetría" : "04 Telemetry"}</strong></a> ·
-    <a href="#principles"><strong>${isEs ? "05 Principios &amp; Lounge" : "05 Principles &amp; Lounge"}</strong></a> ·
-    <a href="https://j0zzue.github.io/#lab"><strong>✦ ${isEs ? "Lab en Vivo" : "Live Lab"}</strong></a>
+    <a href="#telemetry"><strong>${isEs ? "04 Stack y Telemetría" : "04 Stack &amp; Telemetry"}</strong></a> ·
+    <a href="https://j0zzue.github.io/#studio"><strong>✦ ${isEs ? "Estudio Interactivo ↗" : "Interactive Studio ↗"}</strong></a>
   </p>
 </div>
 
@@ -773,7 +744,7 @@ function renderReadme(lang) {
 </picture>
 
 <a id="about"></a>
-${sectionPic("01", lang, isEs ? "Identidad y Terminal" : "Identity & Live Terminal")}
+${sectionPic("01", lang, isEs ? "Resumen y Terminal" : "Overview & Live Terminal")}
 
 <p align="center">
   <picture>
@@ -786,14 +757,14 @@ ${sectionPic("01", lang, isEs ? "Identidad y Terminal" : "Identity & Live Termin
 <br />
 
 <a id="systems"></a>
-${sectionPic("02", lang, isEs ? "Sistemas Destacados" : "Featured Systems")}
+${sectionPic("02", lang, isEs ? "Sistemas Seleccionados" : "Selected Systems")}
 
 ${renderProjectBentoGrid(lang)}
 
 <br />
 
 <details>
-<summary><strong>▶ ${isEs ? "Ver demostraciones en vivo y pruebas reales (4 grabaciones lossless 1440×900)" : "Watch live system executions &amp; real tests (4 lossless 1440×900 recordings)"}</strong></summary>
+<summary><strong>▶ ${isEs ? "Ver grabaciones en vivo 1440×900 lossless (4 sistemas)" : "Watch 1440×900 lossless studio recordings (4 systems)"}</strong></summary>
 
 <br />
 
@@ -828,19 +799,8 @@ ${renderProjectBentoGrid(lang)}
 
 <br />
 
-<details>
-<summary><strong>${isEs ? "Explorar fichas de arquitectura completas (4 sistemas)" : "Expand architecture deep-dives (4 systems)"}</strong></summary>
-
-<br />
-
-${renderDeepDives(lang)}
-
-</details>
-
-<br />
-
 <a id="architecture"></a>
-${sectionPic("03", lang, isEs ? "Arquitectura y ADRs" : "Systems Architecture & ADRs")}
+${sectionPic("03", lang, isEs ? "Arquitectura y SLOs Medidos" : "Architecture & Measured SLOs")}
 
 <p align="center">
   <picture>
@@ -863,28 +823,15 @@ ${renderArchitectureNotes(lang)}
 <br />
 
 <a id="telemetry"></a>
-${sectionPic("04", lang, isEs ? "Stack, Telemetría y Skyline 3D" : "Stack, Telemetry & 3D Skyline")}
-
-${skillIconsBlock}
+${sectionPic("04", lang, isEs ? "Stack, Telemetría y Bóveda" : "Stack, Telemetry & Vault")}
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg" />
-    <img alt="Engineering Stack &amp; Capabilities" src="assets/stack-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stack${suffix}-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/stack${suffix}-light.svg" />
+    <img alt="${isEs ? "Stack multi-runtime y herramientas" : "Multi-runtime stack and tooling"}" src="assets/stack${suffix}-dark.svg" width="100%" />
   </picture>
 </p>
-
-<details>
-<summary><strong>${isEs ? "Ver matriz completa de tecnologías (Shields.io)" : "Expand full technology badge matrix (Shields.io)"}</strong></summary>
-
-<br />
-
-${renderTechMatrix(lang)}
-
-</details>
-
-<br />
 
 <p align="center">
   <picture>
@@ -896,37 +843,22 @@ ${renderTechMatrix(lang)}
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="${liveBase}/profile-3d-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="${liveBase}/profile-3d-light.svg" />
-    <img alt="${user} 3D Isometric Contribution Skyline" src="${liveBase}/profile-3d-dark.svg" width="100%" />
-  </picture>
-</p>
-
-<br />
-
-<a id="principles"></a>
-${sectionPic("05", lang, isEs ? "Principios y Playground" : "Engineering Principles & Playground")}
-
-<p align="center">
-  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/principles${suffix}-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/principles${suffix}-light.svg" />
     <img alt="${isEs ? "Principios de Ingeniería" : "Engineering Principles"}" src="assets/principles${suffix}-dark.svg" width="100%" />
   </picture>
 </p>
 
-<br />
-
 <details>
-<summary><strong>✦ ${isEs ? "Playground: Órbita de repos, Pins en vivo, Contribution Snake, Dev Lounge y Chiste" : "Playground: Repo Orbit, Live Pins, Contribution Snake, Dev Lounge &amp; Joke"}</strong></summary>
+<summary><strong>✦ ${isEs ? "Bóveda Interactiva: Skyline 3D, Repo Pins, Órbita, Snake y Dev Lounge" : "Interactive Vault: 3D Skyline, Live Repo Pins, Orbit, Snake &amp; Dev Lounge"}</strong></summary>
 
 <br />
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/repo-orbit${suffix}-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/repo-orbit${suffix}-light.svg" />
-    <img alt="Repository Solar System Orbit" src="assets/repo-orbit${suffix}-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="${liveBase}/profile-3d-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="${liveBase}/profile-3d-light.svg" />
+    <img alt="${user} 3D Isometric Contribution Skyline" src="${liveBase}/profile-3d-dark.svg" width="100%" />
   </picture>
 </p>
 
@@ -938,6 +870,14 @@ ${sectionPic("05", lang, isEs ? "Principios y Playground" : "Engineering Princip
   </picture>
   <br />
   <sub><a href="https://github.com/J0ZZUE/aether"><strong>aether</strong></a> · <a href="https://github.com/J0ZZUE/apiforge"><strong>apiforge</strong></a> · <a href="https://github.com/J0ZZUE/devvault"><strong>devvault</strong></a></sub>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/repo-orbit${suffix}-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/repo-orbit${suffix}-light.svg" />
+    <img alt="Repository Solar System Orbit" src="assets/repo-orbit${suffix}-dark.svg" width="100%" />
+  </picture>
 </p>
 
 <p align="center">
@@ -979,13 +919,7 @@ ${renderConnectBar(lang)}
     <img alt="${user} Footer" src="assets/footer-dark.svg" width="100%" />
   </picture>
   <br />
-  <sub><a href="#top">↑ ${isEs ? "Volver arriba" : "Back to top"}</a> · ${isEs ? "Para agregar futuros proyectos:" : "To add a future project:"} <a href="data/projects.json"><code>data/projects.json</code></a> → <code>npm run render &amp;&amp; npm run generate</code></sub>
-  <br /><br />
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=waving&amp;section=footer&amp;height=86&amp;color=0:090C12,55:0B6B7A,100:36C2D6" />
-    <source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=waving&amp;section=footer&amp;height=86&amp;color=0:F9F8F4,55:5BBAD0,100:0B6B7A" />
-    <img alt="" src="https://capsule-render.vercel.app/api?type=waving&amp;section=footer&amp;height=86&amp;color=0:090C12,55:0B6B7A,100:36C2D6" width="100%" />
-  </picture>
+  <sub><a href="#top">↑ ${isEs ? "Volver arriba" : "Back to top"}</a> · <a href="data/projects.json"><code>data/projects.json</code></a> → <code>npm run render &amp;&amp; npm run generate</code></sub>
 </div>
 `;
 }
@@ -1013,8 +947,10 @@ const outputs = new Map([
   ["assets/repo-orbit-light.svg", renderRepoOrbit("light", "en")],
   ["assets/repo-orbit-es-dark.svg", renderRepoOrbit("dark", "es")],
   ["assets/repo-orbit-es-light.svg", renderRepoOrbit("light", "es")],
-  ["assets/stack-dark.svg", renderStack("dark")],
-  ["assets/stack-light.svg", renderStack("light")],
+  ["assets/stack-dark.svg", renderStack("dark", "en")],
+  ["assets/stack-light.svg", renderStack("light", "en")],
+  ["assets/stack-es-dark.svg", renderStack("dark", "es")],
+  ["assets/stack-es-light.svg", renderStack("light", "es")],
   ["assets/principles-dark.svg", renderPrinciples("dark", "en")],
   ["assets/principles-light.svg", renderPrinciples("light", "en")],
   ["assets/principles-es-dark.svg", renderPrinciples("dark", "es")],
