@@ -274,46 +274,64 @@ function buildCardHtml(p, mode) {
       display: flex; flex-direction: column;
     }
     .accent-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, ${accent}, transparent 75%); z-index: 3; }
-    .media { position: relative; height: 192px; overflow: hidden; background: ${elev}; border-bottom: 1px solid ${border}; }
+    .media { position: relative; height: 196px; overflow: hidden; background: ${elev}; border-bottom: 1px solid ${border}; display: flex; flex-direction: column; }
+    .media-bar {
+      height: 30px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 12px; background: ${elev}; border-bottom: 1px solid ${border};
+    }
+    .bar-left { display: flex; align-items: center; gap: 10px; }
+    .win-dots { display: flex; align-items: center; gap: 5px; }
+    .win-dots span { width: 7px; height: 7px; border-radius: 999px; background: ${isDark ? "rgba(255,255,255,0.18)" : "rgba(20,23,26,0.18)"}; }
+    .bar-slug { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 600; color: ${muted}; letter-spacing: 0.04em; }
+    .shot-wrap { position: relative; flex: 1; overflow: hidden; background: ${card}; }
     .shot { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; }
     .shot-fallback { width: 100%; height: 100%; }
-    .media-fade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 54%, ${card} 100%); pointer-events: none; }
-    .top-badges { position: absolute; top: 14px; right: 14px; display: flex; gap: 7px; z-index: 2; }
+    .media-fade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 70%, ${card} 100%); pointer-events: none; }
+    .top-badges { display: flex; align-items: center; gap: 6px; }
     .action-pill {
-      position: absolute; bottom: 10px; right: 14px; z-index: 2;
-      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em;
-      padding: 4px 10px; border-radius: 999px;
-      background: ${isDark ? "rgba(9,12,18,0.84)" : "rgba(255,255,255,0.92)"};
-      border: 1px solid ${border}; color: ${p.visibility === "public" ? accent : muted};
+      margin-left: auto;
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.05em;
+      padding: 3px 9px; border-radius: 999px;
+      background: ${isDark ? "rgba(255,255,255,0.04)" : "rgba(20,23,26,0.04)"};
+      border: 1px solid ${p.visibility === "public" ? accent + "66" : border};
+      color: ${p.visibility === "public" ? accent : muted};
+      white-space: nowrap;
     }
     .badge-ver, .badge-vis {
-      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
-      padding: 4px 10px; border-radius: 999px; border: 1px solid ${border};
-      background: ${isDark ? "rgba(9,12,18,0.84)" : "rgba(255,255,255,0.92)"};
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px; border: 1px solid ${border};
+      background: ${isDark ? "rgba(9,12,18,0.8)" : "rgba(255,255,255,0.92)"};
       color: ${sub};
     }
-    .body { flex: 1; padding: 14px 24px 18px; display: flex; flex-direction: column; gap: 6px; }
+    .body { flex: 1; padding: 12px 22px 16px; display: flex; flex-direction: column; gap: 5px; }
     .domain { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: ${accent}; }
-    .title { font-size: 26px; font-weight: 800; letter-spacing: -0.025em; color: ${text}; line-height: 1.08; }
+    .title { font-size: 25px; font-weight: 800; letter-spacing: -0.025em; color: ${text}; line-height: 1.08; }
     .summary { font-size: 13px; line-height: 1.44; color: ${muted}; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .metric { margin-top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: ${accent}; }
-    .tags { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px; }
+    .tags { margin-top: auto; display: flex; align-items: center; gap: 6px; padding-top: 6px; }
     .tag {
-      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 600;
       color: ${sub}; background: ${elev}; border: 1px solid ${border};
-      padding: 3px 9px; border-radius: 6px;
+      padding: 3px 8px; border-radius: 6px; white-space: nowrap;
     }
   </style></head><body>
     <div class="wrap">
       <div class="card">
         <div class="accent-bar"></div>
         <div class="media">
-          ${preview}
-          <div class="media-fade"></div>
-          <span class="action-pill">${actionLabel}</span>
-          <div class="top-badges">
-            <span class="badge-ver">${esc(p.version)}</span>
-            <span class="badge-vis" style="color:${visColor};border-color:${visColor}77;">${visLabel}</span>
+          <div class="media-bar">
+            <div class="bar-left">
+              <div class="win-dots"><span></span><span></span><span></span></div>
+              <span class="bar-slug">${esc(p.id)}.workspace</span>
+            </div>
+            <div class="top-badges">
+              <span class="badge-ver">${esc(p.version)}</span>
+              <span class="badge-vis" style="color:${visColor};border-color:${visColor}77;">${visLabel}</span>
+            </div>
+          </div>
+          <div class="shot-wrap">
+            ${preview}
+            <div class="media-fade"></div>
           </div>
         </div>
         <div class="body">
@@ -321,7 +339,7 @@ function buildCardHtml(p, mode) {
           <div class="title">${esc(p.name)}</div>
           <div class="summary">${esc(p.summary)}</div>
           <div class="metric">◆ ${esc(p.metric)}</div>
-          <div class="tags">${(p.stack || []).slice(0, 5).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+          <div class="tags">${(p.stack || []).slice(0, 4).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}<span class="action-pill">${actionLabel}</span></div>
         </div>
       </div>
     </div>

@@ -794,34 +794,106 @@ function renderDevLoungeSvg(mode, lang, metrics) {
 const metrics = await fetchLiveMetrics();
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
+function wrapTwoLines(str, maxLen = 48) {
+  const clean = String(str || "").trim();
+  if (clean.length <= maxLen) return [clean, ""];
+  let cut = clean.lastIndexOf(" ", maxLen);
+  if (cut < Math.floor(maxLen * 0.5)) cut = maxLen;
+  const line1 = clean.slice(0, cut).trim();
+  const rest = clean.slice(cut).trim();
+  return [line1, truncate(rest, maxLen)];
+}
+
 function renderRepoPinsSvg(mode, lang, metrics) {
   const c = PALETTE[mode];
   const isEs = lang === "es";
   const pins = (metrics.repoPins && metrics.repoPins.length ? metrics.repoPins : buildFallbackMetrics().repoPins).slice(0, 3);
+  const accentMap = {
+    aether: c.accent,
+    apiforge: mode === "dark" ? "#60A5FA" : "#1D4ED8",
+    devvault: c.violet,
+  };
+  const sloMap = {
+    aether: "15.4 ms SSE",
+    apiforge: "8.4 ms p95",
+    devvault: "4 SHA-256",
+  };
 
   const cards = pins
     .map((p, i) => {
       const x = 24 + i * 416;
-      const desc = truncate(p.description || "", 62);
+      const key = String(p.name || "").toLowerCase();
+      const cardAccent = accentMap[key] || c.accent;
+      const slo = sloMap[key] || "CI PASS";
+      const [line1, line2] = wrapTwoLines(p.description || "", 48);
       return `
-  <g transform="translate(${x}, 24)">
-    <rect width="400" height="136" rx="16" fill="${c.card}" stroke="${c.border}" stroke-width="1.2"/>
-    <rect x="0" y="0" width="400" height="3" rx="1.5" fill="${c.accent}"/>
-    <circle cx="24" cy="30" r="4.5" fill="${c.accent}"/>
+  <g transform="translate(${x}, 22)">
+    <rect width="400" height="152" rx="16" fill="${c.card}" stroke="${c.border}" stroke-width="1.2"/>
+    <rect x="0" y="0" width="400" height="3" rx="1.5" fill="${cardAccent}"/>
+    <circle cx="24" cy="30" r="4.5" fill="${cardAccent}"/>
     <text x="38" y="34" font-family="${FONT_MONO}" font-size="14" font-weight="700" fill="${c.text}">${esc(p.name)}</text>
     ${p.tag ? `<rect x="322" y="18" width="58" height="22" rx="7" fill="${c.elev}" stroke="${c.border}" stroke-width="1"/><text x="351" y="33" text-anchor="middle" font-family="${FONT_MONO}" font-size="10" font-weight="700" fill="${c.sub}">${esc(p.tag)}</text>` : ""}
-    <text x="20" y="64" font-family="${FONT_SANS}" font-size="12" fill="${c.sub}">${esc(desc)}</text>
-    <line x1="20" y1="88" x2="380" y2="88" stroke="${c.border}" stroke-width="1"/>
-    <circle cx="26" cy="112" r="4.5" fill="${esc(p.langColor || c.muted)}"/>
-    <text x="38" y="116" font-family="${FONT_MONO}" font-size="11" font-weight="600" fill="${c.muted}">${esc(p.lang || "Code")}</text>
-    <text x="380" y="116" text-anchor="end" font-family="${FONT_MONO}" font-size="11" font-weight="700" fill="${c.text}">★ ${p.stars}  ·  ⑂ ${p.forks}  ·  ${isEs ? "Público" : "Public"}</text>
+    <text x="20" y="64" font-family="${FONT_SANS}" font-size="12.2" fill="${c.sub}">${esc(line1)}</text>
+    ${line2 ? `<text x="20" y="83" font-family="${FONT_SANS}" font-size="12.2" fill="${c.muted}">${esc(line2)}</text>` : ""}
+    <line x1="20" y1="104" x2="380" y2="104" stroke="${c.border}" stroke-width="1"/>
+    <circle cx="26" cy="128" r="4.5" fill="${esc(p.langColor || c.muted)}"/>
+    <text x="38" y="132" font-family="${FONT_MONO}" font-size="10.8" font-weight="600" fill="${c.muted}">${esc(p.lang || "Code")}</text>
+    <rect x="132" y="117" width="84" height="22" rx="6" fill="${c.elev}" stroke="${cardAccent}" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="174" y="131.5" text-anchor="middle" font-family="${FONT_MONO}" font-size="9.5" font-weight="700" fill="${cardAccent}">${esc(slo)}</text>
+    <text x="380" y="132" text-anchor="end" font-family="${FONT_MONO}" font-size="10.8" font-weight="700" fill="${c.text}">★ ${p.stars} · ${isEs ? "Púb" : "Pub"}</text>
   </g>`;
     })
     .join("");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 184" width="1280" height="184" role="img" aria-label="${isEs ? "Repositorios públicos destacados" : "Featured public repositories"}">
-  <rect width="1280" height="184" rx="22" fill="${c.bg}" stroke="${c.border}" stroke-width="1.5"/>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 196" width="1280" height="196" role="img" aria-label="${isEs ? "Repositorios públicos destacados" : "Featured public repositories"}">
+  <rect width="1280" height="196" rx="22" fill="${c.bg}" stroke="${c.border}" stroke-width="1.5"/>
   ${cards}
+</svg>
+`;
+}
+
+const SYSTEMS_QUIPS = [
+  {
+    qEn: "Why do distributed systems engineers always order two espressos?",
+    aEn: "At-least-once delivery — idempotency handles the jitter.",
+    qEs: "¿Por qué los ingenieros de sistemas distribuidos siempre piden dos espressos?",
+    aEs: "Entrega al-menos-una-vez: la idempotencia absorbe la cafeína extra.",
+  },
+  {
+    qEn: "There are only two hard problems in computer science:",
+    aEn: "Cache invalidation, naming things, and off-by-one errors.",
+    qEs: "Solo existen dos problemas difíciles en ciencias de la computación:",
+    aEs: "Invalidación de caché, nombrar cosas y errores de +1.",
+  },
+  {
+    qEn: "How do you know a security policy is truly default-deny?",
+    aEn: "When the first demo accidentally blocks itself and logs it cleanly.",
+    qEs: "¿Cómo sabes que una política de seguridad es realmente default-deny?",
+    aEs: "Cuando el primer demo se bloquea a sí mismo y deja la traza en auditoría.",
+  },
+  {
+    qEn: "Why did the database migrate from a local script to FORCE RLS?",
+    aEn: "Because 'we remembered the WHERE clause' is not an isolation boundary.",
+    qEs: "¿Por qué la base de datos pasó de filtros en app a FORCE RLS?",
+    aEs: "Porque «sí pusimos el WHERE» no es una frontera de aislamiento real.",
+  },
+];
+
+function renderDevQuoteSvg(mode, lang) {
+  const c = PALETTE[mode];
+  const isEs = lang === "es";
+  const slot = Math.floor(Date.now() / (6 * 3600 * 1000)) % SYSTEMS_QUIPS.length;
+  const quip = SYSTEMS_QUIPS[slot];
+  const q = isEs ? quip.qEs : quip.qEn;
+  const a = isEs ? quip.aEs : quip.aEn;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 128" width="1280" height="128" role="img" aria-label="${esc(q)}">
+  <rect width="1280" height="128" rx="20" fill="${c.bg}" stroke="${c.border}" stroke-width="1.5"/>
+  <rect x="28" y="0" width="76" height="3" rx="1.5" fill="${c.accent}"/>
+  <circle cx="38" cy="30" r="3.5" fill="${c.ok}"/>
+  <text x="50" y="34" font-family="${FONT_MONO}" font-size="10" font-weight="700" letter-spacing="1.2" fill="${c.accent}">${isEs ? "HUMOR DE SISTEMAS · ROTACIÓN AUTO 6H" : "SYSTEMS WIT · AUTO-ROTATED EVERY 6H"}</text>
+  <text x="1252" y="34" text-anchor="end" font-family="${FONT_MONO}" font-size="10" fill="${c.muted}">#${String(slot + 1).padStart(2, "0")} / ${String(SYSTEMS_QUIPS.length).padStart(2, "0")}</text>
+  <text x="28" y="68" font-family="${FONT_SANS}" font-size="16" font-weight="700" fill="${c.text}">${esc(q)}</text>
+  <text x="28" y="96" font-family="${FONT_MONO}" font-size="13" fill="${c.sub}">→ ${esc(a)}</text>
 </svg>
 `;
 }
@@ -843,6 +915,10 @@ const files = [
   ["repo-pins-light.svg", renderRepoPinsSvg("light", "en", metrics)],
   ["repo-pins-es-dark.svg", renderRepoPinsSvg("dark", "es", metrics)],
   ["repo-pins-es-light.svg", renderRepoPinsSvg("light", "es", metrics)],
+  ["dev-quote-dark.svg", renderDevQuoteSvg("dark", "en")],
+  ["dev-quote-light.svg", renderDevQuoteSvg("light", "en")],
+  ["dev-quote-es-dark.svg", renderDevQuoteSvg("dark", "es")],
+  ["dev-quote-es-light.svg", renderDevQuoteSvg("light", "es")],
 ];
 
 for (const [name, content] of files) {

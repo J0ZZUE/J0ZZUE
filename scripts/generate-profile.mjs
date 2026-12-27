@@ -922,9 +922,9 @@ ${sectionPic("05", lang, isEs ? "Principios y Playground" : "Engineering Princip
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-jokes.vercel.app/api?bgColor=%23090C12&amp;borderColor=%23222A38&amp;qColor=%2336C2D6&amp;aColor=%23CBD5E1&amp;textColor=%23CBD5E1" />
-    <source media="(prefers-color-scheme: light)" srcset="https://readme-jokes.vercel.app/api?bgColor=%23F9F8F4&amp;borderColor=%23DDDCD4&amp;qColor=%230B6B7A&amp;aColor=%23334155&amp;textColor=%23334155" />
-    <img alt="Daily Developer Joke" src="https://readme-jokes.vercel.app/api?bgColor=%23090C12&amp;borderColor=%23222A38&amp;qColor=%2336C2D6&amp;aColor=%23CBD5E1&amp;textColor=%23CBD5E1" />
+    <source media="(prefers-color-scheme: dark)" srcset="${liveBase}/dev-quote${suffix}-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="${liveBase}/dev-quote${suffix}-light.svg" />
+    <img alt="${isEs ? "Cita de ingeniería de sistemas" : "Systems engineering quote"}" src="${liveBase}/dev-quote${suffix}-dark.svg" width="100%" />
   </picture>
 </p>
 
