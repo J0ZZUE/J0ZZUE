@@ -212,6 +212,88 @@ function renderEcosystem(mode, lang) {
 `;
 }
 
+function renderBenchmarks(mode, lang) {
+  const c = PALETTE[mode];
+  const isEs = lang === "es";
+  const items = [
+    {
+      name: "Aether",
+      ver: "v0.2.0",
+      badge: "15.4 ms SSE",
+      detail: isEs ? "p95 5.6 ms · 22/22 pytest · RAG híbrido" : "p95 5.6 ms · 22/22 pytest · Hybrid RAG",
+      pct: 92,
+      col: c.accent,
+    },
+    {
+      name: "APIForge",
+      ver: "v1.0.0",
+      badge: "8.4 ms p95",
+      detail: isEs ? "PG18 FORCE RLS · 5/5 Maven · 7/7 Vitest" : "PG18 FORCE RLS · 5/5 Maven · 7/7 Vitest",
+      pct: 88,
+      col: mode === "dark" ? "#60A5FA" : "#1D4ED8",
+    },
+    {
+      name: "DevVault",
+      ver: "v1.0.0",
+      badge: "4 SHA-256",
+      detail: isEs ? "Air-gap · gin 8.1s · bloqueo symlink zod" : "Air-gap · gin 8.1s · zod symlink guard",
+      pct: 94,
+      col: c.violet,
+    },
+    {
+      name: "Folio",
+      ver: "v1.0.0",
+      badge: isEs ? "0 B subidos" : "0 B upload",
+      detail: isEs ? "20+ formatos · 53/53 Vitest · Privado" : "20+ formats · 53/53 Vitest · Private",
+      pct: 100,
+      col: c.coral,
+    },
+  ];
+
+  const cards = items
+    .map((it, i) => {
+      const colIdx = i % 2;
+      const rowIdx = Math.floor(i / 2);
+      const x = 28 + colIdx * 622;
+      const y = 78 + rowIdx * 96;
+      const barW = 554;
+      const fillW = Math.round((it.pct / 100) * barW);
+      return `
+  <g transform="translate(${x}, ${y})">
+    <rect width="602" height="80" rx="14" fill="${c.card}" stroke="${c.border}" stroke-width="1.2"/>
+    <rect x="0" y="18" width="3" height="44" rx="1.5" fill="${it.col}"/>
+    <text x="20" y="30" font-family="${FONT_SANS}" font-size="14" font-weight="700" fill="${c.text}">${esc(it.name)}</text>
+    <rect x="92" y="16" width="52" height="19" rx="6" fill="${c.elev}" stroke="${c.border}" stroke-width="1"/>
+    <text x="118" y="29" text-anchor="middle" font-family="${FONT_MONO}" font-size="9.5" font-weight="700" fill="${c.sub}">${esc(it.ver)}</text>
+    <text x="580" y="30" text-anchor="end" font-family="${FONT_MONO}" font-size="11.5" font-weight="700" fill="${it.col}">${esc(it.badge)}</text>
+    <text x="20" y="49" font-family="${FONT_MONO}" font-size="10.2" fill="${c.muted}">${esc(it.detail)}</text>
+    <rect x="20" y="60" width="${barW}" height="6" rx="3" fill="${c.elev}"/>
+    <rect class="bar" style="animation-delay:${(i * 0.1).toFixed(2)}s" x="20" y="60" width="${fillW}" height="6" rx="3" fill="${it.col}"/>
+  </g>`;
+    })
+    .join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 286" width="1280" height="286" role="img" aria-label="${isEs ? "Comparativa de SLOs y telemetría cruzada" : "Cross-system SLO and telemetry matrix"}">
+  <style>
+    @keyframes barIn { from { transform: scaleX(0.15); opacity: 0.4; } to { transform: scaleX(1); opacity: 1; } }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .bar { transform-box: fill-box; transform-origin: left center; animation: barIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .pulse { animation: pulseDot 2.2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .bar, .pulse { animation: none; transform: none; opacity: 1; }
+    }
+  </style>
+  <rect width="1280" height="286" rx="22" fill="${c.bg}" stroke="${c.border}" stroke-width="1.5"/>
+  <rect x="28" y="0" width="84" height="3" rx="1.5" fill="${c.accent}"/>
+  <circle class="pulse" cx="38" cy="34" r="4" fill="${c.ok}"/>
+  <text x="50" y="38" font-family="${FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1.3" fill="${c.accent}">${isEs ? "TELEMETRÍA CRUZADA · SLOS Y SEGURIDAD ZERO-TRUST" : "CROSS-SYSTEM TELEMETRY · SLOS &amp; ZERO-TRUST GUARDS"}</text>
+  <text x="28" y="60" font-family="${FONT_SANS}" font-size="15.5" font-weight="800" fill="${c.text}">${isEs ? "Evidencia medida en los 4 sistemas desplegados" : "Measured evidence across all 4 shipped systems"}</text>
+  <text x="1252" y="38" text-anchor="end" font-family="${FONT_MONO}" font-size="10.5" font-weight="700" fill="${c.muted}">${isEs ? "VERIFICADO EN CI" : "CI VERIFIED"}</text>
+  ${cards}
+</svg>
+`;
+}
+
 function stackGlyph(idx, color) {
   if (idx === 0) {
     return `<g transform="translate(254, 22)" stroke="${color}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="18" height="6" rx="2"/><rect x="2" y="12" width="18" height="6" rx="2"/><circle cx="6" cy="5" r="0.8" fill="${color}"/><circle cx="6" cy="15" r="0.8" fill="${color}"/></g>`;
@@ -679,7 +761,8 @@ function renderReadme(lang) {
     <a href="#systems"><strong>${isEs ? "02 Sistemas" : "02 Systems"}</strong></a> ·
     <a href="#architecture"><strong>${isEs ? "03 Arquitectura" : "03 Architecture"}</strong></a> ·
     <a href="#telemetry"><strong>${isEs ? "04 Telemetría" : "04 Telemetry"}</strong></a> ·
-    <a href="#principles"><strong>${isEs ? "05 Principios &amp; Lounge" : "05 Principles &amp; Lounge"}</strong></a>
+    <a href="#principles"><strong>${isEs ? "05 Principios &amp; Lounge" : "05 Principles &amp; Lounge"}</strong></a> ·
+    <a href="https://j0zzue.github.io/#lab"><strong>✦ ${isEs ? "Lab en Vivo" : "Live Lab"}</strong></a>
   </p>
 </div>
 
@@ -728,6 +811,14 @@ ${sectionPic("03", lang, isEs ? "Arquitectura y ADRs" : "Systems Architecture & 
     <source media="(prefers-color-scheme: dark)" srcset="assets/ecosystem${suffix}-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/ecosystem${suffix}-light.svg" />
     <img alt="Systems Architecture Blueprint" src="assets/ecosystem${suffix}-dark.svg" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/benchmarks${suffix}-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/benchmarks${suffix}-light.svg" />
+    <img alt="${isEs ? "Comparativa de SLOs y telemetría cruzada" : "Cross-system SLO and telemetry matrix"}" src="assets/benchmarks${suffix}-dark.svg" width="100%" />
   </picture>
 </p>
 
@@ -803,25 +894,15 @@ ${sectionPic("05", lang, isEs ? "Principios y Playground" : "Engineering Princip
   </picture>
 </p>
 
-<table width="100%">
-  <tr>
-    ${featured
-      .filter((p) => p.visibility === "public" && p.repo)
-      .slice(0, 3)
-      .map(
-        (p) => `<td width="33%" align="center">
-      <a href="https://github.com/${p.repo}">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=${user}&amp;repo=${p.id}&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" />
-          <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=${user}&amp;repo=${p.id}&amp;bg_color=F9F8F4&amp;border_color=DDDCD4&amp;title_color=0B6B7A&amp;icon_color=157A46&amp;text_color=334155&amp;border_radius=12" />
-          <img alt="${p.name} Live Pin" src="https://github-readme-stats.vercel.app/api/pin/?username=${user}&amp;repo=${p.id}&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" width="100%" />
-        </picture>
-      </a>
-    </td>`
-      )
-      .join("\n    ")}
-  </tr>
-</table>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="${liveBase}/repo-pins${suffix}-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="${liveBase}/repo-pins${suffix}-light.svg" />
+    <img alt="${isEs ? "Tarjetas en vivo de repositorios públicos" : "Live public repository cards"}" src="${liveBase}/repo-pins${suffix}-dark.svg" width="100%" />
+  </picture>
+  <br />
+  <sub><a href="https://github.com/J0ZZUE/aether"><strong>aether</strong></a> · <a href="https://github.com/J0ZZUE/apiforge"><strong>apiforge</strong></a> · <a href="https://github.com/J0ZZUE/devvault"><strong>devvault</strong></a></sub>
+</p>
 
 <p align="center">
   <picture>
@@ -887,6 +968,10 @@ const outputs = new Map([
   ["assets/ecosystem-light.svg", renderEcosystem("light", "en")],
   ["assets/ecosystem-es-dark.svg", renderEcosystem("dark", "es")],
   ["assets/ecosystem-es-light.svg", renderEcosystem("light", "es")],
+  ["assets/benchmarks-dark.svg", renderBenchmarks("dark", "en")],
+  ["assets/benchmarks-light.svg", renderBenchmarks("light", "en")],
+  ["assets/benchmarks-es-dark.svg", renderBenchmarks("dark", "es")],
+  ["assets/benchmarks-es-light.svg", renderBenchmarks("light", "es")],
   ["assets/repo-orbit-dark.svg", renderRepoOrbit("dark", "en")],
   ["assets/repo-orbit-light.svg", renderRepoOrbit("light", "en")],
   ["assets/repo-orbit-es-dark.svg", renderRepoOrbit("dark", "es")],

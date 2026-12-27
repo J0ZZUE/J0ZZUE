@@ -30,7 +30,8 @@
     <a href="#systems"><strong>02 Sistemas</strong></a> ·
     <a href="#architecture"><strong>03 Arquitectura</strong></a> ·
     <a href="#telemetry"><strong>04 Telemetría</strong></a> ·
-    <a href="#principles"><strong>05 Principios &amp; Lounge</strong></a>
+    <a href="#principles"><strong>05 Principios &amp; Lounge</strong></a> ·
+    <a href="https://j0zzue.github.io/#lab"><strong>✦ Lab en Vivo</strong></a>
   </p>
 </div>
 
@@ -197,6 +198,14 @@
   </picture>
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/benchmarks-es-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/benchmarks-es-light.svg" />
+    <img alt="Comparativa de SLOs y telemetría cruzada" src="assets/benchmarks-es-dark.svg" width="100%" />
+  </picture>
+</p>
+
 <details>
 <summary><strong>Decisiones de arquitectura y benchmarks verificados (4 notas)</strong></summary>
 
@@ -304,37 +313,15 @@
   </picture>
 </p>
 
-<table width="100%">
-  <tr>
-    <td width="33%" align="center">
-      <a href="https://github.com/J0ZZUE/aether">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=aether&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" />
-          <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=aether&amp;bg_color=F9F8F4&amp;border_color=DDDCD4&amp;title_color=0B6B7A&amp;icon_color=157A46&amp;text_color=334155&amp;border_radius=12" />
-          <img alt="Aether Live Pin" src="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=aether&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" width="100%" />
-        </picture>
-      </a>
-    </td>
-    <td width="33%" align="center">
-      <a href="https://github.com/J0ZZUE/apiforge">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=apiforge&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" />
-          <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=apiforge&amp;bg_color=F9F8F4&amp;border_color=DDDCD4&amp;title_color=0B6B7A&amp;icon_color=157A46&amp;text_color=334155&amp;border_radius=12" />
-          <img alt="APIForge Live Pin" src="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=apiforge&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" width="100%" />
-        </picture>
-      </a>
-    </td>
-    <td width="33%" align="center">
-      <a href="https://github.com/J0ZZUE/devvault">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=devvault&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" />
-          <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=devvault&amp;bg_color=F9F8F4&amp;border_color=DDDCD4&amp;title_color=0B6B7A&amp;icon_color=157A46&amp;text_color=334155&amp;border_radius=12" />
-          <img alt="DevVault Live Pin" src="https://github-readme-stats.vercel.app/api/pin/?username=J0ZZUE&amp;repo=devvault&amp;bg_color=090C12&amp;border_color=222A38&amp;title_color=36C2D6&amp;icon_color=3DD68C&amp;text_color=CBD5E1&amp;border_radius=12" width="100%" />
-        </picture>
-      </a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/repo-pins-es-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/repo-pins-es-light.svg" />
+    <img alt="Tarjetas en vivo de repositorios públicos" src="https://raw.githubusercontent.com/J0ZZUE/J0ZZUE/output/repo-pins-es-dark.svg" width="100%" />
+  </picture>
+  <br />
+  <sub><a href="https://github.com/J0ZZUE/aether"><strong>aether</strong></a> · <a href="https://github.com/J0ZZUE/apiforge"><strong>apiforge</strong></a> · <a href="https://github.com/J0ZZUE/devvault"><strong>devvault</strong></a></sub>
+</p>
 
 <p align="center">
   <picture>

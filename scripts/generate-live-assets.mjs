@@ -101,6 +101,35 @@ function buildFallbackMetrics() {
     releases: featured
       .filter((p) => p.visibility === "public" && p.repo)
       .map((p) => ({ name: p.id, tag: p.version })),
+    repoPins: [
+      {
+        name: "aether",
+        description: "Modular AI platform with Hybrid RAG (pgvector HNSW + RRF) and Valkey 8 SSE cancel.",
+        stars: 1,
+        forks: 0,
+        lang: "Python",
+        langColor: "#3572A5",
+        tag: "v0.2.0",
+      },
+      {
+        name: "apiforge",
+        description: "Multi-tenant API control plane & reactive Netty gateway with PG18 FORCE RLS.",
+        stars: 1,
+        forks: 0,
+        lang: "Java",
+        langColor: "#b07219",
+        tag: "v1.0.0",
+      },
+      {
+        name: "devvault",
+        description: "Air-gapped repository intelligence, SPDX SBOM & SHA-256 Docker analyzers.",
+        stars: 1,
+        forks: 0,
+        lang: "TypeScript",
+        langColor: "#3178c6",
+        tag: "v1.0.0",
+      },
+    ],
     updatedUtc: formatUtcNow(),
   };
 }
@@ -124,8 +153,10 @@ async function fetchLiveMetrics() {
         totalCount
         nodes {
           name
+          description
           stargazerCount
           forkCount
+          primaryLanguage { name color }
           languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
             edges { size node { name color } }
           }
@@ -244,6 +275,18 @@ async function fetchLiveMetrics() {
       languages,
       weeklyPulse: last16.length ? last16 : [0, 0, 0, 1],
       releases: releases.slice(0, 4),
+      repoPins: ["aether", "apiforge", "devvault"]
+        .map((id) => repos.find((r) => r.name.toLowerCase() === id))
+        .filter(Boolean)
+        .map((r) => ({
+          name: r.name,
+          description: r.description || "",
+          stars: r.stargazerCount ?? 0,
+          forks: r.forkCount ?? 0,
+          lang: r.primaryLanguage?.name || "Code",
+          langColor: r.primaryLanguage?.color || "#8E9AAF",
+          tag: r.releases?.nodes?.[0]?.tagName || "",
+        })),
       updatedUtc: formatUtcNow(),
     };
   } catch (err) {
@@ -751,6 +794,38 @@ function renderDevLoungeSvg(mode, lang, metrics) {
 const metrics = await fetchLiveMetrics();
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
+function renderRepoPinsSvg(mode, lang, metrics) {
+  const c = PALETTE[mode];
+  const isEs = lang === "es";
+  const pins = (metrics.repoPins && metrics.repoPins.length ? metrics.repoPins : buildFallbackMetrics().repoPins).slice(0, 3);
+
+  const cards = pins
+    .map((p, i) => {
+      const x = 24 + i * 416;
+      const desc = truncate(p.description || "", 62);
+      return `
+  <g transform="translate(${x}, 24)">
+    <rect width="400" height="136" rx="16" fill="${c.card}" stroke="${c.border}" stroke-width="1.2"/>
+    <rect x="0" y="0" width="400" height="3" rx="1.5" fill="${c.accent}"/>
+    <circle cx="24" cy="30" r="4.5" fill="${c.accent}"/>
+    <text x="38" y="34" font-family="${FONT_MONO}" font-size="14" font-weight="700" fill="${c.text}">${esc(p.name)}</text>
+    ${p.tag ? `<rect x="322" y="18" width="58" height="22" rx="7" fill="${c.elev}" stroke="${c.border}" stroke-width="1"/><text x="351" y="33" text-anchor="middle" font-family="${FONT_MONO}" font-size="10" font-weight="700" fill="${c.sub}">${esc(p.tag)}</text>` : ""}
+    <text x="20" y="64" font-family="${FONT_SANS}" font-size="12" fill="${c.sub}">${esc(desc)}</text>
+    <line x1="20" y1="88" x2="380" y2="88" stroke="${c.border}" stroke-width="1"/>
+    <circle cx="26" cy="112" r="4.5" fill="${esc(p.langColor || c.muted)}"/>
+    <text x="38" y="116" font-family="${FONT_MONO}" font-size="11" font-weight="600" fill="${c.muted}">${esc(p.lang || "Code")}</text>
+    <text x="380" y="116" text-anchor="end" font-family="${FONT_MONO}" font-size="11" font-weight="700" fill="${c.text}">★ ${p.stars}  ·  ⑂ ${p.forks}  ·  ${isEs ? "Público" : "Public"}</text>
+  </g>`;
+    })
+    .join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 184" width="1280" height="184" role="img" aria-label="${isEs ? "Repositorios públicos destacados" : "Featured public repositories"}">
+  <rect width="1280" height="184" rx="22" fill="${c.bg}" stroke="${c.border}" stroke-width="1.5"/>
+  ${cards}
+</svg>
+`;
+}
+
 const files = [
   ["terminal-dark.svg", renderTerminalSvg("dark", "en", metrics)],
   ["terminal-light.svg", renderTerminalSvg("light", "en", metrics)],
@@ -764,6 +839,10 @@ const files = [
   ["dev-lounge-light.svg", renderDevLoungeSvg("light", "en", metrics)],
   ["dev-lounge-es-dark.svg", renderDevLoungeSvg("dark", "es", metrics)],
   ["dev-lounge-es-light.svg", renderDevLoungeSvg("light", "es", metrics)],
+  ["repo-pins-dark.svg", renderRepoPinsSvg("dark", "en", metrics)],
+  ["repo-pins-light.svg", renderRepoPinsSvg("light", "en", metrics)],
+  ["repo-pins-es-dark.svg", renderRepoPinsSvg("dark", "es", metrics)],
+  ["repo-pins-es-light.svg", renderRepoPinsSvg("light", "es", metrics)],
 ];
 
 for (const [name, content] of files) {
