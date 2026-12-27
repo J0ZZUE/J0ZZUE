@@ -111,6 +111,42 @@
 <br />
 
 <details>
+<summary><strong>▶ Watch live system executions &amp; real tests (4 lossless 1440×900 recordings)</strong></summary>
+
+<br />
+
+<table width="100%">
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="https://github.com/J0ZZUE/aether"><img src="https://raw.githubusercontent.com/J0ZZUE/aether/main/docs/demo.webp" alt="Aether live lossless demo" width="100%" /></a>
+      <br />
+      <sub><strong>Aether</strong> — Hybrid RAG · 15.4 ms Valkey SSE cancel · 22/22 pytest</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="https://github.com/J0ZZUE/apiforge"><img src="https://raw.githubusercontent.com/J0ZZUE/apiforge/main/docs/demo.webp" alt="APIForge live lossless demo" width="100%" /></a>
+      <br />
+      <sub><strong>APIForge</strong> — Netty 8.4 ms p95 · Lua 429 · Anti-SSRF · 5/5 Maven</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="https://github.com/J0ZZUE/devvault"><img src="https://raw.githubusercontent.com/J0ZZUE/devvault/main/docs/demo.webp" alt="DevVault live lossless demo" width="100%" /></a>
+      <br />
+      <sub><strong>DevVault</strong> — Air-gapped SHA-256 Docker · Real repos + zod symlink block</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/demo-folio.webp" alt="Folio live lossless demo" width="100%" />
+      <br />
+      <sub><strong>Folio</strong> — 0 B uploaded · OOXML &lt;w:tbl&gt; · AES-256 · 53/53 Vitest <code>(Private)</code></sub>
+    </td>
+  </tr>
+</table>
+
+</details>
+
+<br />
+
+<details>
 <summary><strong>Expand architecture deep-dives (4 systems)</strong></summary>
 
 <br />
